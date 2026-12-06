@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilihan Gaya Video Elenour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@1,900&family=Poppins:wght@800&family=Manrope:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE soft beauty-event recap, quick to choose from: warm, clean, decisive
+   IDEA a beauty shade card: each option is a swatch you tick, like picking a lipstick shade
+   PICTURE real 9:16 frames from the event with the subtitle and graphics drawn on, safe zones toggleable
+   COLOUR white + Elenour blush, berry ink, one sharp rose accent
+   TYPE Manrope for the page; subtitle candidates Montserrat / Anton / Archivo+Playfair / Poppins
+   LAYOUT title + live phone preview band; then pickers (font, colour, motion, hook, audio, length); summary to copy */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1013);--card:light-dark(#fff,#241619);--blush:light-dark(#f8e4e7,#3a2228);--ink:light-dark(#3a0f1f,#fbeef1);--soft:light-dark(#7d5662,#c9a7b0);--line:light-dark(#f0d5da,#4a2c33);--rose:#d64d72;--berry:#6b1d3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blush)}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:800 26px/1.2 Manrope,sans-serif;margin:0 0 6px}
+.lede{color:var(--soft);max-width:70ch;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.phones{display:flex;gap:14px;justify-content:center}
+.ph{position:relative;width:min(100%,250px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#ddd center/cover no-repeat;box-shadow:0 18px 40px -18px rgba(107,29,58,.55);flex:1 1 0;max-width:250px}
+.ph .sub{position:absolute;left:6%;right:12%;top:66%;text-align:center;text-transform:uppercase;line-height:1.08}
+.ph .ttl{position:absolute;left:6%;right:12%;top:11%;text-align:center;text-transform:uppercase;line-height:1.02}
+.safe .zone{display:block}
+.zone{display:none;position:absolute;inset:0;pointer-events:none}
+.zone i{position:absolute;background:repeating-linear-gradient(45deg,rgba(255,40,80,.28) 0 6px,rgba(255,40,80,.12) 6px 12px)}
+.zone .t{left:0;right:0;top:0;height:8%}.zone .b{left:0;right:0;bottom:0;height:22%}.zone .r{right:0;top:8%;bottom:22%;width:11%}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0;padding:0;list-style:none;color:var(--soft)}
+.facts b{color:var(--ink)}
+.tog{margin-top:18px;display:inline-flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--rose)}
+.q{border-top:2px solid var(--line);padding-top:26px;margin-top:34px}
+.q:first-child{margin-top:0}
+.qh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.qh .n{font:800 15px/1 Manrope;color:#fff;background:var(--rose);border-radius:999px;padding:7px 11px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.opt{position:relative;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:16px 16px 14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;min-height:44px;display:flex;flex-direction:column;gap:6px}
+.opt:hover{border-color:var(--rose)}
+.opt:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 22%,transparent)}
+.opt[aria-pressed=true]::after{content:"✓";position:absolute;right:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font:800 15px/26px Manrope;text-align:center}
+.opt .nm{font-size:23px;line-height:1.15;padding-right:30px}
+.opt small{color:var(--soft);font-size:14.5px;line-height:1.45}
+.opt .tag{font-size:13px;font-weight:800;color:var(--rose)}
+.sw{display:flex;gap:6px}.sw span{width:34px;height:34px;border-radius:50%;border:2px solid var(--line)}
+.sample{font-size:22px;text-transform:uppercase;padding:10px 8px;border-radius:12px;background:#c9b3b8 url(img/hero.jpg) center 70%/cover;text-align:center;line-height:1.1}
+.found{background:var(--blush);border-radius:18px;padding:16px 18px;margin-top:14px;max-width:80ch}
+.found p{margin:0 0 6px}.found p:last-child{margin:0}
+.sum{background:var(--berry);color:#fff}
+.sum h2{color:#fff}
+.sum ol{margin:10px 0 18px;padding-left:22px;max-width:75ch}
+.sum li{margin-bottom:4px}
+.sum li b{color:#ffc2d2}
+.btn{background:#fff;color:var(--berry);border:0;border-radius:999px;padding:12px 22px;font:800 16px Manrope;cursor:pointer;min-height:44px}
+.btn:focus-visible{outline:3px solid #ffc2d2;outline-offset:2px}
+.copied{margin-left:12px;font-weight:600}
+/* motion graphic bits inside phones */
+.mg{position:absolute;inset:0;pointer-events:none;display:none}
+.m1 .mg1,.m2 .mg2,.m3 .mg3{display:block}
+.chip{position:absolute;left:8%;font:800 10px/1 Manrope;letter-spacing:.02em;color:#fff;background:var(--k);padding:6px 9px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25);animation:pop 2.4s ease-in-out infinite}
+.chip:nth-child(1){top:44%}.chip:nth-child(2){top:50%;animation-delay:.2s}.chip:nth-child(3){top:56%;animation-delay:.4s}
+.price{position:absolute;right:13%;top:40%;background:#fff;color:var(--o);font:900 13px/1 Montserrat;padding:8px 10px;border-radius:8px;transform:rotate(8deg);box-shadow:0 4px 10px rgba(0,0,0,.25);animation:swing 2.4s ease-in-out infinite}
+.mg2 svg{position:absolute;inset:0;width:100%;height:100%}
+.scr{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:240;animation:draw 2.6s ease-in-out infinite}
+.hand{position:absolute;right:13%;top:52%;font:700 19px/1 Caveat,cursive;color:#fff;transform:rotate(-8deg);text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.frm{position:absolute;inset:4.5% 5% 4.5% 5%;border:1.5px solid rgba(255,255,255,.9);border-radius:10px}
+.stamp{position:absolute;left:8%;top:79%;font:800 9px/1.2 Manrope;letter-spacing:.12em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.stamp b{display:block;font:900 13px/1 Montserrat;letter-spacing:.04em}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes swing{0%,100%{transform:rotate(8deg)}50%{transform:rotate(2deg)}}
+@keyframes draw{0%{stroke-dashoffset:240}45%,100%{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.chip,.price,.scr{animation:none;stroke-dashoffset:0}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.phones .ph:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap hero">
+  <div>
+   <h1>Video pendek Elenour Glow Serum Mist: pilih gaya dulu</h1>
+   <p class="lede">20 klip awak dari event launching Elenour (±17 minit) dah saya transkrip dan tonton. Belum potong atau render apa-apa. Tekan pilihan di bawah, preview di sebelah bertukar ikut pilihan awak. Lepas pilih, tekan <b>Salin pilihan</b> dan tampal dalam chat.</p>
+   <ul class="facts">
+    <li>Format <b>1080×1920, 9:16</b></li>
+    <li>Untuk <b>TikTok, Reels, Shorts</b></li>
+    <li>Subtitle <b>huruf besar, outline, tanpa kotak</b></li>
+    <li>Audio <b>tanpa muzik, SFX halus</b></li>
+    <li>Susunan <b>saya susun sendiri ikut cerita</b></li>
+   </ul>
+   <label class="tog"><input type="checkbox" id="safe"> Tunjuk zon UI TikTok/IG (kawasan berjalur = elak teks)</label>
+  </div>
+  <div class="phones" id="phones"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+
+  <section class="q">
+   <div class="qh"><span class="n">1</span><h2>Font subtitle</h2></div>
+   <p class="lede">Semua berbeza dari video Seaways (Unbounded, Fredoka, Lilita One).</p>
+   <div class="opts" data-k="font" id="font"></div>
+  </section>
+
+  <section class="q">
+   <div class="qh"><span class="n">2</span><h2>Warna</h2></div>
+   <p class="lede">Tulisan putih, outline warna gelap, kata kunci diwarnakan. Bukan ungu/lime macam video lepas.</p>
+   <div class="opts" data-k="col" id="col"></div>
+  </section>
+
+  <section class="q">
+   <div class="qh"><span class="n">3</span><h2>Motion graphics</h2></div>
+   <p class="lede">Ganti sticker botol bergoyang dari video lepas. Perkataan yang dah keluar dalam grafik takkan diulang dalam subtitle.</p>
+   <div class="opts" data-k="mg" id="mg"></div>
+  </section>
+
+  <section class="q">
+   <div class="qh"><span class="n">4</span><h2>Audio dan suara</h2></div>
+   <div class="found">
+    <p><b>Apa yang saya jumpa:</b> hampir semua klip ada muzik live / PA event yang kuat di belakang. Suara yang jelas ditangkap ialah MC (aktiviti &amp; tag), founder bercerita tentang pengalaman beauty, dan cikgu bengkel bunga. Saya belum pasti bahagian mana suara awak sendiri.</p>
+    <p>Jadi saya perlu tahu cara awak nak suara dalam video ni:</p>
+   </div>
+   <div class="opts" data-k="aud" id="aud"></div>
+  </section>
+
+  <section class="q">
+   <div class="qh"><span class="n">5</span><h2>Hook 3 saat pertama</h2></div>
+   <p class="lede" id="hooklede">Calon hook dari footage dan transkrip. Ayat yang saya petik masih draf: audio bising, jadi saya sahkan semula perkataan sebenar sebelum letak dalam subtitle.</p>
+   <div class="opts" data-k="hook" id="hook"></div>
+  </section>
+
+  <section class="q">
+   <div class="qh"><span class="n">6</span><h2>Durasi</h2></div>
+   <div class="opts" data-k="len" id="len"></div>
+  </section>
+ </div>
+</main>
+
+<section class="band sum">
+ <div class="wrap">
+  <h2>Pilihan awak</h2>
+  <ol id="sumlist"></ol>
+  <button class="btn" id="copy">Salin pilihan</button><span class="copied" id="copied" aria-live="polite"></span>
+ </div>
+</section>
+
+<script>
+{
+const F=[
+ {id:'A',nm:'MONTSERRAT BLACK',css:"900 var(--fs) Montserrat,sans-serif",ls:'-.01em',d:'Bersih dan klasik gaya creator. Paling senang baca, selamat untuk semua platform.',tag:'Cadangan saya'},
+ {id:'B',nm:'ANTON',css:"400 calc(var(--fs)*1.18) Anton,sans-serif",ls:'.01em',d:'Tinggi dan sempit, nampak padu. Muat lebih banyak perkataan sebaris.'},
+ {id:'C',nm:'ARCHIVO + PLAYFAIR',css:"400 var(--fs) 'Archivo Black',sans-serif",ls:'0',kw:"900 italic calc(var(--fs)*1.15) 'Playfair Display',serif",d:'Kata kunci dalam serif italic. Rasa majalah beauty, paling mewah.'},
+ {id:'D',nm:'POPPINS EXTRABOLD',css:"800 var(--fs) Poppins,sans-serif",ls:'0',d:'Geometri bulat, mesra dan lembut. Rasa santai, vlog harian.'}
+];
+const C=[
+ {id:'1',nm:'Rose Berry',o:'#6b1d3a',k:'#ff9fbc',d:'Outline berry gelap, kata kunci pink blush. Paling sepadan dengan pink Elenour.',tag:'Cadangan saya'},
+ {id:'2',nm:'Cherry Cola',o:'#2a0d12',k:'#ff3d63',d:'Outline hampir hitam, kata kunci merah ceri. Kontras paling kuat.'},
+ {id:'3',nm:'Champagne Mocha',o:'#3a2820',k:'#f4cf86',d:'Outline coklat espresso, kata kunci emas champagne. Rasa premium dan hangat.'}
+];
+const M=[
+ {id:'m1',nm:'Tag fakta produk',d:'Pil kecil pop masuk: HYDRATING, GLOWING, BRIGHTENING, dan tanda harga RM89.90 bergoyang sikit. Diambil dari fact sheet atas meja.',tag:'Cadangan saya'},
+ {id:'m2',nm:'Doodle tangan',d:'Bulatan dan anak panah marker putih dilukis atas produk dan bunga, dengan tulisan tangan pendek macam “glow!”.'},
+ {id:'m3',nm:'Bingkai editorial',d:'Bingkai putih nipis keliling video, cop nama event dan tarikh di bawah kiri, rasa majalah/filem.'}
+];
+const A=[
+ {id:'v1',nm:'Rakam voiceover',d:'Saya tulis skrip 25–35 saat, awak rakam guna telefon (tempat senyap). Suara paling jelas, cerita paling kemas.',tag:'Paling jelas'},
+ {id:'v2',nm:'Bunyi event asal',d:'Guna bunyi event yang diperlahankan + subtitle cerita (teks yang saya tulis). Muzik live di event masih kedengaran sikit.'},
+ {id:'v3',nm:'Suara saya ada dalam klip',d:'Beritahu saya klip nombor berapa / ayat apa yang suara awak, saya bersihkan (kurangkan bising) dan jadikan tulang belakang video.'}
+];
+const H=[
+ {id:'h1',nm:'“Glow lepas solat?”',d:'Buka dengan close-up botol + teks “SERUM MIST UNTUK GLOW LEPAS SOLAT?” (dari fact sheet). Terus jawab persoalan.',img:'product'},
+ {id:'h2',nm:'Gagal gubah bunga',d:'Buka dengan momen bengkel bunga yang lucu (“Inilah hasil kalau tak dengar cikgu”), kemudian undur ke awal event.',img:'bouquet'},
+ {id:'h3',nm:'POV dijemput',d:'Selfie awak dengan kawan + “POV: KENA JEMPUT LAUNCHING SERBA PUTIH”. Santai, rasa vlog.',img:'selfie'},
+ {id:'h4',nm:'Founder 19 tahun',d:'Petikan founder tentang mula minat make-up sejak kecil, potong ke produk. Rasa kisah jenama.',img:'stage'}
+];
+const L=[
+ {id:'30',nm:'±30 saat',d:'Laju, paling sesuai untuk tarik view baru.',tag:'Cadangan saya'},
+ {id:'45',nm:'±45 saat',d:'Ada ruang untuk cerita bengkel bunga dan produk.'},
+ {id:'60',nm:'±60 saat',d:'Recap penuh: tiba, deko, founder, bengkel, produk, selfie.'}
+];
+const st={font:'A',col:'1',mg:'m1',aud:'v1',hook:'h1',len:'30'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('elenourPick')||'{}'))}catch(e){}
+const esc=s=>String(s);
+const card=(k,o,inner)=>`<button class="opt" data-k="${k}" data-v="${o.id}" aria-pressed="false">${inner}${o.tag?`<span class="tag">${o.tag}</span>`:''}</button>`;
+document.getElementById('font').innerHTML=F.map(o=>card('font',o,`<span class="nm" style="font:${o.css.replace('var(--fs)','23px').replace('calc(23px*1.18)','27px')}">${o.id}. ${o.nm}</span><span class="sample" data-f="${o.id}"></span><small>${o.d}</small>`)).join('');
+document.getElementById('col').innerHTML=C.map(o=>card('col',o,`<span class="nm">${o.id}. ${o.nm}</span><span class="sw"><span style="background:#fff"></span><span style="background:${o.o}"></span><span style="background:${o.k}"></span></span><small>${o.d}</small>`)).join('');
+document.getElementById('mg').innerHTML=M.map((o,i)=>card('mg',o,`<span class="nm">${String.fromCharCode(88+i)}. ${o.nm}</span><small>${o.d}</small>`)).join('');
+document.getElementById('aud').innerHTML=A.map((o,i)=>card('aud',o,`<span class="nm">${i+1}. ${o.nm}</span><small>${o.d}</small>`)).join('');
+document.getElementById('hook').innerHTML=H.map((o,i)=>card('hook',o,`<span class="nm">${String.fromCharCode(80+i)}. ${o.nm}</span><small>${o.d}</small>`)).join('');
+document.getElementById('len').innerHTML=L.map(o=>card('len',o,`<span class="nm">${o.nm}</span><small>${o.d}</small>`)).join('');
+const PH=[
+ {img:'product',ttl:'GLOW <em>LEPAS SOLAT?</em>',sub:'RAHSIA <em>GLOW</em> BARU'},
+ {img:'hero',ttl:'',sub:'BENGKEL <em>GUBAH BUNGA</em>'},
+ {img:'selfie',ttl:'',sub:'SERBA <em>PUTIH</em> HARI NI'}
+];
+const ph=document.getElementById('phones');
+const draw=()=>{
+ const f=F.find(x=>x.id===st.font),c=C.find(x=>x.id===st.col);
+ const sty=(sz)=>`font:${f.css.replace(/var\(--fs\)/g,sz)};letter-spacing:${f.ls};color:#fff;-webkit-text-stroke:${sz==='15px'?4:5}px ${c.o};paint-order:stroke fill`;
+ const kw=(sz)=>`color:${c.k};font-style:normal;${f.kw?`font:${f.kw.replace(/var\(--fs\)/g,sz)};`:''}`;
+ const fmt=(t,sz)=>t.replace(/<em>(.*?)<\/em>/g,`<em style="${kw(sz)}">$1</em>`);
+ ph.innerHTML=PH.map((p,i)=>`<div class="ph ${st.mg}" style="background-image:url(img/${p.img}.jpg);--o:${c.o};--k:${c.k}">
+  ${p.ttl?`<div class="ttl" style="${sty('17px')}">${fmt(p.ttl,'17px')}</div>`:''}
+  <div class="sub" style="${sty('15px')}">${fmt(p.sub,'15px')}</div>
+  ${i===0?`<div class="mg mg1"><span class="chip">HYDRATING</span><span class="chip">GLOWING</span><span class="chip">BRIGHTENING</span><span class="price">RM89.90</span></div>
+   <div class="mg mg2"><svg viewBox="0 0 100 178" preserveAspectRatio="none"><ellipse class="scr" cx="45" cy="98" rx="20" ry="30"/><path class="scr" d="M80 60 q-8 14 -16 22 m0 0 l2 -7 m-2 7 l7 -2"/></svg><span class="hand" style="top:30%">glow!</span></div>`:''}
+  ${i===1?`<div class="mg mg2"><svg viewBox="0 0 100 178" preserveAspectRatio="none"><ellipse class="scr" cx="30" cy="148" rx="20" ry="16"/></svg><span class="hand">cantik kan?</span></div>`:''}
+  <div class="mg mg3"><span class="frm"></span><span class="stamp"><b>ELENOUR</b>LAUNCH · DIS 2026</span></div>
+  <div class="zone"><i class="t"></i><i class="b"></i><i class="r"></i></div>
+ </div>`).join('');
+ document.querySelectorAll('.sample').forEach(s=>{const ff=F.find(x=>x.id===s.dataset.f);s.innerHTML=`<span style="font:${ff.css.replace(/var\(--fs\)/g,'22px')};letter-spacing:${ff.ls};color:#fff;-webkit-text-stroke:5px ${c.o};paint-order:stroke fill">RAHSIA <em style="color:${c.k};font-style:normal;${ff.kw?`font:${ff.kw.replace(/var\(--fs\)/g,'22px')}`:''}">GLOW</em></span>`});
+ document.body.classList.toggle('safe',document.getElementById('safe').checked);
+ ph.classList.toggle('safe',document.getElementById('safe').checked);
+ document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.k]===b.dataset.v)));
+ const lbl={font:['Font',F,o=>`${o.id}. ${o.nm}`],col:['Warna',C,o=>`${o.id}. ${o.nm}`],mg:['Motion graphics',M,o=>o.nm],aud:['Suara',A,o=>o.nm],hook:['Hook',H,o=>o.nm],len:['Durasi',L,o=>o.nm]};
+ document.getElementById('sumlist').innerHTML=Object.keys(lbl).map(k=>{const [t,arr,f2]=lbl[k];const o=arr.find(x=>x.id===st[k]);return `<li>${t}: <b>${f2(o)}</b></li>`}).join('');
+ try{localStorage.setItem('elenourPick',JSON.stringify(st))}catch(e){}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st[b.dataset.k]=b.dataset.v;draw()});
+document.getElementById('safe').addEventListener('change',draw);
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t=[...document.querySelectorAll('#sumlist li')].map(l=>l.textContent).join('\n');
+ const out=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(t);out.textContent='Disalin. Tampal dalam chat.'}catch(e){out.textContent='Tak dapat salin, taip pilihan dalam chat ya.'}
+});
+draw();
+}
+</script>
+</body>
+</html>
