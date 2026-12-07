@@ -10,13 +10,13 @@ for i, sh in enumerate(shots):
     trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
                           "-of", "csv=p=0", f"{S}/raw/{sh['clip']}.mp4"], capture_output=True, text=True).stdout.strip()
     if trc == "arib-std-b67":   # HLG HDR phone clips -> SDR BT.709
-        cs = ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=hable:desat=0:peak=4",
-              "zscale=t=bt709:m=bt709:r=tv", "format=yuv420p"]
+        # original look: HLG is SDR-compatible, so only the primaries/matrix change, no tone-mapping
+        cs = ["zscale=tin=bt709:t=bt709:pin=bt2020:p=bt709:min=bt2020nc:m=bt709:r=tv", "format=yuv420p"]
     else:                        # SDR BT.601 -> BT.709
-        cs = ["colorspace=all=bt709:iall=bt601-6-525:fast=1", "curves=all='0/0 0.5/0.44 1/0.84'", "eq=saturation=0.9"]  # match the Hable look
+        cs = ["colorspace=all=bt709:iall=bt601-6-525:fast=1"]  # matrix tag only, no grade
     vf = cs + ["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "fps=30"]
     if sh["flip"]: vf.append("hflip")
-    vf += ["format=yuv420p"]  # no extra grade: Ninie chose the natural Hable look
+    vf += ["format=yuv420p"]  # no filter: Ninie wants the original colour
     out = f"{S}/edit/seg/s{i:02d}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", f"{S}/raw/{sh['clip']}.mp4",
                     "-an", "-vf", ",".join(vf), "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",

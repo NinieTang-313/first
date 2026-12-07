@@ -1,7 +1,7 @@
 [
  {"t0": 0.0, "t1": 2.45, "clip": "clip09", "in": 0.5, "flip": false, "zoom": [1.0, 1.1], "ox": 50, "oy": 60, "note": "hook: product + bag"},
  {"t0": 2.45, "t1": 6.1, "clip": "clip17", "in": 0.2, "flip": true, "zoom": [1.0, 1.05], "ox": 40, "oy": 25, "punch": 4.3, "note": "honestly... (face + bottle)"},
- {"t0": 6.1, "t1": 7.95, "clip": "clip01", "in": 11.0, "flip": false, "zoom": [1.0, 1.08], "ox": 50, "oy": 50, "note": "opening the door"},
+ {"t0": 6.1, "t1": 7.95, "clip": "clip05", "in": 12.0, "flip": false, "zoom": [1.0, 1.06], "ox": 50, "oy": 55, "note": "wide hall in white, flowers - so I got invited"},
  {"t0": 7.95, "t1": 10.05, "clip": "clip03", "in": 3.0, "flip": false, "zoom": [1.04, 1.0], "ox": 50, "oy": 50, "note": "deco tables, ELENOUR card"},
  {"t0": 10.05, "t1": 11.45, "clip": "clip05", "in": 2.0, "flip": false, "zoom": [1.0, 1.05], "ox": 50, "oy": 50, "note": "crowd in white"},
  {"t0": 11.45, "t1": 12.95, "clip": "clip03", "in": 7.2, "flip": false, "zoom": [1.1, 1.15], "ox": 50, "oy": 65, "note": "pink napkins"},
