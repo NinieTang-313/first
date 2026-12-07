@@ -4,7 +4,7 @@ import json, sys, re, html
 
 S = sys.argv[1]
 P = f"{S}/hf/elenour"
-DUR = 59.0
+DUR = 58.57
 words = [w for s in json.load(open(f"{S}/vo/vo_cut.json"))["segments"] for w in s["words"]]
 shots = json.load(open(f"{S}/edit/shots.json"))
 
@@ -31,11 +31,11 @@ CARDS = [
          html='<span class="big wide">ELENOUR</span><span class="rule"></span><span class="kick">PRODUCT LAUNCH</span>'),
     dict(id="g3", t0=16.22, t1=18.50, skip=(16.25, 17.05), pos="mid",
          html='<span class="num">19</span><span class="kick">YEARS</span>'),
-    dict(id="g4", t0=24.08, t1=25.45, skip=(24.10, 25.30), pos="top",
+    dict(id="g4", t0=23.65, t1=25.02, skip=(23.67, 24.87), pos="top",
          html='<span class="kick">BY ELENOUR</span><span class="big">GLOW<br><em>SERUM MIST</em></span>'),
-    dict(id="g5", t0=49.62, t1=53.20, skip=(49.70, 53.15), pos="top",
+    dict(id="g5", t0=49.19, t1=52.77, skip=(49.27, 52.72), pos="top",
          html='<span class="big"><em>RM89.90</em></span><span class="rule"></span><span class="kick">MADE IN MALAYSIA</span>'),
-    dict(id="g6", t0=56.38, t1=DUR, skip=(56.40, 58.4), pos="low",
+    dict(id="g6", t0=55.95, t1=DUR, skip=(55.97, 57.97), pos="low",
          html='<span class="bubble"><svg viewBox="0 0 48 44"><path d="M6 4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-10 9v-9H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/></svg></span><span class="big sm">TELL ME IN<br><em>THE COMMENTS</em></span>'),
 ]
 def covered(w):
@@ -81,11 +81,11 @@ for i, c in enumerate(chunks):
 
 # ---- SFX (subtle; the voice stays on top) -----------------------------------------
 SFX = [("n_whoosh", c["t0"], 0.32) for c in CARDS] + [
-    ("n_shimmer", 1.9, 0.16), ("n_shimmer", 13.1, 0.16), ("n_shimmer", 32.9, 0.16),
-    ("n_tick", 4.30, 0.18), ("n_tick", 16.30, 0.14), ("n_pop", 47.0, 0.20), ("n_pop", 47.74, 0.18),
+    ("n_shimmer", 1.9, 0.16), ("n_shimmer", 13.1, 0.16), ("n_shimmer", 32.47, 0.16),
+    ("n_tick", 4.30, 0.18), ("n_tick", 16.30, 0.14), ("n_pop", 46.57, 0.20), ("n_pop", 47.31, 0.18),
 ]
 for sh in shots:  # soft whoosh on a few hard cuts between scenes
-    if sh["t0"] in (6.10, 14.55, 34.55, 53.20): SFX.append(("n_whoosh", sh["t0"] - 0.12, 0.18))
+    if sh["t0"] in (6.10, 14.55, 34.12, 52.77): SFX.append(("n_whoosh", sh["t0"] - 0.12, 0.18))
 
 import wave
 SL = {n: round(wave.open(f"{P}/assets/sfx/{n}.wav").getnframes() / 48000, 3) for n in ("n_whoosh", "n_shimmer", "n_tick", "n_pop", "n_thump")}
@@ -164,13 +164,12 @@ doc = f"""<!doctype html>
       <div id="vwrap"><div id="punch">
         <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="{DUR}" muted playsinline></video>
       </div></div>
-      <div id="shade"></div>
       <div id="frame"><i class="ln" id="fT"></i><i class="ln" id="fB"></i><i class="ln" id="fR"></i><i class="ln" id="fL1"></i><i class="ln" id="fL2"></i>
         <div id="stamp"><b>ELENOUR</b>  ·  LAUNCH DAY  ·  06.12.26</div></div>
 {card_html}
 {cap_html}
     </div>
-    <audio id="vo" src="assets/vo_master.wav" data-start="0" data-duration="58.35" data-volume="1"></audio>
+    <audio id="vo" src="assets/vo_master.wav" data-start="0" data-duration="57.92" data-volume="1"></audio>
 {sfx_html}
     <script>
       window.__timelines = window.__timelines || {{}};

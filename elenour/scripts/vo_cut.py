@@ -3,7 +3,7 @@ Writes vo_cut.wav (48k mono) and vo_edl.json with kept ranges and remapped word 
 import json, sys, wave, numpy as np
 
 src_wav, tx_json, out_wav, out_json = sys.argv[1:5]
-DROP = [(0.0, 0.5), (38.15, 41.5)]  # first take of "Then we had a flower arranging workshop" (repeated)
+DROP = [(0.0, 0.5), (22.17, 22.60), (38.15, 41.5)]  # start blip; "hmm" hesitation between "since" and "she"; repeated first take of "Then we had a flower arranging workshop"
 MAXGAP = 0.25            # silences longer than this are shortened
 KEEP_PAD = 0.07          # breath kept each side of speech after a cut
 
@@ -28,12 +28,15 @@ m2 = mer
 # pad, drop removed sections, drop tiny blips
 keep = []
 for r0, r1 in m2:
-    r0 = max(0, r0 - KEEP_PAD); r1 = min(len(a) / sr, r1 + KEEP_PAD)
-    for d0, d1 in DROP:
-        if r0 >= d0 and r1 <= d1: r0 = r1 = None; break
-        if r0 < d1 <= r1 and r0 >= d0: r0 = d1
-        if r0 <= d0 < r1 and r1 <= d1: r1 = d0
-    if r0 is not None and r1 - r0 > 0.12: keep.append([round(r0, 3), round(r1, 3)])
+    pieces = [[max(0, r0 - KEEP_PAD), min(len(a) / sr, r1 + KEEP_PAD)]]
+    for d0, d1 in DROP:   # subtract every drop interval (edges or middle)
+        nxt = []
+        for p0, p1 in pieces:
+            if d1 <= p0 or d0 >= p1: nxt.append([p0, p1]); continue
+            if p0 < d0: nxt.append([p0, d0])
+            if d1 < p1: nxt.append([d1, p1])
+        pieces = nxt
+    keep += [[round(p0, 3), round(p1, 3)] for p0, p1 in pieces if p1 - p0 > 0.12]
 # build output with 8ms crossfades
 fade = int(sr * 0.008); parts = []
 for r0, r1 in keep:
