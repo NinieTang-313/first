@@ -12,7 +12,7 @@
  {"t0": 24.05, "t1": 25.45, "clip": "clip09", "in": 3.0, "flip": false, "zoom": [1.45, 1.52], "ox": 45, "oy": 62, "note": "tight bottle, GLOW SERUM MIST card"},
  {"t0": 25.45, "t1": 28.25, "clip": "clip18", "in": 69.0, "flip": true, "zoom": [1.0, 1.05], "ox": 50, "oy": 30, "note": "holds bottle by face"},
  {"t0": 28.25, "t1": 30.7, "clip": "clip18", "in": 112.0, "flip": true, "zoom": [1.08, 1.12], "ox": 45, "oy": 60, "note": "spritz"},
- {"t0": 30.7, "t1": 33.6, "clip": "clip18", "in": 88.5, "flip": true, "zoom": [1.0, 1.06], "ox": 50, "oy": 30, "note": "close face fresh and dewy"},
+ {"t0": 30.7, "t1": 33.6, "clip": "clip18", "in": 79.6, "flip": true, "zoom": [1.0, 1.06], "ox": 50, "oy": 30, "note": "calm face with bottle - fresh and dewy"},
  {"t0": 33.6, "t1": 34.55, "clip": "clip16", "in": 4.2, "flip": true, "zoom": [1.1, 1.12], "ox": 50, "oy": 25, "note": "trust me"},
  {"t0": 34.55, "t1": 37.4, "clip": "clip17", "in": 258.0, "flip": true, "zoom": [1.0, 1.06], "ox": 50, "oy": 45, "note": "workshop rose"},
  {"t0": 37.4, "t1": 39.6, "clip": "clip17", "in": 420.0, "flip": true, "zoom": [1.04, 1.08], "ox": 50, "oy": 45, "note": "wrapping paper"},
