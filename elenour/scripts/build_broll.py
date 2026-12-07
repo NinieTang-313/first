@@ -7,14 +7,20 @@ FPS = 30
 lst = []
 for i, sh in enumerate(shots):
     n = round(sh["t1"] * FPS) - round(sh["t0"] * FPS)
-    vf = ["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "fps=30"]
+    trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                          "-of", "csv=p=0", f"{S}/raw/{sh['clip']}.mp4"], capture_output=True, text=True).stdout.strip()
+    if trc == "arib-std-b67":   # HLG HDR phone clips -> SDR BT.709
+        cs = ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=hable:desat=0:peak=4",
+              "zscale=t=bt709:m=bt709:r=tv", "format=yuv420p"]
+    else:                        # SDR BT.601 -> BT.709
+        cs = ["colorspace=all=bt709:iall=bt601-6-525:fast=1", "curves=all='0/0 0.5/0.44 1/0.84'", "eq=saturation=0.9"]  # match the Hable look
+    vf = cs + ["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "fps=30"]
     if sh["flip"]: vf.append("hflip")
-    # gentle grade: footage is flat/grey -> a little contrast, warmth and saturation
-    vf += ["eq=contrast=1.07:brightness=0.012:saturation=1.10", "colorbalance=rs=0.02:bs=-0.02:rm=0.015:bm=-0.01", "format=yuv420p"]
+    vf += ["format=yuv420p"]  # no extra grade: Ninie chose the natural Hable look
     out = f"{S}/edit/seg/s{i:02d}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", f"{S}/raw/{sh['clip']}.mp4",
                     "-an", "-vf", ",".join(vf), "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",
-                    "-crf", "16", "-r", "30", out], check=True)
+                    "-crf", "16", "-r", "30", "-g", "30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
     lst.append(f"file '{out}'")
     print(i, sh["clip"], n, "frames", flush=True)
 open(f"{S}/edit/seg/list.txt", "w").write("\n".join(lst) + "\n")
