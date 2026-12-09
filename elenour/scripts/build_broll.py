@@ -10,8 +10,9 @@ for i, sh in enumerate(shots):
     trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
                           "-of", "csv=p=0", f"{S}/raw/{sh['clip']}.mp4"], capture_output=True, text=True).stdout.strip()
     if trc == "arib-std-b67":   # HLG HDR phone clips -> SDR BT.709
-        # original look: HLG is SDR-compatible, so only the primaries/matrix change, no tone-mapping
-        cs = ["zscale=tin=bt709:t=bt709:pin=bt2020:p=bt709:min=bt2020nc:m=bt709:r=tv", "format=yuv420p"]
+        # standard HDR->SDR (BT.2408 style): reference white 203 nits -> SDR white, soft highlight roll-off, no desaturation
+        cs = ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=mobius:param=0.5:desat=0",
+              "zscale=t=bt709:m=bt709:r=tv", "format=yuv420p"]
     else:                        # SDR BT.601 -> BT.709
         cs = ["colorspace=all=bt709:iall=bt601-6-525:fast=1"]  # matrix tag only, no grade
     vf = cs + ["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "fps=30"]
