@@ -1,8 +1,10 @@
 """Cut each shot from the raw clips to 1080x1920 @30fps (graded, un-mirrored), then concat to broll.mp4."""
 import json, subprocess, sys, os
 S = sys.argv[1]
-shots = json.load(open(f"{S}/edit/shots.json"))
-os.makedirs(f"{S}/edit/seg", exist_ok=True)
+SHOTS = sys.argv[2] if len(sys.argv) > 2 else f"{S}/edit/shots.json"
+OUT = sys.argv[3] if len(sys.argv) > 3 else f"{S}/edit/broll.mp4"
+shots = json.load(open(SHOTS))
+os.makedirs(f"{OUT}.seg", exist_ok=True)
 FPS = 30
 lst = []
 for i, sh in enumerate(shots):
@@ -18,13 +20,13 @@ for i, sh in enumerate(shots):
     vf = cs + ["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "fps=30"]
     if sh["flip"]: vf.append("hflip")
     vf += ["format=yuv420p"]  # no filter: Ninie wants the original colour
-    out = f"{S}/edit/seg/s{i:02d}.mp4"
+    out = f"{OUT}.seg/s{i:02d}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", f"{S}/raw/{sh['clip']}.mp4",
                     "-an", "-vf", ",".join(vf), "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",
                     "-crf", "16", "-r", "30", "-g", "30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
     lst.append(f"file '{out}'")
     print(i, sh["clip"], n, "frames", flush=True)
-open(f"{S}/edit/seg/list.txt", "w").write("\n".join(lst) + "\n")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{S}/edit/seg/list.txt",
-                "-c", "copy", f"{S}/edit/broll.mp4"], check=True)
+open(f"{OUT}.seg/list.txt", "w").write("\n".join(lst) + "\n")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}.seg/list.txt",
+                "-c", "copy", OUT], check=True)
 print("done")
