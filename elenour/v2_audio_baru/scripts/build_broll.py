@@ -10,7 +10,7 @@ lst = []
 for i, sh in enumerate(shots):
     n = round(sh["t1"] * FPS) - round(sh["t0"] * FPS)
     trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
-                          "-of", "csv=p=0", f"{S}/raw/{sh['clip']}.mp4"], capture_output=True, text=True).stdout.strip()
+                          "-of", "csv=p=0", f"{S}/raw/{sh['clip']}.mp4"], capture_output=True, text=True).stdout.strip().strip(",").strip()
     if trc == "arib-std-b67":   # HLG HDR phone clips -> SDR BT.709
         # standard HDR->SDR (BT.2408 style): reference white 203 nits -> SDR white, soft highlight roll-off, no desaturation
         cs = ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=mobius:param=0.5:desat=0",
@@ -19,7 +19,13 @@ for i, sh in enumerate(shots):
         cs = ["colorspace=all=bt709:iall=bt601-6-525:fast=1"]  # matrix tag only, no grade
     vf = cs + ["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos", "crop=1080:1920", "fps=30"]
     if sh["flip"]: vf.append("hflip")
-    vf += ["format=yuv420p"]  # no filter: Ninie wants the original colour
+    # grade A "Segar" (Ninie's pick): neutral white balance, gentle S-curve, more colour, sharpen for an HD look
+    WB = "colorchannelmixer=rr=1:gg=1.025:bb=1.055"
+    if trc == "arib-std-b67":
+        vf += [WB, "curves=all='0/0 0.25/0.23 0.5/0.52 0.75/0.79 1/1'", "eq=saturation=1.22", "vibrance=intensity=0.2", "cas=strength=0.5"]
+    else:   # 720p face clips: softer colour lift (skin), stronger sharpening after the upscale
+        vf += [WB, "curves=all='0/0 0.25/0.235 0.5/0.515 0.75/0.775 1/1'", "eq=saturation=1.10", "vibrance=intensity=0.15", "unsharp=5:5:0.8:5:5:0"]
+    vf += ["format=yuv420p"]
     out = f"{OUT}.seg/s{i:02d}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", f"{S}/raw/{sh['clip']}.mp4",
                     "-an", "-vf", ",".join(vf), "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",
