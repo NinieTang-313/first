@@ -39,3 +39,12 @@ Hydrating · Glowing · Brightening · rose-scented · pick-me-up termasuk lepas
 2. Susun B-roll ikut skrip, cut/zoom setiap 2.5–4s, jangan tutup muka.
 3. HyperFrames: subtitle 1–4 perkataan, bingkai editorial, SFX halus, dalam safe zone TikTok/IG.
 4. Preview → kelulusan → render final.
+
+## Final v2 (suara baru)
+
+`final/Elenour_GlowSerumMist_9x16_v2_suarabaru.mp4`: 1080×1920, 30fps, 51.6s, ±13.5 Mbps, -14.2 LUFS.
+
+- Audio: Ninie's re-recorded voiceover only (from the Drive video), silences >0.25s removed, voice treatment C.
+- Video: the original 20 clips, shots remapped to the new voice by word alignment (`v2_audio_baru/scripts/remap_v2.py`).
+- Colour: grade "natural" (`GRADE=natural` in `scripts/build_broll.py`): correct HLG→SDR conversion, white balance, light saturation and sharpening; founder shots get a skin fix.
+- Rebuild: `GRADE=natural python3 scripts/build_broll.py <scratch> edit/shots_v2.json edit/broll_v2.mp4`, then `gen_hf_v2.py`, then `npx hyperframes render -q delivery --video-frame-format png`.
