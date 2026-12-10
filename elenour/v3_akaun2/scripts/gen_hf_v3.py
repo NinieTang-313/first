@@ -17,9 +17,10 @@ THEMES = {
                 css=":root{--berry:#141414;--blush:#f3d27a;} .cap span,.card .big,.card .num{font-weight:400;letter-spacing:.02em;} .cap span{font-size:66px;} .card .big{font-size:100px;} .card .big.hook{font-size:96px;} .card .big.sm{font-size:76px;} .card .num{font-size:230px;} .ln{box-shadow:0 0 6px rgba(0,0,0,.3);}"),
 }
 TH = THEMES[THEME]
+FRAME = os.environ.get("FRAME", "editorial")   # "corners" = account-2 look: four corner marks, no side stamp
 DUR = 51.6
 words = [w for s in json.load(open(f"{S}/vo2/cut.json"))["segments"] for w in s["words"]]
-shots = json.load(open(f"{S}/edit/shots_v2.json"))
+shots = json.load(open(os.environ.get("SHOTS", f"{S}/edit/shots_v2.json")))
 
 # ---- clean words -------------------------------------------------------------
 FIX = {"duduk": "wuduk"}
@@ -116,6 +117,21 @@ zoom_js = json.dumps([dict(t0=s["t0"], t1=s["t1"], z=s["zoom"], ox=s["ox"], oy=s
 cap_js = json.dumps([f"#c{i}" for i in range(len(caps))])
 card_js = json.dumps([dict(id=c["id"], t0=c["t0"], t1=c["t1"]) for c in CARDS])
 
+if FRAME == "corners":
+    FRAME_HTML = """      <div id="frame"><i class="corner" id="kTL"></i><i class="corner" id="kTR"></i><i class="corner" id="kBL"></i><i class="corner" id="kBR"></i></div>"""
+    FRAME_JS = """      tl.from(".corner", { opacity: 0, scale: 0.4, duration: 0.55, ease: "power3.out", stagger: 0.07 }, 0.05);"""
+    TH["css"] += (" .corner{position:absolute;width:120px;height:120px;border:0 solid rgba(255,248,240,.96);filter:drop-shadow(0 0 4px rgba(74,42,30,.35));}"
+                  " #kTL{left:44px;top:44px;border-top-width:5px;border-left-width:5px;transform-origin:0 0;}"
+                  " #kTR{right:44px;top:44px;border-top-width:5px;border-right-width:5px;transform-origin:100% 0;}"
+                  " #kBL{left:44px;bottom:44px;border-bottom-width:5px;border-left-width:5px;transform-origin:0 100%;}"
+                  " #kBR{right:44px;bottom:44px;border-bottom-width:5px;border-right-width:5px;transform-origin:100% 100%;}")
+else:
+    FRAME_HTML = """      <div id="frame"><i class="ln" id="fT"></i><i class="ln" id="fB"></i><i class="ln" id="fR"></i><i class="ln" id="fL1"></i><i class="ln" id="fL2"></i>
+        <div id="stamp"><b>ELENOUR</b>  ·  LAUNCH DAY  ·  06.12.26</div></div>"""
+    FRAME_JS = """      tl.from(["#fT", "#fB"], { scaleX: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "power3.out" }, 0.05);
+      tl.from(["#fR", "#fL1", "#fL2"], { scaleY: 0, transformOrigin: "50% 0%", duration: 0.6, ease: "power3.out" }, 0.15);
+      tl.from("#stamp", { opacity: 0, duration: 0.5 }, 0.5);"""
+
 doc = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
   <head>
@@ -179,8 +195,7 @@ doc = f"""<!doctype html>
       <div id="vwrap"><div id="punch">
         <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="{DUR}" muted playsinline></video>
       </div></div>
-      <div id="frame"><i class="ln" id="fT"></i><i class="ln" id="fB"></i><i class="ln" id="fR"></i><i class="ln" id="fL1"></i><i class="ln" id="fL2"></i>
-        <div id="stamp"><b>ELENOUR</b>  ·  LAUNCH DAY  ·  06.12.26</div></div>
+{FRAME_HTML}
 {card_html}
 {cap_html}
     </div>
@@ -200,9 +215,7 @@ doc = f"""<!doctype html>
         }}
       }}
       // editorial frame draws on at the start
-      tl.from(["#fT", "#fB"], {{ scaleX: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "power3.out" }}, 0.05);
-      tl.from(["#fR", "#fL1", "#fL2"], {{ scaleY: 0, transformOrigin: "50% 0%", duration: 0.6, ease: "power3.out" }}, 0.15);
-      tl.from("#stamp", {{ opacity: 0, duration: 0.5 }}, 0.5);
+{FRAME_JS}
       // cards: wipe up in, fade out
       for (const c of {card_js}) {{
         const el = "#" + c.id + " .in";
