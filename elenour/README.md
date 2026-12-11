@@ -48,3 +48,8 @@ Hydrating · Glowing · Brightening · rose-scented · pick-me-up termasuk lepas
 - Video: the original 20 clips, shots remapped to the new voice by word alignment (`v2_audio_baru/scripts/remap_v2.py`).
 - Colour: grade "natural" (`GRADE=natural` in `scripts/build_broll.py`): correct HLG→SDR conversion, white balance, light saturation and sharpening; founder shots get a skin fix.
 - Rebuild: `GRADE=natural python3 scripts/build_broll.py <scratch> edit/shots_v2.json edit/broll_v2.mp4`, then `gen_hf_v2.py`, then `npx hyperframes render -q delivery --video-frame-format png`.
+
+## Akaun 2 v2 (font Quicksand, bingkai reben/bunga)
+- `final/Elenour_GlowSerumMist_9x16_akaun2_v2_quicksand.mp4`: 51.6s, 1080×1920, -14.2 LUFS.
+- Font Quicksand 700, warna Mocha, reben/bunga kecil di 4 penjuru, kad RM89.90 dibuang (harga jadi subtitle).
+- Rebuild: `THEME=quicksand FRAME=ribbon NOPRICE=1 SHOTS=edit/shots_v3.json OUTP=<proj> python3 v3_akaun2/scripts/gen_hf_v3.py <scratch>`.
