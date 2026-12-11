@@ -16,6 +16,14 @@ THEMES = {
   "noir":  dict(font="anton-latin-400-normal.woff2", fam="Anton", w="400",
                 css=":root{--berry:#141414;--blush:#f3d27a;} .cap span,.card .big,.card .num{font-weight:400;letter-spacing:.02em;} .cap span{font-size:66px;} .card .big{font-size:100px;} .card .big.hook{font-size:96px;} .card .big.sm{font-size:76px;} .card .num{font-size:230px;} .ln{box-shadow:0 0 6px rgba(0,0,0,.3);}"),
 }
+# account-2 revision: same Mocha colours, new font (one weight file each)
+MOCHA = ":root{--berry:#4a2a1e;--blush:#f7c6a0;} .ln{background:rgba(255,248,240,.95);box-shadow:0 0 6px rgba(74,42,30,.3);} .card .rule{box-shadow:0 2px 8px rgba(74,42,30,.4);}"
+for key, f, fam, wt, extra in [
+    ("playfair", "playfair-display-latin-800-normal.woff2", "Playfair Display", "800", " .cap span{font-size:60px;letter-spacing:.01em;}"),
+    ("bagel",    "bagel-fat-one-latin-400-normal.woff2",    "Bagel Fat One",    "400", " .cap span{font-size:56px;letter-spacing:.02em;}"),
+    ("quicksand","quicksand-latin-700-normal.woff2",        "Quicksand",        "700", " .cap span{font-size:60px;letter-spacing:.02em;}"),
+    ("sniglet",  "sniglet-latin-800-normal.woff2",          "Sniglet",          "800", " .cap span{font-size:58px;letter-spacing:.02em;}")]:
+    THEMES[key] = dict(font=f, fam=fam, w=wt, css=MOCHA + f" .cap span,.card .big,.card .num,.card .kick,.bubble{{font-weight:{wt};}}" + extra)
 TH = THEMES[THEME]
 FRAME = os.environ.get("FRAME", "editorial")   # "corners" = account-2 look: four corner marks, no side stamp
 DUR = 51.6
@@ -52,6 +60,8 @@ CARDS = [
     dict(id="g6", t0=48.55, t1=49.76, skip=(48.57, 49.71), pos="low",
          html='<span class="bubble"><svg viewBox="0 0 48 44"><path d="M6 4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-10 9v-9H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/></svg></span><span class="big sm">TELL ME IN<br><em>THE COMMENTS</em></span>'),
 ]
+if os.environ.get("NOPRICE"):
+    CARDS = [c for c in CARDS if c["id"] != "g5"]
 def covered(w):
     m = (w["s"] + w["e"]) / 2
     return any(c["skip"][0] <= m <= c["skip"][1] for c in CARDS)
@@ -60,7 +70,7 @@ KEY0 = {"today.", "all-white", "soft", "pink", "pretty.", "founder", "13", "new"
        "lightweight.", "wuduk", "spritzes", "fresh", "dewy.", "trust", "me.", "flower", "arranging", "workshop.",
        "partner", "husband", "ernie.", "cute", "cringe?", "handbag?", "honestly,", "beauty"}
 
-KEYS = {"today", "all-white", "soft", "pink", "pretty", "founder", "13", "new", "baby", "rose-scented", "lightweight", "wuduk", "spritzes", "fresh", "dewy", "bestie", "flower", "arranging", "workshop", "partner", "husband", "ernie", "cute", "cringe", "handbag", "industry"}
+KEYS = {"today", "all-white", "soft", "pink", "pretty", "founder", "13", "new", "baby", "rose-scented", "lightweight", "wuduk", "spritzes", "fresh", "dewy", "bestie", "flower", "arranging", "workshop", "partner", "husband", "ernie", "cute", "cringe", "handbag", "industry", "rm89.90", "malaysia"}
 # ---- subtitle chunks: hand-phrased, 1-4 whole words, never across a sentence
 PHRASES = """HONESTLY, | I DIDN'T KNOW | I NEEDED THIS | UNTIL TODAY. | SO, TODAY | I GOT INVITED TO |
 ALL-WHITE | DRESS CODE. | SOFT PINK. | EVERYTHING | SO PRETTY. | FUN FACT. | THE FOUNDER DAH |
@@ -68,7 +78,8 @@ IN THIS INDUSTRY TAU. | SINCE SHE WAS | 13 LAGI. | SO, DIORANG ADA | KELUARKAN D
 ROSE-SCENTED. | SUPER LIGHTWEIGHT. | LEPAS WUDUK JE. | A FEW SPRITZES | ON YOUR SKIN. | AKAN TERUS NAMPAK |
 FRESH AND DEWY. | TRUST ME, BESTIE. | THEN WE HAD | A FLOWER ARRANGING | WORKSHOP. | LEPAS TU KENA | BAGI THE FLOWER |
 TO THE PARTNER | YANG ADA | DENGAN KITA LAH | DEKAT EVENT TU. | TAPI I TAK BAWA | MY HUSBAND. | SO I SWITCHED |
-MY FLOWER | WITH ERNIE. | CUTE OR CRINGE? | YOU DECIDE. | WOULD YOU KEEP | A SERUM MIST | IN YOUR HANDBAG? | BYE!"""
+MY FLOWER | WITH ERNIE. | CUTE OR CRINGE? | YOU DECIDE. | @PRICE@ WOULD YOU KEEP | A SERUM MIST | IN YOUR HANDBAG? | BYE!"""
+PHRASES = PHRASES.replace("@PRICE@", "RM89.90 | MADE IN MALAYSIA. |" if os.environ.get("NOPRICE") else "")
 norm = lambda t: re.sub(r"[^a-z0-9'-]", "", t.lower().replace("\u2019", "'"))
 avail = [w for w in ws if not covered(w)]
 chunks, k = [], 0
@@ -117,7 +128,34 @@ zoom_js = json.dumps([dict(t0=s["t0"], t1=s["t1"], z=s["zoom"], ox=s["ox"], oy=s
 cap_js = json.dumps([f"#c{i}" for i in range(len(caps))])
 card_js = json.dumps([dict(id=c["id"], t0=c["t0"], t1=c["t1"]) for c in CARDS])
 
-if FRAME == "corners":
+BOW = ('<svg viewBox="0 0 64 44"><path class="tail" d="M30 22 L20 42 L26 40 L29 44 L32 24Z M34 22 L44 42 L38 40 L35 44 L32 24Z"/>'
+       '<path d="M32 22 C22 6 6 4 6 14 C6 26 22 28 32 22Z M32 22 C42 6 58 4 58 14 C58 26 42 28 32 22Z"/>'
+       '<ellipse cx="32" cy="22" rx="5.5" ry="6.5" class="knot"/></svg>')
+def FLOWER(cls=""):
+    pet = "".join(f'<ellipse cx="20" cy="9" rx="6.2" ry="8.4" transform="rotate({a} 20 20)"/>' for a in range(0, 360, 72))
+    return f'<svg viewBox="0 0 40 40" class="{cls}">{pet}<circle cx="20" cy="20" r="5" class="ctr"/></svg>'
+LEAF = '<svg viewBox="0 0 40 24" class="leaf"><path d="M2 12 C12 0 30 0 38 12 C30 24 12 24 2 12Z"/><path class="vein" d="M4 12 H34"/></svg>'
+if FRAME == "ribbon":
+    def deco(id_, inner): return f'<div class="deco" id="{id_}">{inner}</div>'
+    FRAME_HTML = ("      <div id=\"frame\">"
+        + deco("dTL", f'<i class="bow">{BOW}</i><i class="f1">{FLOWER()}</i><i class="lf1">{LEAF}</i>')
+        + deco("dTR", f'<i class="f2">{FLOWER()}</i><i class="f3">{FLOWER("sm")}</i><i class="lf2">{LEAF}</i>')
+        + deco("dBL", f'<i class="f4">{FLOWER("sm")}</i><i class="lf3">{LEAF}</i>')
+        + deco("dBR", f'<i class="bow2">{BOW}</i><i class="f5">{FLOWER("sm")}</i>')
+        + "</div>")
+    FRAME_JS = (f"""      tl.from(".deco i", {{ opacity: 0, scale: 0.3, duration: 0.5, ease: "back.out(2)", stagger: 0.06 }}, 0.05);
+      tl.to(".deco .bow, .deco .bow2", {{ rotation: 5, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: {int(DUR // 1.6) - 1} }}, 0.8);
+      tl.to(".deco [class^=f] svg", {{ rotation: 18, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: {int(DUR // 3.2) - 1} }}, 0.8);""")
+    TH["css"] += (" .deco{position:absolute;width:190px;height:150px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(90,40,50,.35));}"
+        " .deco i{position:absolute;display:block;} .deco svg{display:block;width:100%;height:100%;overflow:visible;}"
+        " .deco .bow svg path,.deco .bow2 svg path{fill:#f6b3c3;stroke:#a5536a;stroke-width:1.6;stroke-linejoin:round;} .deco .knot{fill:#f19ab0;stroke:#a5536a;stroke-width:1.6;}"
+        " .deco [class^=f] svg ellipse{fill:#fff6f2;stroke:#c98a95;stroke-width:1.4;} .deco [class^=f] svg .ctr{fill:#f6c98a;stroke:#c98a6a;stroke-width:1.2;}"
+        " .deco svg.sm ellipse{fill:#f9c9d3;} .deco .leaf path{fill:#b9cfad;stroke:#7f9a73;stroke-width:1.3;} .deco .leaf .vein{fill:none;}"
+        " #dTL{left:28px;top:30px;} #dTL .bow{left:0;top:0;width:78px;height:54px;} #dTL .f1{left:70px;top:8px;width:34px;height:34px;} #dTL .lf1{left:96px;top:24px;width:30px;height:18px;transform:rotate(-20deg);}"
+        " #dTR{right:28px;top:30px;} #dTR .f2{right:4px;top:2px;width:42px;height:42px;} #dTR .f3{right:44px;top:24px;width:26px;height:26px;} #dTR .lf2{right:62px;top:6px;width:28px;height:17px;transform:rotate(200deg);}"
+        " #dBL{left:28px;bottom:30px;} #dBL .f4{left:6px;bottom:6px;width:32px;height:32px;} #dBL .lf3{left:34px;bottom:14px;width:28px;height:17px;transform:rotate(15deg);}"
+        " #dBR{right:28px;bottom:30px;} #dBR .bow2{right:0;bottom:0;width:66px;height:46px;} #dBR .f5{right:64px;bottom:10px;width:26px;height:26px;}")
+elif FRAME == "corners":
     FRAME_HTML = """      <div id="frame"><i class="corner" id="kTL"></i><i class="corner" id="kTR"></i><i class="corner" id="kBL"></i><i class="corner" id="kBR"></i></div>"""
     FRAME_JS = """      tl.from(".corner", { opacity: 0, scale: 0.4, duration: 0.55, ease: "power3.out", stagger: 0.07 }, 0.05);"""
     TH["css"] += (" .corner{position:absolute;width:120px;height:120px;border:0 solid rgba(255,248,240,.96);filter:drop-shadow(0 0 4px rgba(74,42,30,.35));}"
