@@ -16,3 +16,4 @@ work/boxcheck.jpg
 preview/
 final/
 models/*.onnx
+__pycache__/
