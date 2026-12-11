@@ -1,6 +1,25 @@
 # Video kenangan dengan anak — 10 Dis 2026
 
-Status: menunggu jawapan soalan (tujuan, panjang, nama/umur anak, mood, suara, moment wajib).
+Status: preview v1 sedang dibina.
+
+## Keputusan Ninie
+- Post social media (TikTok / IG Reels / YouTube Shorts), 9:16, vlog santai bercerita, suara asal sahaja (tiada muzik), SFX halus.
+- Anak: **Alya, 6 tahun**. Fokus: quality time ibu + Alya (babak cuba jaket dibuang, Iris tidak dimasukkan).
+- Rekaan **B "Bubble Pop"** tapi tulisan kecil; sarikata **rendah**; tiada teks/grafik atas muka sesiapa.
+- Hook **H2** ("The moment of truth… Can't wait to see what's inside…" — cliffhanger, reveal di hujung).
+- Penutup **C**: tiada teks, habis dengan "Okay, you happy?" / "Happy!".
+- Bahagian "reward" dimasukkan. Mall: **KL East Mall**.
+
+## Pipeline (jalankan dari folder anak/)
+1. `python3 edit/build_shots.py`  — EDL (`edit/edl.py`) → shot 2.5–4s, pilih sudut phone/kamera ikut muka, crop 9:16 (muka di atas sarikata)
+2. `python3 edit/storyboard.py work/sb.jpg` — semak visual
+3. `python3 edit/build_broll.py` — `hf/assets/broll.mp4`
+4. `python3 edit/build_audio.py` — `hf/assets/voice.wav` (-14 LUFS)
+5. `python3 edit/captions.py` → `python3 edit/make_sfx.py` → `python3 edit/gen_hf.py` — `hf/index.html`
+6. `cd hf && npx --yes hyperframes@0.10.15 render -q draft -o ../preview/preview.mp4`
+
+Sync multicam (audio xcorr): v10 = v01 − 77.805 s (sebelum ~v01 290 s), v01 − 74.860 s (selepas); v10 = v07 + 409.329 s; v08 = v07 − 293.451 s.
+v10 466–493 s = kamera rakam Iris di bilik lain (jangan guna).
 
 ## Peta fail (raw/, dari Google Drive)
 | Fail | Masa (waktu tempatan) | Isi |

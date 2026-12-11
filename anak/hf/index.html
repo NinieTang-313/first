@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Date berdua dengan Alya. Style B "Bubble Pop", small type (Ninie: tulisan kecik, jangan ganggu muka). */
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+      :root { --violet: #5b3fd6; --sun: #ffe14d; --sky: #4fc3ff; --sky-d: #2b8fd0; --rose: #ff7eb6; --rose-d: #d9508f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Fredoka", sans-serif; }
+      #vwrap { position: absolute; inset: 0; will-change: transform; }
+      #vwrap video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+      /* very soft bottom shade so white subtitles read on bright frames (does not touch faces) */
+      #shade { position: absolute; left: 0; right: 0; top: 1240px; height: 420px; pointer-events: none;
+        background: linear-gradient(180deg, rgba(30,15,60,0) 0%, rgba(30,15,60,.22) 45%, rgba(30,15,60,0) 100%); }
+      .cap { position: absolute; left: 90px; width: 860px; top: 1380px; height: 90px;
+        display: flex; align-items: flex-start; justify-content: center; text-align: center; }
+      .cap span { display: inline-block; font-weight: 700; font-size: 54px; line-height: 1.1; color: #fff; white-space: nowrap;
+        -webkit-text-stroke: 4px var(--violet); paint-order: stroke fill; text-shadow: 0 5px 0 var(--violet), 0 9px 16px rgba(40,20,90,.35); }
+      .cap b { font-weight: 700; color: var(--sun); }
+      .pill { position: absolute; --s: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .pill .main { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: calc(40px * var(--s)); color: #fff; background: var(--sky);
+        padding: calc(10px * var(--s)) calc(30px * var(--s)) calc(13px * var(--s)); border-radius: 999px; box-shadow: 0 6px 0 var(--sky-d), 0 12px 22px rgba(0,0,0,.22); transform: rotate(-2.5deg); white-space: nowrap; }
+      .pill .em { font-size: calc(38px * var(--s)); line-height: 1; }
+      .pill .sub { font-weight: 600; font-size: calc(26px * var(--s)); color: #fff; background: var(--rose); padding: calc(6px * var(--s)) calc(22px * var(--s)) calc(9px * var(--s)); border-radius: 999px;
+        box-shadow: 0 5px 0 var(--rose-d), 0 10px 18px rgba(0,0,0,.2); transform: rotate(2deg); white-space: nowrap; }
+      .pill .st { position: absolute; font-style: normal; color: var(--sun); font-size: 30px; text-shadow: 0 2px 0 var(--violet); }
+      .pill .s1 { left: -22px; top: -16px; } .pill .s2 { right: -18px; top: 46px; font-size: 22px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="93.54" data-width="1080" data-height="1920" data-fps="30">
+      <div id="vwrap">
+        <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="93.54" muted playsinline></video>
+      </div>
+      <div id="shade"></div>
+      <div class="pill clip" id="p_hook" data-start="1.18" data-duration="3.27" style="left:284px;top:200px;--s:1.0"><div class="main"><span class="tx">The moment of truth</span><span class="em">✨</span></div><i class="st s1">✦</i><i class="st s2">✦</i></div>
+      <div class="pill clip" id="p_intro" data-start="7.13" data-duration="2.6" style="left:605px;top:1120px;--s:1.0"><div class="main"><span class="tx">Date berdua</span><span class="em">💕</span></div><div class="sub">Mommy &amp; Alya</div><i class="st s1">✦</i><i class="st s2">✦</i></div>
+      <div class="pill clip" id="p_store" data-start="28.14" data-duration="3.7" style="left:357px;top:200px;--s:1.0"><div class="main"><span class="tx">KL East Mall</span><span class="em">📍</span></div><i class="st s1">✦</i><i class="st s2">✦</i></div>
+      <div class="pill clip" id="p_boxing" data-start="38.89" data-duration="2.6" style="left:336px;top:200px;--s:1.0"><div class="main"><span class="tx">Alya the boxer</span><span class="em">🥊</span></div><i class="st s1">✦</i><i class="st s2">✦</i></div>
+      <div class="pill clip" id="p_u1" data-start="59.67" data-duration="2.6" style="left:346px;top:200px;--s:1.0"><div class="main"><span class="tx">Unboxing time</span><span class="em">🥚</span></div><i class="st s1">✦</i><i class="st s2">✦</i></div>
+      <div class="cap clip" id="c0" data-start="0.24" data-duration="0.98"><span>Okay, now</span></div>
+      <div class="cap clip" id="c1" data-start="4.69" data-duration="1.02"><span>Can't wait to see</span></div>
+      <div class="cap clip" id="c2" data-start="5.71" data-duration="1.02"><span>what's <b>inside</b>...</span></div>
+      <div class="cap clip" id="c3" data-start="7.34" data-duration="0.48"><span>Hari ni,</span></div>
+      <div class="cap clip" id="c4" data-start="7.82" data-duration="0.8"><span>hari untuk kita</span></div>
+      <div class="cap clip" id="c5" data-start="8.62" data-duration="1.02"><span><b>spend</b> masa</span></div>
+      <div class="cap clip" id="c6" data-start="10.75" data-duration="0.5"><span>So, we are</span></div>
+      <div class="cap clip" id="c7" data-start="11.25" data-duration="1.75"><span>currently at</span></div>
+      <div class="cap clip" id="c8" data-start="13.0" data-duration="2.59"><span><b>sushi</b> restaurant.</span></div>
+      <div class="cap clip" id="c9" data-start="15.77" data-duration="2.42"><span><b>Carrot apple</b> juice.</span></div>
+      <div class="cap clip" id="c10" data-start="18.27" data-duration="0.78"><span>Try it.</span></div>
+      <div class="cap clip" id="c11" data-start="21.94" data-duration="0.62"><span><b>Good!</b></span></div>
+      <div class="cap clip" id="c12" data-start="22.56" data-duration="0.7"><span>Okay, kita tunggu</span></div>
+      <div class="cap clip" id="c13" data-start="23.26" data-duration="0.54"><span>semua makanan</span></div>
+      <div class="cap clip" id="c14" data-start="23.8" data-duration="1.04"><span>sampai dulu, okay?</span></div>
+      <div class="cap clip" id="c15" data-start="25.01" data-duration="0.98"><span>Boleh tengok je,</span></div>
+      <div class="cap clip" id="c16" data-start="25.99" data-duration="0.92"><span>tak boleh <b>sentuh.</b></span></div>
+      <div class="cap clip" id="c17" data-start="28.09" data-duration="0.56"><span>So kita orang pun</span></div>
+      <div class="cap clip" id="c18" data-start="28.65" data-duration="0.84"><span>pergilah</span></div>
+      <div class="cap clip" id="c19" data-start="30.55" data-duration="0.75"><span>Dah sampai</span></div>
+      <div class="cap clip" id="c20" data-start="31.75" data-duration="0.54"><span>ya Allah,</span></div>
+      <div class="cap clip" id="c21" data-start="32.29" data-duration="0.7"><span>ya Tuhanku.</span></div>
+      <div class="cap clip" id="c22" data-start="32.99" data-duration="0.82"><span>Anak I pula,</span></div>
+      <div class="cap clip" id="c23" data-start="33.81" data-duration="0.46"><span>dia nampak</span></div>
+      <div class="cap clip" id="c24" data-start="34.27" data-duration="0.66"><span><b>Toys R Us.</b></span></div>
+      <div class="cap clip" id="c25" data-start="34.93" data-duration="0.58"><span>Dia ajak masuk</span></div>
+      <div class="cap clip" id="c26" data-start="35.51" data-duration="0.7"><span><b>Toys R Us.</b></span></div>
+      <div class="cap clip" id="c27" data-start="36.21" data-duration="0.28"><span>Lepas tu,</span></div>
+      <div class="cap clip" id="c28" data-start="36.49" data-duration="0.66"><span>aku kena pula</span></div>
+      <div class="cap clip" id="c29" data-start="37.15" data-duration="0.78"><span>beli dekat dia</span></div>
+      <div class="cap clip" id="c30" data-start="37.93" data-duration="0.88"><span><b>telur</b> ni.</span></div>
+      <div class="cap clip" id="c31" data-start="42.48" data-duration="1.14"><span>Yeah, dia <b>excited</b> sangat,</span></div>
+      <div class="cap clip" id="c32" data-start="43.62" data-duration="0.8"><span>lama dah sebenarnya,</span></div>
+      <div class="cap clip" id="c33" data-start="44.42" data-duration="0.72"><span>dia nak <b>telur</b> ni.</span></div>
+      <div class="cap clip" id="c34" data-start="45.14" data-duration="0.6"><span>Lagi satu,</span></div>
+      <div class="cap clip" id="c35" data-start="45.74" data-duration="0.6"><span>I bagi dekat dia</span></div>
+      <div class="cap clip" id="c36" data-start="46.34" data-duration="0.4"><span>sebab dia dah</span></div>
+      <div class="cap clip" id="c37" data-start="46.74" data-duration="0.52"><span>boleh <b>baca,</b></span></div>
+      <div class="cap clip" id="c38" data-start="47.26" data-duration="0.56"><span>dia dah pandai</span></div>
+      <div class="cap clip" id="c39" data-start="47.82" data-duration="0.94"><span>buat <b>matematik,</b></span></div>
+      <div class="cap clip" id="c40" data-start="48.76" data-duration="0.98"><span>borrowing, carrying,</span></div>
+      <div class="cap clip" id="c41" data-start="49.74" data-duration="0.74"><span>semua tak ada masalah.</span></div>
+      <div class="cap clip" id="c42" data-start="50.48" data-duration="1.0"><span>So I rasa</span></div>
+      <div class="cap clip" id="c43" data-start="51.48" data-duration="1.04"><span>I boleh <b>reward</b> dia</span></div>
+      <div class="cap clip" id="c44" data-start="52.52" data-duration="0.76"><span>dan adik-adik dia</span></div>
+      <div class="cap clip" id="c45" data-start="53.28" data-duration="0.36"><span>pun adalah</span></div>
+      <div class="cap clip" id="c46" data-start="53.64" data-duration="1.28"><span>juga dapatkan.</span></div>
+      <div class="cap clip" id="c47" data-start="55.16" data-duration="0.5"><span>So, siapa nak</span></div>
+      <div class="cap clip" id="c48" data-start="55.66" data-duration="0.64"><span><b>unboxing</b> dulu?</span></div>
+      <div class="cap clip" id="c49" data-start="56.3" data-duration="0.83"><span>Ibu ke <b>kakak?</b></span></div>
+      <div class="cap clip" id="c50" data-start="57.21" data-duration="0.46"><span><b>Kakak!</b></span></div>
+      <div class="cap clip" id="c51" data-start="57.67" data-duration="0.56"><span>Okay, kakak</span></div>
+      <div class="cap clip" id="c52" data-start="58.23" data-duration="1.08"><span><b>unboxing</b> dulu.</span></div>
+      <div class="cap clip" id="c53" data-start="59.73" data-duration="0.75"><span>Oops,</span></div>
+      <div class="cap clip" id="c54" data-start="61.76" data-duration="0.73"><span>what's in there?</span></div>
+      <div class="cap clip" id="c55" data-start="62.68" data-duration="1.0"><span>Okay, buka ni</span></div>
+      <div class="cap clip" id="c56" data-start="63.68" data-duration="1.06"><span>baru boleh keluarkan</span></div>
+      <div class="cap clip" id="c57" data-start="64.74" data-duration="2.04"><span>anak-anak telur dia ni.</span></div>
+      <div class="cap clip" id="c58" data-start="66.82" data-duration="0.74"><span><b>Ta-da!</b></span></div>
+      <div class="cap clip" id="c59" data-start="67.74" data-duration="0.46"><span>Ya Allah,</span></div>
+      <div class="cap clip" id="c60" data-start="68.2" data-duration="1.02"><span><b>lamanya</b> nak buka</span></div>
+      <div class="cap clip" id="c61" data-start="69.22" data-duration="1.2"><span>telur kau ni.</span></div>
+      <div class="cap clip" id="c62" data-start="70.6" data-duration="0.6"><span>Audience,</span></div>
+      <div class="cap clip" id="c63" data-start="71.2" data-duration="0.88"><span>apa kata anda?</span></div>
+      <div class="cap clip" id="c64" data-start="72.4" data-duration="0.57"><span><b>Penguin!</b></span></div>
+      <div class="cap clip" id="c65" data-start="72.97" data-duration="1.24"><span>Is it a penguin?</span></div>
+      <div class="cap clip" id="c66" data-start="74.61" data-duration="1.98"><span><b>Penguin unicorn!</b></span></div>
+      <div class="cap clip" id="c67" data-start="76.87" data-duration="1.44"><span><b>Big</b> one!</span></div>
+      <div class="cap clip" id="c68" data-start="78.58" data-duration="0.88"><span>Perfect.</span></div>
+      <div class="cap clip" id="c69" data-start="79.73" data-duration="3.01"><span>What's inside?</span></div>
+      <div class="cap clip" id="c70" data-start="83.04" data-duration="1.22"><span><b>Oh my god!</b></span></div>
+      <div class="cap clip" id="c71" data-start="84.44" data-duration="0.7"><span>You kena</span></div>
+      <div class="cap clip" id="c72" data-start="85.14" data-duration="1.4"><span><b>terkejut</b> tau.</span></div>
+      <div class="cap clip" id="c73" data-start="86.54" data-duration="0.65"><span>You kena <b>terkejut.</b></span></div>
+      <div class="cap clip" id="c74" data-start="87.19" data-duration="0.72"><span><b>Terkejut!</b></span></div>
+      <div class="cap clip" id="c75" data-start="87.91" data-duration="1.08"><span>So her reaction</span></div>
+      <div class="cap clip" id="c76" data-start="88.99" data-duration="0.58"><span>be like,</span></div>
+      <div class="cap clip" id="c77" data-start="89.57" data-duration="0.76"><span><b>"Ini apa?"</b></span></div>
+      <div class="cap clip" id="c78" data-start="90.67" data-duration="1.06"><span>Okay, you <b>happy?</b></span></div>
+      <div class="cap clip" id="c79" data-start="91.73" data-duration="1.24"><span><b>Happy!</b></span></div>
+    </div>
+    <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="93.54" data-volume="1"></audio>
+    <audio id="sfx0" src="assets/sfx/pop.wav" data-start="1.20" data-duration="0.11" data-volume="0.22"></audio>
+    <audio id="sfx1" src="assets/sfx/whoosh.wav" data-start="6.90" data-duration="0.42" data-volume="0.16"></audio>
+    <audio id="sfx2" src="assets/sfx/pop.wav" data-start="7.15" data-duration="0.11" data-volume="0.22"></audio>
+    <audio id="sfx3" src="assets/sfx/whoosh.wav" data-start="27.91" data-duration="0.42" data-volume="0.16"></audio>
+    <audio id="sfx4" src="assets/sfx/pop.wav" data-start="28.16" data-duration="0.11" data-volume="0.22"></audio>
+    <audio id="sfx5" src="assets/sfx/whoosh.wav" data-start="38.66" data-duration="0.42" data-volume="0.16"></audio>
+    <audio id="sfx6" src="assets/sfx/pop.wav" data-start="38.91" data-duration="0.11" data-volume="0.22"></audio>
+    <audio id="sfx7" src="assets/sfx/whoosh.wav" data-start="42.26" data-duration="0.42" data-volume="0.16"></audio>
+    <audio id="sfx8" src="assets/sfx/whoosh.wav" data-start="59.44" data-duration="0.42" data-volume="0.16"></audio>
+    <audio id="sfx9" src="assets/sfx/pop.wav" data-start="59.69" data-duration="0.11" data-volume="0.22"></audio>
+    <audio id="sfx10" src="assets/sfx/sparkle.wav" data-start="66.80" data-duration="0.7" data-volume="0.16"></audio>
+    <audio id="sfx11" src="assets/sfx/sparkle.wav" data-start="83.02" data-duration="0.7" data-volume="0.16"></audio>
+    <audio id="sfx12" src="assets/sfx/sparkle.wav" data-start="91.71" data-duration="0.7" data-volume="0.16"></audio>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      for (const m of [{"t0": 0.0, "t1": 2.175, "ox": 50.0, "oy": 37.1, "z1": 1.035}, {"t0": 2.175, "t1": 4.35, "ox": 49.9, "oy": 38.6, "z1": 1.035}, {"t0": 4.35, "t1": 7.08, "ox": 38.3, "oy": 48.2, "z1": 1.035}, {"t0": 7.08, "t1": 10.68, "ox": 61.3, "oy": 31.6, "z1": 1.035}, {"t0": 10.68, "t1": 12.97, "ox": 83.9, "oy": 39.1, "z1": 1.035}, {"t0": 12.97, "t1": 15.49, "ox": 62.3, "oy": 38.0, "z1": 1.035}, {"t0": 15.49, "t1": 18.15, "ox": 42.1, "oy": 43.1, "z1": 1.035}, {"t0": 18.15, "t1": 19.01, "ox": 20.6, "oy": 46.1, "z1": 1.035}, {"t0": 19.01, "t1": 22.46, "ox": 46.9, "oy": 38.0, "z1": 1.035}, {"t0": 22.46, "t1": 24.9, "ox": 50.0, "oy": 40.0, "z1": 1.035}, {"t0": 24.9, "t1": 28.09, "ox": 26.6, "oy": 30.3, "z1": 1.035}, {"t0": 28.09, "t1": 31.79, "ox": 62.1, "oy": 32.6, "z1": 1.07}, {"t0": 31.79, "t1": 35.19, "ox": 25.0, "oy": 28.3, "z1": 1.07}, {"t0": 35.19, "t1": 38.84, "ox": 30.1, "oy": 37.6, "z1": 1.07}, {"t0": 38.84, "t1": 42.44, "ox": 50.0, "oy": 38.0, "z1": 1.035}, {"t0": 42.44, "t1": 45.07, "ox": 40.3, "oy": 38.6, "z1": 1.035}, {"t0": 45.07, "t1": 48.32, "ox": 52.7, "oy": 40.0, "z1": 1.035}, {"t0": 48.32, "t1": 51.57, "ox": 53.1, "oy": 38.0, "z1": 1.035}, {"t0": 51.57, "t1": 54.82, "ox": 43.1, "oy": 40.9, "z1": 1.035}, {"t0": 54.82, "t1": 57.03, "ox": 40.6, "oy": 40.3, "z1": 1.035}, {"t0": 57.03, "t1": 59.62, "ox": 42.3, "oy": 38.0, "z1": 1.035}, {"t0": 59.62, "t1": 62.39, "ox": 36.9, "oy": 47.4, "z1": 1.035}, {"t0": 62.39, "t1": 64.925, "ox": 50.0, "oy": 34.2, "z1": 1.035}, {"t0": 64.925, "t1": 67.46, "ox": 56.5, "oy": 56.9, "z1": 1.035}, {"t0": 67.46, "t1": 70.51, "ox": 50.0, "oy": 42.4, "z1": 1.035}, {"t0": 70.51, "t1": 72.18, "ox": 72.1, "oy": 35.8, "z1": 1.035}, {"t0": 72.18, "t1": 72.96, "ox": 49.9, "oy": 38.0, "z1": 1.035}, {"t0": 72.96, "t1": 74.29, "ox": 43.6, "oy": 47.2, "z1": 1.035}, {"t0": 74.29, "t1": 76.84, "ox": 49.9, "oy": 42.9, "z1": 1.035}, {"t0": 76.84, "t1": 78.34, "ox": 40.4, "oy": 46.0, "z1": 1.035}, {"t0": 78.34, "t1": 79.51, "ox": 50.0, "oy": 21.3, "z1": 1.035}, {"t0": 79.51, "t1": 81.895, "ox": 36.8, "oy": 44.6, "z1": 1.035}, {"t0": 81.895, "t1": 84.28, "ox": 42.2, "oy": 38.2, "z1": 1.035}, {"t0": 84.28, "t1": 87.83, "ox": 38.3, "oy": 39.1, "z1": 1.035}, {"t0": 87.83, "t1": 90.37, "ox": 43.5, "oy": 38.0, "z1": 1.035}, {"t0": 90.37, "t1": 93.54, "ox": 48.3, "oy": 44.1, "z1": 1.035}]) {
+        tl.set("#vwrap", { scale: 1, transformOrigin: m.ox + "% " + m.oy + "%" }, m.t0);
+        tl.to("#vwrap", { scale: m.z1, ease: "none", duration: m.t1 - m.t0 }, m.t0);
+      }
+      for (const p of [{"id": "p_hook", "t0": 1.18, "t1": 4.45}, {"id": "p_intro", "t0": 7.13, "t1": 9.73}, {"id": "p_store", "t0": 28.14, "t1": 31.84}, {"id": "p_boxing", "t0": 38.89, "t1": 41.49}, {"id": "p_u1", "t0": 59.67, "t1": 62.27}]) {
+        const el = "#" + p.id;
+        tl.fromTo(el + " .main", { scale: 0.4, rotate: -10, opacity: 0 }, { scale: 1, rotate: -2.5, opacity: 1, duration: 0.38, ease: "back.out(2.4)" }, p.t0);
+        tl.fromTo(el + " .sub", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(2.4)" }, p.t0 + 0.12);
+        tl.fromTo(el + " .st", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, stagger: 0.08, ease: "back.out(3)" }, p.t0 + 0.18);
+        tl.to(el + " .st", { rotate: 25, duration: (p.t1 - p.t0) - 0.6, ease: "sine.inOut" }, p.t0 + 0.5);
+        tl.to(el, { y: -6, duration: (p.t1 - p.t0) / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, p.t0);
+        tl.to(el, { scale: 0.7, opacity: 0, duration: 0.2, ease: "power2.in" }, p.t1 - 0.2);
+      }
+      for (const id of ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6", "#c7", "#c8", "#c9", "#c10", "#c11", "#c12", "#c13", "#c14", "#c15", "#c16", "#c17", "#c18", "#c19", "#c20", "#c21", "#c22", "#c23", "#c24", "#c25", "#c26", "#c27", "#c28", "#c29", "#c30", "#c31", "#c32", "#c33", "#c34", "#c35", "#c36", "#c37", "#c38", "#c39", "#c40", "#c41", "#c42", "#c43", "#c44", "#c45", "#c46", "#c47", "#c48", "#c49", "#c50", "#c51", "#c52", "#c53", "#c54", "#c55", "#c56", "#c57", "#c58", "#c59", "#c60", "#c61", "#c62", "#c63", "#c64", "#c65", "#c66", "#c67", "#c68", "#c69", "#c70", "#c71", "#c72", "#c73", "#c74", "#c75", "#c76", "#c77", "#c78", "#c79"]) {
+        const el = document.querySelector(id);
+        tl.fromTo(id + " span", { scale: 0.82, y: 8, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.14, ease: "back.out(2.2)" }, parseFloat(el.dataset.start));
+      }
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

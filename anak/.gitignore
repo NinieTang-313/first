@@ -4,4 +4,15 @@ work/audio/
 work/*.jpg
 options/img/*.png
 work/strips/
-hf/
+hf/assets/broll.mp4
+hf/assets/voice.wav
+hf/renders/
+hf/node_modules/
+work/seg/
+work/a48/
+work/*.wav
+work/sb*.jpg
+work/boxcheck.jpg
+preview/
+final/
+models/*.onnx
