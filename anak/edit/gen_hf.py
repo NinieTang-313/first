@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(f"{ROOT}/edit/shots.json"))
 CAPS = json.load(open(f"{ROOT}/edit/captions.json"))
 DUR = S["dur"]; W, H = 1080, 1920
-CAP_Y = 1380                     # subtitle top (low, but clear of the platform UI at the bottom)
+CAP_Y = 1450                     # subtitle top (low, but clear of the platform UI at the bottom)
 SAFE_X0, SAFE_X1 = 90, 950       # right rail of TikTok/Reels/Shorts starts ~x 960
 
 def shots_between(t0, t1): return [s for s in S["shots"] if s["o0"] < t1 and s["o1"] > t0]
@@ -104,7 +104,7 @@ doc = f"""<!doctype html>
       #vwrap {{ position: absolute; inset: 0; will-change: transform; }}
       #vwrap video {{ width: 1080px; height: 1920px; object-fit: cover; display: block; }}
       /* very soft bottom shade so white subtitles read on bright frames (does not touch faces) */
-      #shade {{ position: absolute; left: 0; right: 0; top: 1240px; height: 420px; pointer-events: none;
+      #shade {{ position: absolute; left: 0; right: 0; top: 1300px; height: 420px; pointer-events: none;
         background: linear-gradient(180deg, rgba(30,15,60,0) 0%, rgba(30,15,60,.22) 45%, rgba(30,15,60,0) 100%); }}
       .cap {{ position: absolute; left: {SAFE_X0}px; width: {SAFE_X1 - SAFE_X0}px; top: {CAP_Y}px; height: 90px;
         display: flex; align-items: flex-start; justify-content: center; text-align: center; }}

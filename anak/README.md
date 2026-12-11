@@ -1,6 +1,6 @@
 # Video kenangan dengan anak — 10 Dis 2026
 
-Status: preview v1 sedang dibina.
+Status: preview v1 dihantar (preview/preview_v1_kecil.mp4), menunggu komen Ninie sebelum render final.
 
 ## Keputusan Ninie
 - Post social media (TikTok / IG Reels / YouTube Shorts), 9:16, vlog santai bercerita, suara asal sahaja (tiada muzik), SFX halus.
