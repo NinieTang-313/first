@@ -2,3 +2,6 @@
 raw/
 work/audio/
 work/*.jpg
+options/img/*.png
+work/strips/
+hf/

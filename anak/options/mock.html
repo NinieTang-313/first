@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Patrick;src:url(fonts/patrick-hand-latin-400-normal.woff2)}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-600-italic.woff2);font-style:italic;font-weight:600}
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#000}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.safe{position:absolute;border:3px dashed rgba(255,255,255,.0)}
+/* ---------- A: Diari Scrapbook ---------- */
+.A .cap{position:absolute;left:0;right:0;top:1230px;display:flex;justify-content:center}
+.A .cap span{font-family:Patrick;font-size:70px;line-height:1.05;color:#2a2622;background:#fff8e8;padding:10px 30px 6px;
+  transform:rotate(-1.6deg);box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative}
+.A .cap span::before,.A .cap span::after{content:"";position:absolute;top:-16px;width:90px;height:32px;background:rgba(255,190,150,.85)}
+.A .cap span::before{left:-26px;transform:rotate(-28deg)} .A .cap span::after{right:-26px;transform:rotate(24deg)}
+.A .cap b{font-weight:400;background:linear-gradient(transparent 58%,#ffd84a 58%,#ffd84a 92%,transparent 92%)}
+.A .title{position:absolute;left:120px;top:250px;width:560px;background:#fff;padding:26px 26px 30px;transform:rotate(-4deg);
+  box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:center}
+.A .title::before{content:"";position:absolute;left:50%;top:-22px;width:170px;height:44px;margin-left:-85px;background:rgba(170,215,190,.9);transform:rotate(3deg)}
+.A .title h1{font-family:Caveat;font-size:96px;line-height:.95;color:#e2553c}
+.A .title p{font-family:Patrick;font-size:40px;color:#4a4038;margin-top:6px}
+.A .stamp{position:absolute;right:150px;top:120px;font-family:Jakarta;font-weight:800;font-size:34px;color:#ff8a2a;letter-spacing:.08em;
+  text-shadow:0 0 8px rgba(255,120,30,.7)}
+.A .tag{position:absolute;left:110px;top:300px;font-family:Caveat;font-size:84px;color:#fff;transform:rotate(-6deg);
+  text-shadow:0 4px 0 #e2553c,0 8px 18px rgba(0,0,0,.35)}
+/* ---------- B: Bubble Pop ---------- */
+.B .cap{position:absolute;left:90px;right:90px;top:1220px;text-align:center}
+.B .cap span{font-family:Fredoka;font-weight:700;font-size:84px;line-height:1.04;color:#fff;
+  -webkit-text-stroke:5px #5b3fd6;paint-order:stroke fill;text-shadow:0 8px 0 #5b3fd6,0 14px 22px rgba(40,20,90,.35)}
+.B .cap b{color:#ffe14d}
+.B .title{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.B .pill{font-family:Fredoka;font-weight:700;font-size:92px;color:#fff;background:#4fc3ff;padding:18px 54px 22px;border-radius:999px;
+  box-shadow:0 10px 0 #2b8fd0,0 20px 30px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.B .pill.small{font-size:50px;background:#ff7eb6;box-shadow:0 8px 0 #d9508f,0 16px 24px rgba(0,0,0,.25);transform:rotate(2deg);padding:12px 40px 16px}
+.B .star{position:absolute;font-size:70px}
+.B .tag{position:absolute;left:130px;top:280px}
+/* ---------- C: Cinematic Lembut ---------- */
+.C #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 58%,rgba(0,0,0,.45) 80%,rgba(0,0,0,.2))}
+.C .cap{position:absolute;left:120px;right:120px;top:1270px;text-align:center}
+.C .cap span{font-family:Jakarta;font-weight:600;font-size:58px;line-height:1.15;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.C .cap b{font-weight:800;color:#ffe3b8}
+.C .title{position:absolute;left:0;right:0;top:230px;text-align:center;color:#fff}
+.C .title .k{font-family:Jakarta;font-weight:800;font-size:28px;letter-spacing:.42em;opacity:.9}
+.C .title h1{font-family:Fraunces;font-style:italic;font-weight:600;font-size:124px;line-height:1;margin-top:14px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.C .title .ln{width:120px;height:3px;background:#fff;margin:22px auto 0;opacity:.85}
+</style></head>
+<body>
+<img id="bg">
+<div id="ui"></div>
+<script>
+const q=new URLSearchParams(location.search), o=q.get("o"), f=q.get("f");
+document.body.className=o; document.getElementById("bg").src="img/f"+f+".jpg";
+const U={
+ A:{1:`<div class="stamp">10 12 '26</div><div class="title"><h1>date berdua<br>dengan Alya</h1><p>Mommy &amp; Alya ♡</p></div>
+       <div class="cap"><span>Hari ni hari <b>untuk kita</b></span></div>`,
+    2:`<div class="stamp">10 12 '26</div><div class="tag">unboxing time!</div><div class="cap"><span>Can't wait to <b>see</b></span></div>`,
+    3:`<div class="stamp">10 12 '26</div><div class="tag">Alya the boxer</div><div class="cap"><span><b>Sepak</b> sepak!</span></div>`},
+ B:{1:`<div class="title"><div class="pill">Date berdua 💕</div><div class="pill small">Mommy &amp; Alya</div></div>
+       <div class="cap"><span>Hari ni hari <b>untuk kita</b></span></div>`,
+    2:`<div class="title"><div class="pill">Unboxing! 🥚</div></div><div class="star" style="left:120px;top:520px">✨</div><div class="star" style="right:150px;top:600px">⭐</div>
+       <div class="cap"><span>Can't wait to <b>see</b></span></div>`,
+    3:`<div class="title"><div class="pill small">Alya the boxer 🥊</div></div><div class="cap"><span><b>Sepak</b> sepak!</span></div>`},
+ C:{1:`<div id="shade"></div><div class="title"><div class="k">BAB 01 · 7:47 PM</div><h1>date berdua</h1><div class="ln"></div></div>
+       <div class="cap"><span>Hari ni hari <b>untuk kita</b></span></div>`,
+    2:`<div id="shade"></div><div class="title"><div class="k">BAB 04 · RUMAH</div><h1>unboxing</h1><div class="ln"></div></div>
+       <div class="cap"><span>Can't wait to <b>see</b></span></div>`,
+    3:`<div id="shade"></div><div class="title"><div class="k">BAB 03 · 9:01 PM</div><h1>Alya the boxer</h1><div class="ln"></div></div>
+       <div class="cap"><span><b>Sepak</b> sepak!</span></div>`}};
+document.getElementById("ui").innerHTML=U[o][f];
+</script></body></html>
