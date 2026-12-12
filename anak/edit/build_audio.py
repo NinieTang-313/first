@@ -34,7 +34,9 @@ for k, p in enumerate(pcs):
     target = -30.0 if amb[p["beat"]] else -15.0
     g = np.clip(target - p90(x), -12, 14)
     x *= 10 ** (g / 20)
-    f = int(SR * 0.012)
+    if p.get("tail"):                  # the tail holds the picture only: silence (never the next word)
+        keep = n - round(p["tail"] * SR); x[keep:] = 0; f3 = int(SR * 0.03); x[keep - f3:keep] *= np.linspace(1, 0, f3)
+    f = int(SR * 0.02)
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     if k == len(pcs) - 1:              # gentle fade on the very end
         f2 = int(SR * 0.45); x[-f2:] *= np.linspace(1, 0, f2)

@@ -22,15 +22,20 @@ def hits(rect, t0, t1, pad=28):
 
 # ---- pills (motion-graphic labels) ------------------------------------------------------------
 PILLS = []
+def src_to_out(ps, src, t):
+    """source moment -> output time (through the piece holding it, else the next piece after it)"""
+    for x in ps:
+        if x["src"] == src and x["t0"] <= t <= x["t1"]: return x["o0"] + t - x["t0"]
+    later = [x for x in ps if x["src"] == src and x["t0"] > t]
+    return later[0]["o0"] if later else ps[-1]["o0"]
+
 for b in BEATS:
     if "pill" not in b: continue
-    p = b["pill"]; ps = [x for x in S["pieces"] if x["beat"] == b["id"]]
-    t0 = ps[0]["o0"] + 0.05 + p.get("at", 0)
-    if b["id"] == "hook":       # shown exactly while "the moment of truth" is spoken
-        t0, t1 = 1.18, 4.45
-    else:
+    ps = [x for x in S["pieces"] if x["beat"] == b["id"]]
+    for j, p in enumerate(b["pill"] if isinstance(b["pill"], list) else [b["pill"]]):
+        t0 = src_to_out(ps, *p["at_src"]) if "at_src" in p else ps[0]["o0"] + 0.05 + p.get("at", 0)
         t1 = min(t0 + p.get("dur", 2.6), ps[-1]["o1"] - 0.05)
-    PILLS.append(dict(id=f"p_{b['id']}", t0=round(t0, 2), t1=round(t1, 2), text=p["text"], emoji=p["emoji"], sub=p.get("sub")))
+        PILLS.append(dict(id=f"p_{b['id']}{j or ''}", t0=round(t0, 2), t1=round(t1, 2), text=p["text"], emoji=p["emoji"], sub=p.get("sub")))
 
 def pill_size(pl, sc=1.0):
     w = (len(pl["text"]) * 21 + 58 + 56) * sc; h = 74 * sc
@@ -51,12 +56,11 @@ for pl in PILLS:
     print("pill", pl["id"], pl["t0"], pl["t1"], "scale", pl["sc"], "at", pl["x"], pl["y"], pl["where"])
 
 # ---- stickers: small animated emoji at funny moments (Ninie: "add more something else"), never on a face or a pill --------
-STICK = {"*sushi* restaurant.": "🍣", "*Carrot apple* juice.": "🥕", "tak boleh *sentuh.*": "👀", "Natto, it's *good!*": "👍",
-         "nak tunggu *berjanggut* lah,": "⏳", "the *camera?*": "🎥", "Ni *teddy bear* ni.": "🧸", "*songeh* kau,": "😂",
-         "dia macam ada *lock.*": "🔒", "Jangan *kacau.*": "🙅", "*serabut* ya.": "🙈", "She got *three* stickers.": "🌟",
-         "Eh, *bracelet!*": "💎", "*Penguin!*": "🐧", "*Penguin unicorn!*": "🦄",
-         "*Oh my god!*": "😱", "*Fantastic.*": "🎉", "It's a penguin.": "🐧", "What the *heck*": "🤔", "Jangan *over,*": "✋",
-         "*terkejut* tau.": "😲", "Keluar ke *slime?*": "🫧", "*Happy!*": "💖", "*Emosi* mak ya,": "🥲"}
+STICK = {"*sushi* restaurant.": "🍣", "*Carrot apple* juice.": "🥕", "Natto, it's *good!*": "👍", "*Toys R Us.*": "🛒",
+         "boleh *baca,*": "📚", "buat *matematik,*": "➕", "Ni *teddy bear* ni.": "🧸",
+         "dia macam ada *lock.*": "🔒", "*Ta-da!*": "🎊", "She got *three* stickers.": "🌟", "Eh, *bracelet!*": "💎",
+         "*Penguin!*": "🐧", "*Penguin unicorn!*": "🦄", "*Oh my god!*": "😱", "*Fantastic.*": "🎉", "It's a penguin.": "🐧",
+         "What is this?": "🤔", "Keluar ke *slime?*": "🫧", "*Happy!*": "💖"}
 STICKERS = []
 SZ = 140
 def busy(rect, t0, t1, items):
@@ -94,7 +98,7 @@ def cap_html(t):
 cuts = {b["id"]: [p for p in S["pieces"] if p["beat"] == b["id"]][0]["o0"] for b in BEATS}
 SFX = [("pop", pl["t0"] + 0.02, 0.22) for pl in PILLS]
 SFX += [("pop", k["t0"] + 0.02, 0.10) for k in STICKERS]
-SFX += [("whoosh", cuts[k] - 0.18, 0.15) for k in ("intro", "store", "excited", "r1", "r2", "r3", "u3", "outro")]
+SFX += [("whoosh", cuts[k] - 0.18, 0.15) for k in ("intro", "boxing", "home", "r1", "r2", "r3", "u4", "outro")]
 for c in CAPS:
     if any(k in c["text"] for k in ("Ta-da", "Oh my god", "Happy!", "bracelet", "Whoa!")): SFX.append(("sparkle", c["s"] - 0.02, 0.14))
 SL = {n: round(wave.open(f"{ROOT}/hf/assets/sfx/{n}.wav").getnframes() / 48000, 3) for n in ("pop", "whoosh", "sparkle")}

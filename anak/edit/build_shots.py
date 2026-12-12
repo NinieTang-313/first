@@ -3,7 +3,8 @@ compute a 9:16 crop that keeps faces in frame and above the caption band. Writes
 import json, os, subprocess, sys, concurrent.futures as cf
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(__file__))
-from edl import BEATS, CAM, CAM_EXCLUDE
+from edl import BEATS, CAM, CAM_EXCLUDE, KEEP
+from pieces import expand
 from lib import frame, faces, cam_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,9 +17,12 @@ FIT_Y = 560                            # top of the picture in "fit" shots
 # ---- 1. timeline of pieces ----------------------------------------------------------
 pieces, T = [], 0.0
 for b in BEATS:
-    for i, (src, t0, t1) in enumerate(b["a"]):
-        d = t1 - t0 + (b.get("tail", 0) if i == len(b["a"]) - 1 else 0)
-        pieces.append(dict(beat=b["id"], src=src, t0=t0, t1=t0 + d, o0=T, o1=T + d, vid=b["vid"], first=i == 0))
+    sub, warn = expand(b, KEEP)
+    for w in warn: print("cut warning:", w)
+    for i, (pi, src, t0, t1) in enumerate(sub):
+        d = t1 - t0 + (b.get("tail", 0) if i == len(sub) - 1 else 0)
+        pieces.append(dict(beat=b["id"], pi=pi, src=src, t0=t0, t1=t0 + d, o0=T, o1=T + d, vid=b["vid"], first=i == 0,
+                           tail=round(d - (t1 - t0), 3)))
         T += d
 DUR = round(T, 3)
 
@@ -32,7 +36,8 @@ for b in BEATS:
             d = d if d is not None else end - o
             shots.append(dict(beat=b["id"], clip=clip, src=clip, inn=0.0, o0=o, o1=o + d, force="own", zoom=1.0)); o += d
         continue
-    for pi, p in enumerate(ps):
+    for p in ps:
+        pi = p["pi"]
         d = p["o1"] - p["o0"]
         n = max(1, int(round(d / TARGET)))
         if d / n > MAXS: n += 1
@@ -96,12 +101,49 @@ def main_faces(a):
         keep += [f for f in fs if f["w"] * f["h"] >= 0.4 * big]
     return keep
 
+def sharpness(a, d):
+    """Laplacian variance of the main face (mid sample), on a 160 px wide patch: low = blurred / out of focus"""
+    mf = main_faces(a)
+    if not mf: return 0.0
+    f = max(mf, key=lambda f: f["w"] * f["h"])
+    key = f"sharp|{a['clip']}|{a['t']:.3f}|{d:.3f}"
+    if key not in cache:
+        img = frame(a["clip"], a["t"] + d * 0.5)
+        x0, y0 = int(max(0, f["x"] - f["w"] * 0.15)), int(max(0, f["y"] - f["h"] * 0.15))
+        patch = img[y0:int(f["y"] + f["h"] * 1.15), x0:int(f["x"] + f["w"] * 1.15)]
+        if patch.size == 0: cache[key] = 0.0
+        else:
+            g = cv2.cvtColor(cv2.resize(patch, (160, int(160 * patch.shape[0] / patch.shape[1]))), cv2.COLOR_BGR2GRAY)
+            cache[key] = float(cv2.Laplacian(g, cv2.CV_64F).var())
+    return cache[key]
+
+def cam_good(a, d):
+    """Lumos camera shot is preferred when Alya's face is there, sharp, and not too close for a 9:16 crop"""
+    mf = main_faces(a)
+    if score(a) < 0.66 or not mf: return False
+    fw = max(f["w"] for f in mf) / 1148          # face width relative to the 9:16 crop of the 4K frame
+    return 0.10 <= fw <= 0.55 and sharpness(a, d) >= SHARP_MIN
+
+def gsharp(a, d):
+    """whole-frame Laplacian variance at 480 px: low = motion blur / out of focus (toy close-ups are fine above ~200)"""
+    key = f"gsharp|{a['clip']}|{a['t']:.3f}|{d:.3f}"
+    if key not in cache:
+        img = frame(a["clip"], a["t"] + d * 0.5)
+        img = img[:2040] if a["clip"] == "v10" else img
+        g = cv2.cvtColor(cv2.resize(img, (480, int(480 * img.shape[0] / img.shape[1]))), cv2.COLOR_BGR2GRAY)
+        cache[key] = float(cv2.Laplacian(g, cv2.CV_64F).var())
+    return cache[key]
+
+SHARP_MIN = 18      # face patch (the Lumos picture is softer than the phone's, but clearly fine above this)
+GSHARP_MIN = 200
 prev_angle = None
 for i, (sh, r) in enumerate(zip(shots, res)):
+    d = sh["o1"] - sh["o0"]
     if sh["force"] in r: choice = sh["force"]
-    elif "cam" in r:
-        so, sc = score(r["own"]), score(r["cam"])
-        choice = "cam" if sc > so + 0.3 else "own" if so > sc + 0.3 else ("cam" if prev_angle == "own" else "own")
+    elif "cam" in r and cam_good(r["cam"], d): choice = "cam"
+    elif ("cam" in r and prev_angle == "own" and main_faces(r["own"]) and not main_faces(r["cam"])
+          and gsharp(r["cam"], d) >= GSHARP_MIN): choice = "cam"          # sharp close-up of the toy as a cutaway
+    elif "cam" in r and not main_faces(r["own"]) and score(r["cam"]) > score(r["own"]): choice = "cam"
     else: choice = "own"
     a = r[choice]; prev_angle = choice
     sh["angle"], sh["clip"], sh["in"] = choice, a["clip"], round(a["t"], 3)
@@ -169,6 +211,7 @@ for sh in shots:
     sh["face_in_band"] = any(f[1] + f[3] > CAP_TOP and f[1] < CAP_BOT for f in of)
     for k in ("base", "mf", "force", "focus_fix", "nofix"): sh.pop(k, None)
 
+json.dump(cache, open(CACHE, "w"))
 json.dump(dict(dur=DUR, pieces=pieces, shots=shots), open(f"{ROOT}/edit/shots.json", "w"), indent=1)
 for s in shots:
     print(f"{s['o0']:6.2f}-{s['o1']:6.2f} {s['beat']:8s} {s['angle']:3s} {s['clip']:7s} @{s['in']:8.2f} "
