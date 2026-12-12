@@ -11,6 +11,7 @@ RAW = f"{ROOT}/raw"
 W, H = 1080, 1920
 CAP_TOP, CAP_BOT = 1360, 1530          # caption band (output px); faces must stay above it
 TARGET, MAXS = 3.2, 4.0
+FIT_Y = 560                            # top of the picture in "fit" shots
 
 # ---- 1. timeline of pieces ----------------------------------------------------------
 pieces, T = [], 0.0
@@ -36,10 +37,14 @@ for b in BEATS:
         n = max(1, int(round(d / TARGET)))
         if d / n > MAXS: n += 1
         force = b["angles"][pi] if "angles" in b else None
+        vs = b.get("vshift", 0.0); vs = vs[pi] if isinstance(vs, list) else vs
+        fit = b.get("fit", False); fit = fit[pi] if isinstance(fit, list) else fit
+        ff = b.get("focus")
+        if ff is not None and isinstance(ff[0], (list, type(None))): ff = ff[pi]     # per-piece focus
         for k in range(n):
             a = p["o0"] + d * k / n
-            shots.append(dict(beat=b["id"], src=p["src"], inn=p["t0"] + d * k / n, o0=a, o1=a + d / n,
-                              force=force, zoom=b.get("zoom", 1.0), focus_fix=b.get("focus")))
+            shots.append(dict(beat=b["id"], src=p["src"], inn=p["t0"] + vs + d * k / n, o0=a, o1=a + d / n,
+                              force=force, zoom=b.get("zoom", 1.0), focus_fix=ff, fit=fit))
 
 # ---- 3. analyse angles (cached) --------------------------------------------------------
 CACHE = f"{ROOT}/work/face_cache.json"
@@ -107,7 +112,7 @@ for i, (sh, r) in enumerate(zip(shots, res)):
         fy = float(np.median([f["y"] + f["h"] / 2 for f in mf if f["w"] * f["h"] >= 0.4 * big["w"] * big["h"]]))
     else:
         fx, fy = sw / 2, shh * 0.4
-    if sh.get("focus_fix"): fx, fy = sh["focus_fix"]; mf = []
+    if sh.get("focus_fix"): fx, fy = sh["focus_fix"]; sh["nofix"] = True   # hand-set framing: no auto lift/zoom, faces still recorded
     sh["focus"] = [round(fx), round(fy)]
     # base 9:16 window
     if sw > shh:
@@ -135,12 +140,12 @@ def out_faces(mf, c):
             for f in mf if c[0] <= f["x"] + f["w"] / 2 <= c[0] + c[2] and c[1] <= f["y"] + f["h"] / 2 <= c[1] + c[3]]
 
 for sh in shots:
-    z = sh["zoom"] * (1.16 if sh["punch"] else 1.0)
+    z = sh["zoom"] * (1.16 if sh["punch"] and not sh.get("fit") else 1.0)
     c = window(sh["base"], z, *sh["focus"])
     of = out_faces(sh["mf"], c)
     # keep every face above the caption band: zoom a little and lift the face if needed
     def bad(of): return any(f[1] + f[3] > CAP_TOP - 30 and f[1] < CAP_BOT for f in of)
-    if bad(of) and sh["mf"]:
+    if bad(of) and sh["mf"] and not sh.get("nofix"):
         top = min(f["y"] for f in sh["mf"])
         for z2 in (z, 1.12, 1.2, 1.28):
             if z2 < z: continue
@@ -151,12 +156,18 @@ for sh in shots:
             of2 = out_faces(sh["mf"], c2)
             z, c, of = z2, c2, of2
             if not bad(of2): break
+    if sh.get("fit"):          # whole landscape frame over a blurred copy of itself (face too big for a 9:16 crop)
+        sw, shh = sh["src_w"], sh["src_h"]
+        bh = 2040 if sh["clip"] == "v10" else shh          # action cam: keep the date stamp out
+        c = [0, 0, sw, bh]; sc = W / sw; y0 = FIT_Y
+        of = [[round(f["x"] * sc), round(f["y"] * sc + y0), round(f["w"] * sc), round(f["h"] * sc)] for f in sh["mf"]]
+        z = 1.0
     sh["zoom"] = round(z, 3)
     sh["crop"] = [round(v) for v in c]
     sh["faces"] = of
     sh["o0"], sh["o1"] = round(sh["o0"], 3), round(sh["o1"], 3)
     sh["face_in_band"] = any(f[1] + f[3] > CAP_TOP and f[1] < CAP_BOT for f in of)
-    for k in ("base", "mf", "force", "focus_fix"): sh.pop(k, None)
+    for k in ("base", "mf", "force", "focus_fix", "nofix"): sh.pop(k, None)
 
 json.dump(dict(dur=DUR, pieces=pieces, shots=shots), open(f"{ROOT}/edit/shots.json", "w"), indent=1)
 for s in shots:

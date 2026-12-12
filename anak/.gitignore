@@ -17,3 +17,8 @@ preview/
 final/
 models/*.onnx
 __pycache__/
+hf/assets/fonts/NotoColorEmoji.ttf
+work/snap*/
+work/*.log
+work/*_log.txt
+work/edl_before_snap.py

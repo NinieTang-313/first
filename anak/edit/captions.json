@@ -85,318 +85,888 @@
   "e": 26.91
  },
  {
-  "text": "So kita orang pun",
+  "text": "This is my dish,",
   "s": 28.09,
-  "e": 28.65
+  "e": 29.63
+ },
+ {
+  "text": "*natto,*",
+  "s": 29.63,
+  "e": 30.73
+ },
+ {
+  "text": "and also",
+  "s": 30.75,
+  "e": 31.73
+ },
+ {
+  "text": "This is *natto.*",
+  "s": 33.54,
+  "e": 34.82
+ },
+ {
+  "text": "Wanna try natto?",
+  "s": 35.05,
+  "e": 36.45
+ },
+ {
+  "text": "Natto, it's *good!*",
+  "s": 36.8,
+  "e": 38.15
+ },
+ {
+  "text": "Here it is.",
+  "s": 38.51,
+  "e": 40.71
+ },
+ {
+  "text": "Is that natto?",
+  "s": 40.84,
+  "e": 42.14
+ },
+ {
+  "text": "Thank you.",
+  "s": 42.38,
+  "e": 43.53
+ },
+ {
+  "text": "So kita orang pun",
+  "s": 55.49,
+  "e": 56.05
  },
  {
   "text": "pergilah",
-  "s": 28.65,
-  "e": 29.49
+  "s": 56.05,
+  "e": 56.89
  },
  {
   "text": "Dah sampai",
-  "s": 30.55,
-  "e": 31.3
+  "s": 57.95,
+  "e": 58.7
  },
  {
   "text": "ya Allah,",
-  "s": 31.75,
-  "e": 32.29
+  "s": 59.15,
+  "e": 59.69
  },
  {
   "text": "ya Tuhanku.",
-  "s": 32.29,
-  "e": 32.99
+  "s": 59.69,
+  "e": 60.39
  },
  {
   "text": "Anak I pula,",
-  "s": 32.99,
-  "e": 33.81
+  "s": 60.39,
+  "e": 61.21
  },
  {
   "text": "dia nampak",
-  "s": 33.81,
-  "e": 34.27
+  "s": 61.21,
+  "e": 61.67
  },
  {
   "text": "*Toys R Us.*",
-  "s": 34.27,
-  "e": 34.93
+  "s": 61.67,
+  "e": 62.33
  },
  {
   "text": "Dia ajak masuk",
-  "s": 34.93,
-  "e": 35.51
+  "s": 62.33,
+  "e": 62.91
  },
  {
   "text": "*Toys R Us.*",
-  "s": 35.51,
-  "e": 36.21
+  "s": 62.91,
+  "e": 63.61
  },
  {
   "text": "Lepas tu,",
-  "s": 36.21,
-  "e": 36.49
+  "s": 63.61,
+  "e": 63.89
  },
  {
   "text": "aku kena pula",
-  "s": 36.49,
-  "e": 37.15
+  "s": 63.89,
+  "e": 64.55
  },
  {
   "text": "beli dekat dia",
-  "s": 37.15,
-  "e": 37.93
+  "s": 64.55,
+  "e": 65.33
  },
  {
   "text": "*telur* ni.",
-  "s": 37.93,
-  "e": 38.81
+  "s": 65.33,
+  "e": 66.21
  },
  {
   "text": "Yeah, dia *excited* sangat,",
-  "s": 42.48,
-  "e": 43.62
+  "s": 69.88,
+  "e": 71.02
  },
  {
   "text": "lama dah sebenarnya,",
-  "s": 43.62,
-  "e": 44.42
+  "s": 71.02,
+  "e": 71.82
  },
  {
   "text": "dia nak *telur* ni.",
-  "s": 44.42,
-  "e": 45.14
+  "s": 71.82,
+  "e": 72.54
  },
  {
   "text": "Lagi satu,",
-  "s": 45.14,
-  "e": 45.74
+  "s": 72.54,
+  "e": 73.14
  },
  {
   "text": "I bagi dekat dia",
-  "s": 45.74,
-  "e": 46.34
+  "s": 73.14,
+  "e": 73.74
  },
  {
   "text": "sebab dia dah",
-  "s": 46.34,
-  "e": 46.74
+  "s": 73.74,
+  "e": 74.14
  },
  {
   "text": "boleh *baca,*",
-  "s": 46.74,
-  "e": 47.26
+  "s": 74.14,
+  "e": 74.66
  },
  {
   "text": "dia dah pandai",
-  "s": 47.26,
-  "e": 47.82
+  "s": 74.66,
+  "e": 75.22
  },
  {
   "text": "buat *matematik,*",
-  "s": 47.82,
-  "e": 48.76
+  "s": 75.22,
+  "e": 76.16
  },
  {
   "text": "borrowing, carrying,",
-  "s": 48.76,
-  "e": 49.74
+  "s": 76.16,
+  "e": 77.14
  },
  {
   "text": "semua tak ada masalah.",
-  "s": 49.74,
-  "e": 50.48
+  "s": 77.14,
+  "e": 77.88
  },
  {
   "text": "So I rasa",
-  "s": 50.48,
-  "e": 51.48
+  "s": 77.88,
+  "e": 78.88
  },
  {
   "text": "I boleh *reward* dia",
-  "s": 51.48,
-  "e": 52.52
+  "s": 78.88,
+  "e": 79.92
  },
  {
   "text": "dan adik-adik dia",
-  "s": 52.52,
-  "e": 53.28
+  "s": 79.92,
+  "e": 80.68
  },
  {
   "text": "pun adalah",
-  "s": 53.28,
-  "e": 53.64
+  "s": 80.68,
+  "e": 81.04
  },
  {
   "text": "juga dapatkan.",
-  "s": 53.64,
-  "e": 54.92
+  "s": 81.04,
+  "e": 82.32
  },
  {
   "text": "So, siapa nak",
-  "s": 55.16,
-  "e": 55.66
+  "s": 82.56,
+  "e": 83.06
  },
  {
   "text": "*unboxing* dulu?",
-  "s": 55.66,
-  "e": 56.3
+  "s": 83.06,
+  "e": 83.7
  },
  {
   "text": "Ibu ke *kakak?*",
-  "s": 56.3,
-  "e": 57.13
+  "s": 83.7,
+  "e": 84.53
  },
  {
   "text": "*Kakak!*",
-  "s": 57.21,
-  "e": 57.67
+  "s": 84.61,
+  "e": 85.07
  },
  {
   "text": "Okay, kakak",
-  "s": 57.67,
-  "e": 58.23
+  "s": 85.07,
+  "e": 85.63
  },
  {
   "text": "*unboxing* dulu.",
-  "s": 58.23,
-  "e": 59.31
+  "s": 85.63,
+  "e": 86.71
+ },
+ {
+  "text": "Dia kena buat apa?",
+  "s": 87.45,
+  "e": 88.57
+ },
+ {
+  "text": "Oh, kena *potong* dulu.",
+  "s": 88.57,
+  "e": 89.83
+ },
+ {
+  "text": "*Lamanya* lah,",
+  "s": 89.86,
+  "e": 90.6
+ },
+ {
+  "text": "nak tunggu *berjanggut* lah,",
+  "s": 90.6,
+  "e": 91.62
+ },
+ {
+  "text": "aku nak tunggu",
+  "s": 91.62,
+  "e": 92.0
+ },
+ {
+  "text": "kau buka",
+  "s": 92.0,
+  "e": 92.36
+ },
+ {
+  "text": "benda ni je.",
+  "s": 92.36,
+  "e": 93.18
+ },
+ {
+  "text": "Adik ya,",
+  "s": 93.52,
+  "e": 94.27
+ },
+ {
+  "text": "can you give me",
+  "s": 94.34,
+  "e": 94.8
+ },
+ {
+  "text": "the *camera?*",
+  "s": 94.8,
+  "e": 95.58
+ },
+ {
+  "text": "I want to",
+  "s": 95.58,
+  "e": 95.96
+ },
+ {
+  "text": "record *kakak.*",
+  "s": 95.96,
+  "e": 96.82
+ },
+ {
+  "text": "Buka ni.",
+  "s": 102.65,
+  "e": 103.4
+ },
+ {
+  "text": "Oh, ni ha.",
+  "s": 103.77,
+  "e": 104.69
  },
  {
   "text": "Oops,",
-  "s": 59.73,
-  "e": 60.48
+  "s": 105.12,
+  "e": 105.87
  },
  {
   "text": "what's in there?",
-  "s": 61.76,
-  "e": 62.49
+  "s": 107.15,
+  "e": 107.97
+ },
+ {
+  "text": "*Stiker* je ke?",
+  "s": 108.53,
+  "e": 109.51
+ },
+ {
+  "text": "Stiker je.",
+  "s": 109.76,
+  "e": 110.51
+ },
+ {
+  "text": "Ni *teddy bear* ni.",
+  "s": 110.84,
+  "e": 111.94
+ },
+ {
+  "text": "Oh, ada",
+  "s": 111.94,
+  "e": 112.18
+ },
+ {
+  "text": "sticker je.",
+  "s": 112.18,
+  "e": 113.16
+ },
+ {
+  "text": "So, this is?",
+  "s": 113.53,
+  "e": 115.23
+ },
+ {
+  "text": "*Sticker.*",
+  "s": 115.85,
+  "e": 116.87
+ },
+ {
+  "text": "Last one",
+  "s": 117.19,
+  "e": 117.87
+ },
+ {
+  "text": "yang dia dapat.",
+  "s": 117.87,
+  "e": 118.73
+ },
+ {
+  "text": "Okay, the *stickers.*",
+  "s": 119.17,
+  "e": 120.43
+ },
+ {
+  "text": "Sticker.",
+  "s": 120.8,
+  "e": 121.82
+ },
+ {
+  "text": "I got the *sticker.*",
+  "s": 122.48,
+  "e": 124.6
+ },
+ {
+  "text": "Eh, *cepatlah,* cepatlah.",
+  "s": 125.18,
+  "e": 126.4
+ },
+ {
+  "text": "Kau banyak pula",
+  "s": 126.69,
+  "e": 127.59
+ },
+ {
+  "text": "*songeh* kau,",
+  "s": 127.59,
+  "e": 128.07
+ },
+ {
+  "text": "sticker, sticker,",
+  "s": 128.07,
+  "e": 128.69
+ },
+ {
+  "text": "sticker apa?",
+  "s": 128.69,
+  "e": 129.44
+ },
+ {
+  "text": "Oh, so,",
+  "s": 129.72,
+  "e": 130.44
+ },
+ {
+  "text": "kat bawah ni,",
+  "s": 130.44,
+  "e": 130.88
+ },
+ {
+  "text": "dia macam ada *lock.*",
+  "s": 130.88,
+  "e": 132.04
+ },
+ {
+  "text": "So, kau kena",
+  "s": 132.1,
+  "e": 132.66
+ },
+ {
+  "text": "buka benda ni.",
+  "s": 132.66,
+  "e": 133.98
  },
  {
   "text": "Okay, buka ni",
-  "s": 62.68,
-  "e": 63.68
+  "s": 134.08,
+  "e": 135.34
  },
  {
   "text": "baru boleh keluarkan",
-  "s": 63.68,
-  "e": 64.74
+  "s": 135.34,
+  "e": 136.42
  },
  {
   "text": "anak-anak telur dia ni.",
-  "s": 64.74,
-  "e": 66.78
+  "s": 136.42,
+  "e": 138.48
  },
  {
   "text": "*Ta-da!*",
-  "s": 66.82,
-  "e": 67.56
+  "s": 138.48,
+  "e": 139.23
+ },
+ {
+  "text": "Tak boleh ya,",
+  "s": 139.5,
+  "e": 140.08
+ },
+ {
+  "text": "tak boleh,",
+  "s": 140.08,
+  "e": 140.32
+ },
+ {
+  "text": "ni kakak punya barang.",
+  "s": 140.32,
+  "e": 141.24
+ },
+ {
+  "text": "Jangan *kacau.*",
+  "s": 141.24,
+  "e": 142.01
+ },
+ {
+  "text": "This is the second,",
+  "s": 142.25,
+  "e": 143.67
+ },
+ {
+  "text": "the second *telur.*",
+  "s": 143.67,
+  "e": 144.91
+ },
+ {
+  "text": "Ambil lah.",
+  "s": 145.07,
+  "e": 146.27
+ },
+ {
+  "text": "Macam mana nak tarik",
+  "s": 146.27,
+  "e": 147.21
+ },
+ {
+  "text": "macam tu ni?",
+  "s": 147.21,
+  "e": 147.94
+ },
+ {
+  "text": "Ya, rambut ya,",
+  "s": 148.17,
+  "e": 149.95
+ },
+ {
+  "text": "*serabut* ya.",
+  "s": 149.95,
+  "e": 150.61
+ },
+ {
+  "text": "Ibu tak nak ya.",
+  "s": 150.61,
+  "e": 151.45
+ },
+ {
+  "text": "Rambut serabut-serabut,",
+  "s": 151.45,
+  "e": 152.19
+ },
+ {
+  "text": "ibu tak nak",
+  "s": 152.19,
+  "e": 152.55
+ },
+ {
+  "text": "pergi keluar.",
+  "s": 152.55,
+  "e": 153.41
+ },
+ {
+  "text": "Ha, rambut,",
+  "s": 153.79,
+  "e": 155.03
+ },
+ {
+  "text": "rambut *serabai* ni.",
+  "s": 155.03,
+  "e": 156.29
+ },
+ {
+  "text": "Tolak rambut semua",
+  "s": 156.74,
+  "e": 157.5
+ },
+ {
+  "text": "pergi *belakang.*",
+  "s": 157.5,
+  "e": 158.38
+ },
+ {
+  "text": "Third egg.",
+  "s": 159.02,
+  "e": 159.9
+ },
+ {
+  "text": "Egg yang *ketiga.*",
+  "s": 161.2,
+  "e": 162.94
+ },
+ {
+  "text": "So the first one",
+  "s": 163.13,
+  "e": 164.53
+ },
+ {
+  "text": "dapat the *stickers.*",
+  "s": 164.53,
+  "e": 166.11
+ },
+ {
+  "text": "She got *three* stickers.",
+  "s": 166.48,
+  "e": 168.5
+ },
+ {
+  "text": "Nampak macam",
+  "s": 168.55,
+  "e": 169.83
+ },
+ {
+  "text": "boleh buat sticker.",
+  "s": 169.83,
+  "e": 172.95
+ },
+ {
+  "text": "Eh, *bracelet!*",
+  "s": 173.11,
+  "e": 174.58
+ },
+ {
+  "text": "Apa tu?",
+  "s": 174.8,
+  "e": 176.2
+ },
+ {
+  "text": "Dia telur *biru.*",
+  "s": 176.34,
+  "e": 177.8
  },
  {
   "text": "Ya Allah,",
-  "s": 67.74,
-  "e": 68.2
+  "s": 177.98,
+  "e": 178.44
  },
  {
   "text": "*lamanya* nak buka",
-  "s": 68.2,
-  "e": 69.22
+  "s": 178.44,
+  "e": 179.46
  },
  {
   "text": "telur kau ni.",
-  "s": 69.22,
-  "e": 70.42
+  "s": 179.46,
+  "e": 180.66
  },
  {
   "text": "Audience,",
-  "s": 70.6,
-  "e": 71.2
+  "s": 180.84,
+  "e": 181.44
  },
  {
   "text": "apa kata anda?",
-  "s": 71.2,
-  "e": 72.08
+  "s": 181.44,
+  "e": 182.32
  },
  {
   "text": "*Penguin!*",
-  "s": 72.4,
-  "e": 72.97
+  "s": 182.64,
+  "e": 183.21
  },
  {
   "text": "Is it a penguin?",
-  "s": 72.97,
-  "e": 74.21
+  "s": 183.21,
+  "e": 184.45
  },
  {
   "text": "*Penguin unicorn!*",
-  "s": 74.61,
-  "e": 76.59
+  "s": 184.85,
+  "e": 186.83
  },
  {
   "text": "*Big* one!",
-  "s": 76.87,
-  "e": 78.31
+  "s": 187.11,
+  "e": 188.55
  },
  {
   "text": "Perfect.",
-  "s": 78.58,
-  "e": 79.46
+  "s": 188.82,
+  "e": 189.7
  },
  {
   "text": "What's inside?",
-  "s": 79.73,
-  "e": 82.74
+  "s": 189.97,
+  "e": 192.98
  },
  {
   "text": "*Oh my god!*",
-  "s": 83.04,
-  "e": 84.26
+  "s": 193.28,
+  "e": 194.5
+ },
+ {
+  "text": "You have to *tear*",
+  "s": 194.77,
+  "e": 196.15
+ },
+ {
+  "text": "ikut dia punya line.",
+  "s": 196.15,
+  "e": 197.93
+ },
+ {
+  "text": "Kalau tarik belah sini",
+  "s": 198.03,
+  "e": 199.31
+ },
+ {
+  "text": "sampai bila pun",
+  "s": 199.31,
+  "e": 200.03
+ },
+ {
+  "text": "tak *terbuka,*",
+  "s": 200.03,
+  "e": 200.75
+ },
+ {
+  "text": "you kena buka",
+  "s": 200.75,
+  "e": 201.21
+ },
+ {
+  "text": "ikut line ni.",
+  "s": 201.21,
+  "e": 202.35
+ },
+ {
+  "text": "Okay, now.",
+  "s": 202.71,
+  "e": 203.97
+ },
+ {
+  "text": "*Whoa!*",
+  "s": 204.59,
+  "e": 205.3
+ },
+ {
+  "text": "*Fantastic.*",
+  "s": 205.52,
+  "e": 206.52
+ },
+ {
+  "text": "Can you see?",
+  "s": 207.26,
+  "e": 208.01
+ },
+ {
+  "text": "*Whoa!*",
+  "s": 208.5,
+  "e": 209.2
+ },
+ {
+  "text": "Oh, *penguin!*",
+  "s": 209.2,
+  "e": 210.74
+ },
+ {
+  "text": "It's a penguin.",
+  "s": 210.74,
+  "e": 212.04
+ },
+ {
+  "text": "Oh, my *goodness.*",
+  "s": 212.34,
+  "e": 213.34
+ },
+ {
+  "text": "What is this?",
+  "s": 213.78,
+  "e": 215.14
+ },
+ {
+  "text": "What is that?",
+  "s": 215.57,
+  "e": 216.99
+ },
+ {
+  "text": "Cuba *baca.*",
+  "s": 217.35,
+  "e": 218.41
+ },
+ {
+  "text": "What the *heck*",
+  "s": 218.85,
+  "e": 220.17
+ },
+ {
+  "text": "is this?",
+  "s": 220.17,
+  "e": 221.01
+ },
+ {
+  "text": "Oh, ada",
+  "s": 221.46,
+  "e": 222.6
+ },
+ {
+  "text": "*banyak* lagi ni.",
+  "s": 222.6,
+  "e": 224.01
+ },
+ {
+  "text": "Eh, jangan, jangan,",
+  "s": 224.34,
+  "e": 225.5
+ },
+ {
+  "text": "jangan, jangan.",
+  "s": 225.5,
+  "e": 226.0
+ },
+ {
+  "text": "Jangan *over,*",
+  "s": 226.0,
+  "e": 226.36
+ },
+ {
+  "text": "jangan *over.*",
+  "s": 226.36,
+  "e": 228.04
+ },
+ {
+  "text": "Eh, ni dah",
+  "s": 228.04,
+  "e": 229.2
+ },
+ {
+  "text": "buka *tadi.*",
+  "s": 229.2,
+  "e": 229.99
  },
  {
   "text": "You kena",
-  "s": 84.44,
-  "e": 85.14
+  "s": 230.05,
+  "e": 230.75
  },
  {
   "text": "*terkejut* tau.",
-  "s": 85.14,
-  "e": 86.54
+  "s": 230.75,
+  "e": 232.15
  },
  {
   "text": "You kena *terkejut.*",
-  "s": 86.54,
-  "e": 87.19
+  "s": 232.15,
+  "e": 232.8
  },
  {
   "text": "*Terkejut!*",
-  "s": 87.19,
-  "e": 87.91
+  "s": 232.8,
+  "e": 233.52
  },
  {
   "text": "So her reaction",
-  "s": 87.91,
-  "e": 88.99
+  "s": 233.52,
+  "e": 234.6
  },
  {
   "text": "be like,",
-  "s": 88.99,
-  "e": 89.57
+  "s": 234.6,
+  "e": 235.18
  },
  {
   "text": "*\"Ini apa?\"*",
-  "s": 89.57,
-  "e": 90.33
+  "s": 235.18,
+  "e": 235.94
+ },
+ {
+  "text": "I rasa this one",
+  "s": 236.26,
+  "e": 237.28
+ },
+ {
+  "text": "boleh buat macam",
+  "s": 237.28,
+  "e": 237.8
+ },
+ {
+  "text": "*kitchen* kot.",
+  "s": 237.8,
+  "e": 238.9
+ },
+ {
+  "text": "Tapi ni dia kata",
+  "s": 239.26,
+  "e": 240.58
+ },
+ {
+  "text": "tak tahu.",
+  "s": 240.58,
+  "e": 241.68
+ },
+ {
+  "text": "Keluar ke *slime?*",
+  "s": 241.78,
+  "e": 243.06
  },
  {
   "text": "Okay, you *happy?*",
-  "s": 90.67,
-  "e": 91.73
+  "s": 243.61,
+  "e": 244.67
  },
  {
   "text": "*Happy!*",
-  "s": 91.73,
-  "e": 92.97
+  "s": 244.67,
+  "e": 245.91
+ },
+ {
+  "text": "Jadi itulah dia",
+  "s": 246.21,
+  "e": 247.35
+ },
+ {
+  "text": "sesi *unboxing*",
+  "s": 247.35,
+  "e": 248.23
+ },
+ {
+  "text": "anak-anak ya.",
+  "s": 248.23,
+  "e": 249.23
+ },
+ {
+  "text": "*Emosi* mak ya,",
+  "s": 249.23,
+  "e": 250.15
+ },
+ {
+  "text": "kalau anak-anak",
+  "s": 250.15,
+  "e": 250.87
+ },
+ {
+  "text": "nak unboxing sekali.",
+  "s": 250.87,
+  "e": 252.19
  }
 ]

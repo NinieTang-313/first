@@ -28,16 +28,26 @@ def render(i_sh):
     vf = []
     if "arib-std-b67" in tr: vf += HLG                                     # phone HDR (HLG) clips
     elif "bt470bg" in tr or "smpte170m" in tr: vf += ["colorspace=all=bt709:iall=bt601-6-625:fast=1"]
-    vf += [f"crop={w}:{h}:{x}:{y}", "scale=1080:1920:flags=lanczos", f"fps={FPS}"]
-    if sh["clip"] == "v10": vf += ["hqdn3d=1.5:1.5:4:4"]                    # low-light action cam
-    # light, natural grade: a touch of contrast/saturation and sharpening (no colour cast change)
-    vf += ["eq=contrast=1.03:saturation=1.06", "unsharp=5:5:0.55:5:5:0", "format=yuv420p"]
+    if sh.get("fit"):
+        # whole frame in the middle (top at y 560), blurred and dimmed copy of it filling the 9:16 canvas
+        fh = round(1080 * h / w / 2) * 2
+        vf += [f"crop={w}:{h}:{x}:{y}", f"fps={FPS}", "hqdn3d=1.5:1.5:4:4" if sh["clip"] == "v10" else "null",
+               "eq=contrast=1.03:saturation=1.06", "split[a][b]"]
+        vf = [",".join(vf),
+              "[a]scale=-2:1920,crop=1080:1920,boxblur=40:2,eq=brightness=-0.12:saturation=0.8[bg]",
+              f"[b]scale=1080:{fh}:flags=lanczos,unsharp=5:5:0.55:5:5:0[fg]", "[bg][fg]overlay=0:560,format=yuv420p"]
+    else:
+        vf += [f"crop={w}:{h}:{x}:{y}", "scale=1080:1920:flags=lanczos", f"fps={FPS}"]
+        if sh["clip"] == "v10": vf += ["hqdn3d=1.5:1.5:4:4"]                    # low-light action cam
+        # light, natural grade: a touch of contrast/saturation and sharpening (no colour cast change)
+        vf += ["eq=contrast=1.03:saturation=1.06", "unsharp=5:5:0.55:5:5:0", "format=yuv420p"]
     if sh["clip"].endswith(".jpg"):
         inp = ["-loop", "1", "-framerate", str(FPS), "-i", f"{RAW}/{sh['clip']}"]
     else:
         inp = ["-ss", f"{sh['in']:.3f}", "-i", f"{RAW}/{sh['clip']}.mp4"]
     enc = ["-c:v", "libx264", "-preset", "veryfast" if DRAFT else "medium", "-crf", "22" if DRAFT else "15"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-an", "-vf", ",".join(vf), "-frames:v", str(n), *enc,
+    filt = ["-filter_complex", ";".join(vf)] if sh.get("fit") else ["-vf", ",".join(vf)]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-an", *filt, "-frames:v", str(n), *enc,
                     "-r", str(FPS), "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
                     "-colorspace", "bt709", out], check=True)
     return out

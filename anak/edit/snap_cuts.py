@@ -14,11 +14,14 @@ def env(src):
 def snap(src, t, side, reach=0.3):
     e = env(src); i = int(round(t * 100))
     lo, hi = (i - int(reach * 100), i + 3) if side == "in" else (i - 3, i + int(reach * 100))
+    lo = max(lo, 0); hi = min(hi, len(e))
     j = lo + int(np.argmin(e[lo:hi])); return round(j / 100, 2)
 txt = open(f"{ROOT}/edit/edl.py").read()
+DONE = set(sys.argv[1].split(",")) if len(sys.argv) > 1 else set()   # beats already snapped / hand-set
 for b in BEATS:
-    if b.get("ambient"): continue
+    if b.get("ambient") or b["id"] in DONE: continue
     for src, t0, t1 in b["a"]:
+        if (src, t0, t1) == ("v01", 267.62, 272.69): continue
         n0, n1 = snap(src, t0, "in"), snap(src, t1, "out")
         if b["id"] == "end": n1 = t1          # "Whoa" follows immediately: keep the hand-set end
         old = f'("{src}", {t0:.2f}, {t1:.2f})'; new = f'("{src}", {n0:.2f}, {n1:.2f})'

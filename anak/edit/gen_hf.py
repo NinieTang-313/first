@@ -25,7 +25,7 @@ PILLS = []
 for b in BEATS:
     if "pill" not in b: continue
     p = b["pill"]; ps = [x for x in S["pieces"] if x["beat"] == b["id"]]
-    t0 = ps[0]["o0"] + 0.05
+    t0 = ps[0]["o0"] + 0.05 + p.get("at", 0)
     if b["id"] == "hook":       # shown exactly while "the moment of truth" is spoken
         t0, t1 = 1.18, 4.45
     else:
@@ -50,6 +50,36 @@ for pl in PILLS:
     pl["sc"], pl["x"], pl["y"], pl["where"] = found
     print("pill", pl["id"], pl["t0"], pl["t1"], "scale", pl["sc"], "at", pl["x"], pl["y"], pl["where"])
 
+# ---- stickers: small animated emoji at funny moments (Ninie: "add more something else"), never on a face or a pill --------
+STICK = {"*sushi* restaurant.": "🍣", "*Carrot apple* juice.": "🥕", "tak boleh *sentuh.*": "👀", "Natto, it's *good!*": "👍",
+         "nak tunggu *berjanggut* lah,": "⏳", "the *camera?*": "🎥", "Ni *teddy bear* ni.": "🧸", "*songeh* kau,": "😂",
+         "dia macam ada *lock.*": "🔒", "Jangan *kacau.*": "🙅", "*serabut* ya.": "🙈", "She got *three* stickers.": "🌟",
+         "Eh, *bracelet!*": "💎", "*Penguin!*": "🐧", "*Penguin unicorn!*": "🦄",
+         "*Oh my god!*": "😱", "*Fantastic.*": "🎉", "It's a penguin.": "🐧", "What the *heck*": "🤔", "Jangan *over,*": "✋",
+         "*terkejut* tau.": "😲", "Keluar ke *slime?*": "🫧", "*Happy!*": "💖", "*Emosi* mak ya,": "🥲"}
+STICKERS = []
+SZ = 140
+def busy(rect, t0, t1, items):
+    x0, y0, x1, y1 = rect
+    return any(it["t0"] < t1 and it["t1"] > t0 and it["x"] < x1 and it["x"] + it["w"] > x0 and it["y"] < y1 and it["y"] + it["h"] > y0 for it in items)
+for pl in PILLS:
+    pl["w"], pl["h"] = pill_size(pl, pl["sc"])
+for c in CAPS:
+    if c["text"] not in STICK: continue
+    t0 = c["s"]; t1 = min(c["s"] + 1.8, DUR - 0.1)
+    found = None
+    for y in range(1240, 240, -40):
+        for x in ((110, 800, 210, 700) if len(STICKERS) % 2 == 0 else (800, 110, 700, 210)):     # alternate sides
+            r = (x, y, x + SZ, y + SZ)
+            if not hits(r, t0, t1, pad=30) and not busy(r, t0, t1, PILLS + STICKERS):
+                found = (x, y); break
+        if found: break
+    if not found: print("no place for sticker", c["text"]); continue
+    STICKERS.append(dict(id=f"k{len(STICKERS)}", t0=round(t0, 2), t1=round(t1, 2), x=found[0], y=found[1], w=SZ, h=SZ, em=STICK[c["text"]]))
+    print("sticker", STICK[c["text"]], round(t0, 2), "at", found)
+missing = set(STICK) - {c["text"] for c in CAPS}
+if missing: print("WARNING stickers with no caption:", missing)
+
 # ---- subtitles: check every card is clear of faces at the low position ------------------------------
 for c in CAPS:
     plain = re.sub(r"[*]", "", c["text"]); w = min(860, len(plain) * 29 + 40)
@@ -63,9 +93,10 @@ def cap_html(t):
 # ---- SFX (subtle; the voice stays on top) ------------------------------------------------------------
 cuts = {b["id"]: [p for p in S["pieces"] if p["beat"] == b["id"]][0]["o0"] for b in BEATS}
 SFX = [("pop", pl["t0"] + 0.02, 0.22) for pl in PILLS]
-SFX += [("whoosh", cuts[k] - 0.18, 0.16) for k in ("intro", "store", "boxing", "excited", "u1")]
+SFX += [("pop", k["t0"] + 0.02, 0.10) for k in STICKERS]
+SFX += [("whoosh", cuts[k] - 0.18, 0.15) for k in ("intro", "store", "excited", "r1", "r2", "r3", "u3", "outro")]
 for c in CAPS:
-    if any(k in c["text"] for k in ("Ta-da", "Oh my god", "Happy!")): SFX.append(("sparkle", c["s"] - 0.02, 0.16))
+    if any(k in c["text"] for k in ("Ta-da", "Oh my god", "Happy!", "bracelet", "Whoa!")): SFX.append(("sparkle", c["s"] - 0.02, 0.14))
 SL = {n: round(wave.open(f"{ROOT}/hf/assets/sfx/{n}.wav").getnframes() / 48000, 3) for n in ("pop", "whoosh", "sparkle")}
 SFX = [(n, max(0.0, t), v) for n, t, v in sorted(SFX, key=lambda x: x[1]) if t + SL[n] < DUR]
 
@@ -86,6 +117,8 @@ pill_div = "\n".join(
     f'<div class="main"><span class="tx">{html.escape(p["text"])}</span><span class="em">{p["emoji"]}</span></div>'
     + (f'<div class="sub">{html.escape(p["sub"])}</div>' if p["sub"] else "")
     + '<i class="st s1">✦</i><i class="st s2">✦</i></div>' for p in PILLS)
+stk_div = "\n".join(f'      <div class="stk clip" id="{k["id"]}" data-start="{k["t0"]}" data-duration="{round(k["t1"] - k["t0"], 2)}" '
+                     f'style="left:{k["x"]}px;top:{k["y"]}px"><span>{k["em"]}</span></div>' for k in STICKERS)
 
 doc = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
@@ -97,6 +130,7 @@ doc = f"""<!doctype html>
       /* Date berdua dengan Alya. Style B "Bubble Pop", small type (Ninie: tulisan kecik, jangan ganggu muka). */
       @font-face {{ font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }}
       @font-face {{ font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }}
+      @font-face {{ font-family: "Noto Color Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }}
       :root {{ --violet: #5b3fd6; --sun: #ffe14d; --sky: #4fc3ff; --sky-d: #2b8fd0; --rose: #ff7eb6; --rose-d: #d9508f; }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
@@ -118,6 +152,10 @@ doc = f"""<!doctype html>
       .pill .sub {{ font-weight: 600; font-size: calc(26px * var(--s)); color: #fff; background: var(--rose); padding: calc(6px * var(--s)) calc(22px * var(--s)) calc(9px * var(--s)); border-radius: 999px;
         box-shadow: 0 5px 0 var(--rose-d), 0 10px 18px rgba(0,0,0,.2); transform: rotate(2deg); white-space: nowrap; }}
       .pill .st {{ position: absolute; font-style: normal; color: var(--sun); font-size: 30px; text-shadow: 0 2px 0 var(--violet); }}
+      .stk {{ position: absolute; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; }}
+      .stk span {{ font-family: "Noto Color Emoji", sans-serif; font-size: 84px; line-height: 1; display: block;
+        filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 8px rgba(40,20,90,.35)); }}
+      .pill .em, .stk span {{ font-family: "Noto Color Emoji", sans-serif; }}
       .pill .s1 {{ left: -22px; top: -16px; }} .pill .s2 {{ right: -18px; top: 46px; font-size: 22px; }}
     </style>
   </head>
@@ -128,6 +166,7 @@ doc = f"""<!doctype html>
       </div>
       <div id="shade"></div>
 {pill_div}
+{stk_div}
 {cap_div}
     </div>
     <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="{DUR}" data-volume="1"></audio>
@@ -148,6 +187,12 @@ doc = f"""<!doctype html>
         tl.to(el, {{ y: -6, duration: (p.t1 - p.t0) / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }}, p.t0);
         tl.to(el, {{ scale: 0.7, opacity: 0, duration: 0.2, ease: "power2.in" }}, p.t1 - 0.2);
       }}
+      for (const k of {json.dumps([dict(id=k["id"], t0=k["t0"], t1=k["t1"], r=(-1) ** i * 8) for i, k in enumerate(STICKERS)])}) {{
+        const el = "#" + k.id + " span";
+        tl.fromTo(el, {{ scale: 0, rotate: -k.r * 3, opacity: 0 }}, {{ scale: 1, rotate: k.r, opacity: 1, duration: 0.34, ease: "back.out(3)" }}, k.t0);
+        tl.to(el, {{ rotate: -k.r, y: -8, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((k.t1 - k.t0 - 0.6) / 0.42)) }}, k.t0 + 0.34);
+        tl.to(el, {{ scale: 0.3, opacity: 0, duration: 0.18, ease: "power2.in" }}, k.t1 - 0.18);
+      }}
       for (const id of {json.dumps([f"#c{i}" for i in range(len(CAPS))])}) {{
         const el = document.querySelector(id);
         tl.fromTo(id + " span", {{ scale: 0.82, y: 8, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.14, ease: "back.out(2.2)" }}, parseFloat(el.dataset.start));
@@ -159,4 +204,4 @@ doc = f"""<!doctype html>
 </html>
 """
 open(f"{ROOT}/hf/index.html", "w").write(doc)
-print(len(CAPS), "captions;", len(PILLS), "pills;", len(SFX), "sfx; duration", DUR)
+print(len(CAPS), "captions;", len(PILLS), "pills;", len(STICKERS), "stickers;", len(SFX), "sfx; duration", DUR)
