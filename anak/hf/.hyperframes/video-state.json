@@ -715,13 +715,14 @@
   },
   "renders": {
     "latest": {
-      "id": "72729a5d-2a17-4f14-a470-3865875a2a4d",
-      "completedAt": 1797018728137,
-      "output": "/home/user/first/anak/preview/preview_v1.mp4",
+      "id": "bb7729dc-c8fa-4c23-9d06-3c2a540dd87e",
+      "completedAt": 1797054361470,
+      "output": "/home/user/first/anak/preview/preview_v2.mp4",
       "status": "completed",
-      "revision": "24ce2c18-2211-4980-904a-adb15bea3fdf"
+      "revision": "6840aa78-049a-4654-aa43-d1f33db2bd52"
     },
     "retainedRevisions": [
+      "6840aa78-049a-4654-aa43-d1f33db2bd52",
       "24ce2c18-2211-4980-904a-adb15bea3fdf"
     ]
   },
