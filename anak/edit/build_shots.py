@@ -147,6 +147,7 @@ for i, (sh, r) in enumerate(zip(shots, res)):
     else: choice = "own"
     a = r[choice]; prev_angle = choice
     sh["angle"], sh["clip"], sh["in"] = choice, a["clip"], round(a["t"], 3)
+    if sh["clip"] == "v10": sh["fit"] = True     # Lumos camera: always the whole landscape frame over a blur (Ninie's choice)
     mf = main_faces(a); sw, shh = a["w"], a["h"]
     if mf:
         big = max(mf, key=lambda f: f["w"] * f["h"])
@@ -201,8 +202,13 @@ for sh in shots:
     if sh.get("fit"):          # whole landscape frame over a blurred copy of itself (face too big for a 9:16 crop)
         sw, shh = sh["src_w"], sh["src_h"]
         bh = 2040 if sh["clip"] == "v10" else shh          # action cam: keep the date stamp out
-        c = [0, 0, sw, bh]; sc = W / sw; y0 = FIT_Y
-        of = [[round(f["x"] * sc), round(f["y"] * sc + y0), round(f["w"] * sc), round(f["h"] * sc)] for f in sh["mf"]]
+        c = [0, 0, sw, bh]
+        if sh["mf"] and max(f["w"] for f in sh["mf"]) < 0.16 * sw:     # wide shot: a gentle 1.3x, still landscape 16:9
+            cw = sw / 1.3; chh = cw * 9 / 16; fx, fy = sh["focus"]
+            c = [float(np.clip(fx - cw / 2, 0, sw - cw)), float(np.clip(fy - chh * 0.42, 0, bh - chh)), cw, chh]
+        sc = W / c[2]; y0 = FIT_Y
+        of = [[round((f["x"] - c[0]) * sc), round((f["y"] - c[1]) * sc + y0), round(f["w"] * sc), round(f["h"] * sc)] for f in sh["mf"]
+              if c[0] <= f["x"] + f["w"] / 2 <= c[0] + c[2]]
         z = 1.0
     sh["zoom"] = round(z, 3)
     sh["crop"] = [round(v) for v in c]
