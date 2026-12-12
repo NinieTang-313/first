@@ -44,15 +44,19 @@ def render(i_sh):
               "[a]scale=-2:1920,crop=1080:1920,boxblur=40:2,eq=brightness=-0.12:saturation=0.8[bg]",
               f"[b]scale=1080:{fh}:flags=lanczos,unsharp=5:5:0.55:5:5:0[fg]", "[bg][fg]overlay=0:560,format=yuv420p"]
     else:
-        vf += [f"crop={w}:{h}:{x}:{y}", "scale=1080:1920:flags=lanczos", f"fps={FPS}"]
+        lowres = w < 900                     # 720p phone clips (v02, v07): clean noise/blocking *before* the upscale
+        vf += [f"crop={w}:{h}:{x}:{y}", f"fps={FPS}"]
+        if lowres and not DRAFT: vf += ["hqdn3d=2:1.5:4:3"]
+        vf += ["scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int"]
         if sh["clip"] == "v10": vf += ["hqdn3d=1.5:1.5:4:4"]                    # low-light action cam
         # light, natural grade: a touch of contrast/saturation and sharpening (no colour cast change)
-        vf += ["eq=contrast=1.03:saturation=1.06", "unsharp=5:5:0.55:5:5:0", "format=yuv420p"]
+        sharp = "unsharp=5:5:0.8:3:3:0.25" if lowres and not DRAFT else "unsharp=5:5:0.55:5:5:0"
+        vf += ["eq=contrast=1.03:saturation=1.06", sharp, "format=yuv420p"]
     if sh["clip"].endswith(".jpg"):
         inp = ["-loop", "1", "-framerate", str(FPS), "-i", f"{RAW}/{sh['clip']}"]
     else:
         inp = ["-ss", f"{sh['in']:.3f}", "-i", f"{RAW}/{sh['clip']}.mp4"]
-    enc = ["-c:v", "libx264", "-preset", "veryfast" if DRAFT else "medium", "-crf", "22" if DRAFT else "15"]
+    enc = ["-c:v", "libx264", "-preset", "veryfast" if DRAFT else "slow", "-crf", "22" if DRAFT else "14"]
     filt = ["-filter_complex", ";".join(vf)] if sh.get("fit") else ["-vf", ",".join(vf)]
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-an", *filt, "-frames:v", str(n), *enc,
                     "-r", str(FPS), "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
