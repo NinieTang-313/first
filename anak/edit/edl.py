@@ -37,14 +37,14 @@ BEATS = [
     dict(id="show", a=[("v01", 200.34, 207.45), ("v01", 218.96, 223.65)], vid="sync"),
     dict(id="lock", a=[("v01", 262.00, 272.69)], vid="sync"),
     # ---------------- ROUND 2 ----------------
-    dict(id="r2", a=[("v01", 326.98, 329.92), ("v01", 338.42, 341.41)], vid="sync", pill=dict(text="Round 2", emoji="🥚")),
+    dict(id="r2", a=[("v01", 326.98, 329.92)], vid="sync", pill=dict(text="Round 2", emoji="🥚")),
     # ---------------- ROUND 3 ----------------
-    dict(id="r3", a=[("v01", 417.85, 422.35), ("v01", 425.36, 434.30)], vid="sync", pill=dict(text="Round 3", emoji="🥚")),
+    dict(id="r3", a=[("v01", 417.85, 422.35)], vid="sync", pill=dict(text="Round 3", emoji="🥚")),
     # the phone had stopped: Lumos camera sound and picture
     dict(id="bead", a=[("v10", 370.87, 376.95), ("v10", 388.84, 392.06)], vid="sync", vshift=[-1.5, 0.0], fit=[False, True]),
     # ---------------- FINAL ROUND: the big egg ----------------
     dict(id="u4", a=[("v07", 69.00, 77.80)], vid="sync", pill=dict(text="Final round", emoji="🦄")),
-    dict(id="big", a=[("v07", 92.30, 107.30)], vid="sync"),
+    dict(id="big", a=[("v07", 92.30, 107.30)], vid="sync", angles=["own"]),
     dict(id="tear", a=[("v07", 116.97, 124.78)], vid="sync"),
     dict(id="whoa", a=[("v07", 179.99, 186.94), ("v07", 190.56, 194.42)], vid="sync", angles=["own", "own"]),
     dict(id="what", a=[("v07", 216.02, 224.49), ("v07", 246.90, 249.89)], vid="sync"),

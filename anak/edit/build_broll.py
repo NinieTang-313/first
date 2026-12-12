@@ -31,8 +31,15 @@ def render(i_sh):
     if sh.get("fit"):
         # whole frame in the middle (top at y 560), blurred and dimmed copy of it filling the 9:16 canvas
         fh = round(1080 * h / w / 2) * 2
-        vf += [f"crop={w}:{h}:{x}:{y}", f"fps={FPS}", "hqdn3d=1.5:1.5:4:4" if sh["clip"] == "v10" else "null",
-               "eq=contrast=1.03:saturation=1.06", "split[a][b]"]
+        vf += [f"crop={w}:{h}:{x}:{y}", f"fps={FPS}"]
+        if sh["clip"] == "v10":                                          # handheld Lumos: stabilise (2-pass vidstab)
+            trf = f"{SEG}/s{i:02d}.trf"
+            vf += ["scale=1920:-2:flags=lanczos"]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{sh['in']:.3f}", "-i", f"{RAW}/{sh['clip']}.mp4", "-an",
+                            "-vf", ",".join(vf + [f"vidstabdetect=shakiness=7:accuracy=15:result={trf}"]),
+                            "-frames:v", str(n), "-f", "null", "-"], check=True)
+            vf += [f"vidstabtransform=input={trf}:smoothing=18:optzoom=1:interpol=bicubic", "hqdn3d=1.5:1.5:4:4"]
+        vf += ["eq=contrast=1.03:saturation=1.06", "split[a][b]"]
         vf = [",".join(vf),
               "[a]scale=-2:1920,crop=1080:1920,boxblur=40:2,eq=brightness=-0.12:saturation=0.8[bg]",
               f"[b]scale=1080:{fh}:flags=lanczos,unsharp=5:5:0.55:5:5:0[fg]", "[bg][fg]overlay=0:560,format=yuv420p"]

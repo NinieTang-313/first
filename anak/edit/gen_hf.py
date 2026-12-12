@@ -58,7 +58,7 @@ for pl in PILLS:
 # ---- stickers: small animated emoji at funny moments (Ninie: "add more something else"), never on a face or a pill --------
 STICK = {"*sushi* restaurant.": "🍣", "*Carrot apple* juice.": "🥕", "Natto, it's *good!*": "👍", "*Toys R Us.*": "🛒",
          "boleh *baca,*": "📚", "buat *matematik,*": "➕", "Ni *teddy bear* ni.": "🧸",
-         "dia macam ada *lock.*": "🔒", "*Ta-da!*": "🎊", "She got *three* stickers.": "🌟", "Eh, *bracelet!*": "💎",
+         "dia macam ada *lock.*": "🔒", "*Ta-da!*": "🎊", "Eh, *bracelet!*": "💎",
          "*Penguin!*": "🐧", "*Penguin unicorn!*": "🦄", "*Oh my god!*": "😱", "*Fantastic.*": "🎉", "It's a penguin.": "🐧",
          "What is this?": "🤔", "Keluar ke *slime?*": "🫧", "*Happy!*": "💖"}
 STICKERS = []
