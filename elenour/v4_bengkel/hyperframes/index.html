@@ -39,6 +39,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .tick { width: 40px; height: 40px; flex: none; }
 .tick path { fill: none; stroke: var(--sage-d); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .title { display: flex; flex-direction: column; color: var(--paper); text-shadow: 0 4px 18px rgba(43,38,34,.6), 0 1px 3px rgba(43,38,34,.55); }
+.title.dark { color: var(--sage-d); text-shadow: 0 2px 16px rgba(255,253,248,.95), 0 0 4px rgba(255,253,248,.9); }
+.title.dark .hand { color: var(--coral-d); }
 .title .serif { font-family: "Fraunces", serif; font-weight: 800; font-size: 150px; line-height: .95; letter-spacing: -.02em; }
 .title .serif.it { font-style: italic; font-weight: 700; font-size: 128px; line-height: .98; }
 .title .hand { font-family: "Caveat", cursive; font-weight: 700; font-size: 78px; color: var(--cream); margin: 4px 0 0 10px; transform: rotate(-3deg); }
@@ -47,10 +49,10 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .label .lk { font-weight: 700; font-size: 30px; color: var(--sage-d); letter-spacing: .14em; text-transform: uppercase; }
 .label .ln { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; font-size: 72px; color: var(--ink); line-height: 1.02; }
 .label .lr { display: block; height: 6px; width: 120px; background: var(--coral); border-radius: 3px; margin-top: 10px; }
-.cta { display: flex; flex-direction: column; align-items: flex-start; background: var(--paper); border-radius: 26px; padding: 26px 40px 30px;
+.cta { display: flex; flex-direction: column; align-items: flex-start; background: var(--paper); border-radius: 26px; padding: 24px 32px 28px;
   box-shadow: 0 14px 30px rgba(43,38,34,.26); }
-.cta .serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; font-size: 84px; color: var(--ink); line-height: 1; }
-.cta .hand { font-family: "Caveat", cursive; font-weight: 700; font-size: 58px; color: var(--sage-d); margin-top: 6px; }
+.cta .serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; font-size: 74px; color: var(--ink); line-height: 1; }
+.cta .hand { font-family: "Caveat", cursive; font-weight: 700; font-size: 50px; color: var(--sage-d); margin-top: 6px; }
 .doodle { fill: none; overflow: visible; }
 .doodle path { fill: none; stroke: var(--coral); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 /* countdown */
@@ -65,12 +67,12 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="42.5" data-width="1080" data-height="1920" data-fps="30">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.0" data-width="1080" data-height="1920" data-fps="30">
       <div id="vwrap"><div id="punch">
-        <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="42.5" muted playsinline></video>
+        <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="45.0" muted playsinline></video>
       </div></div>
       <div class="g clip" id="g_hook" data-start="0.0" data-duration="2.333"><div class="chip" style="left:120px;top:300px"><i class="dot"></i>bengkel bunga</div><div class="sticker note" style="left:124px;top:860px;transform:rotate(-5deg)"><i class="tape" style="transform:translateX(-50%) rotate(-8deg)"></i>my bouquet...</div><svg class="doodle" viewBox="0 0 220 200" style="left:170px;top:990px;width:200px;height:190px"><path d="M40 10 C 10 60, 30 120, 120 170"/><path d="M92 176 L122 171 L112 142"/></svg></div>
-      <div class="g clip" id="g_venue" data-start="2.413" data-duration="2.42"><div class="chip ghost" style="left:120px;top:300px">rewind &middot; pagi tadi</div><div class="title" style="left:120px;top:372px"><span class="serif">Elenour</span><span class="hand">launch day</span></div></div>
+      <div class="g clip" id="g_venue" data-start="2.413" data-duration="2.42"><div class="title dark" style="left:120px;top:320px"><span class="serif">Elenour</span><span class="hand">launch day</span></div></div>
       <div class="g clip" id="g_bag" data-start="4.983" data-duration="2.65"><div class="sticker note" style="left:124px;top:312px;transform:rotate(-4deg)"><i class="tape" style="transform:translateX(-50%) rotate(5deg)"></i>goodie bag!</div></div>
       <div class="g clip" id="g_box" data-start="10.433" data-duration="2.5"><div class="label" style="left:120px;top:1030px"><span class="lk">by Elenour</span><span class="ln">Glow Serum Mist</span><span class="lr"></span></div></div>
       <div class="g clip" id="g_spray" data-start="12.983" data-duration="4.65"><div class="chip" style="left:120px;top:300px"><i class="dot"></i>test time</div></div>
@@ -80,7 +82,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       <div class="g clip" id="g_w3" data-start="31.42" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(3deg)"><i class="tape" style="transform:translateX(-50%) rotate(-5deg)"></i><em>2.</em> susun</div></div>
       <div class="g clip" id="g_w4" data-start="34.02" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(-3deg)"><i class="tape" style="transform:translateX(-50%) rotate(4deg)"></i><em>3.</em> balut</div></div>
       <div class="g clip" id="g_w5" data-start="36.62" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(4deg)"><i class="tape" style="transform:translateX(-50%) rotate(-6deg)"></i><em>4.</em> improvise...</div></div>
-      <div class="g clip" id="g_end" data-start="39.25" data-duration="3.25"><div class="cta" style="left:120px;top:900px"><span class="serif">Cantik ke tak?</span><span class="hand">jujur je, komen kat bawah</span></div><svg class="doodle" viewBox="0 0 120 150" style="left:420px;top:1110px;width:80px;height:110px"><path d="M60 8 C 48 50, 70 90, 58 136"/><path d="M36 112 L58 138 L80 110"/></svg></div>
+      <div class="g clip" id="g_end1" data-start="39.22" data-duration="2.58"><div class="sticker note" style="left:124px;top:1010px;transform:rotate(-4deg)"><i class="tape" style="transform:translateX(-50%) rotate(6deg)"></i>hasil akhir...</div><svg class="doodle" viewBox="0 0 120 150" style="left:360px;top:1110px;width:80px;height:120px"><path d="M30 8 C 60 40, 40 90, 66 136"/><path d="M42 118 L66 138 L84 108"/></svg><svg class="doodle" viewBox="0 0 480 380" style="left:10px;top:1270px;width:480px;height:380px"><path d="M250 20 C 400 18, 470 110, 462 200 C 452 300, 340 364, 230 360 C 100 356, 18 280, 22 186 C 26 96, 110 28, 270 32"/></svg></div>
+      <div class="g clip" id="g_end2" data-start="41.9" data-duration="3.1"><div class="cta" style="left:120px;top:880px"><span class="serif">Markah berapa?</span><span class="hand">1 sampai 10, komen kat bawah</span></div><svg class="doodle" viewBox="0 0 120 150" style="left:420px;top:1110px;width:80px;height:110px"><path d="M60 8 C 48 50, 70 90, 58 136"/><path d="M36 112 L58 138 L80 110"/></svg></div>
       <div class="g clip num-wrap" id="n5" data-start="18.5" data-duration="0.733"><div class="num"><span>5</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
       <div class="g clip num-wrap" id="n4" data-start="19.263" data-duration="0.704"><div class="num"><span>4</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
       <div class="g clip num-wrap" id="n3" data-start="19.997" data-duration="0.77"><div class="num"><span>3</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
@@ -97,7 +100,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       <div class="cap clip" id="c8" data-start="22.1" data-duration="1.2"><span><b>Spray</b> sekarang!</span></div>
       <div id="wipe"><i></i></div>
     </div>
-    <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="42.5" data-volume="1"></audio>
+    <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="45.0" data-volume="1"></audio>
     <audio id="sfx0" src="assets/sfx/v4_pluck.wav" data-start="0.10" data-duration="0.25" data-volume="0.115"></audio>
     <audio id="sfx1" src="assets/sfx/v4_scribble.wav" data-start="0.40" data-duration="0.55" data-volume="0.115"></audio>
     <audio id="sfx2" src="assets/sfx/v4_rise.wav" data-start="1.71" data-duration="0.7" data-volume="0.115"></audio>
@@ -124,14 +127,17 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
     <audio id="sfx23" src="assets/sfx/v4_pluck.wav" data-start="34.05" data-duration="0.25" data-volume="0.094"></audio>
     <audio id="sfx24" src="assets/sfx/v4_pluck.wav" data-start="36.65" data-duration="0.25" data-volume="0.094"></audio>
     <audio id="sfx25" src="assets/sfx/v4_swish.wav" data-start="39.05" data-duration="0.42" data-volume="0.086"></audio>
-    <audio id="sfx26" src="assets/sfx/v4_ding.wav" data-start="39.30" data-duration="1.1" data-volume="0.101"></audio>
-    <audio id="sfx27" src="assets/sfx/v4_scribble.wav" data-start="39.80" data-duration="0.55" data-volume="0.086"></audio>
+    <audio id="sfx26" src="assets/sfx/v4_pluck.wav" data-start="39.25" data-duration="0.25" data-volume="0.101"></audio>
+    <audio id="sfx27" src="assets/sfx/v4_scribble.wav" data-start="39.55" data-duration="0.55" data-volume="0.101"></audio>
+    <audio id="sfx28" src="assets/sfx/v4_tap.wav" data-start="41.82" data-duration="0.09" data-volume="0.115"></audio>
+    <audio id="sfx29" src="assets/sfx/v4_ding.wav" data-start="41.95" data-duration="1.1" data-volume="0.101"></audio>
+    <audio id="sfx30" src="assets/sfx/v4_scribble.wav" data-start="42.50" data-duration="0.55" data-volume="0.086"></audio>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      const DUR = 42.5;
+      const DUR = 45.0;
       // camera
-      for (const s of [{"t0": 0.0, "t1": 2.333, "z": [1.1, 1.02], "ox": 78, "oy": 22, "p": 1.5}, {"t0": 2.333, "t1": 4.833, "z": [1.0, 1.07], "ox": 50, "oy": 40, "p": null}, {"t0": 4.833, "t1": 7.633, "z": [1.0, 1.06], "ox": 62, "oy": 30, "p": null}, {"t0": 7.633, "t1": 10.233, "z": [1.12, 1.18], "ox": 60, "oy": 45, "p": null}, {"t0": 10.233, "t1": 12.933, "z": [1.0, 1.05], "ox": 65, "oy": 25, "p": null}, {"t0": 12.933, "t1": 17.633, "z": [1.0, 1.04], "ox": 72, "oy": 28, "p": 15.15}, {"t0": 17.633, "t1": 19.233, "z": [1.0, 1.03], "ox": 70, "oy": 30, "p": null}, {"t0": 19.233, "t1": 19.967, "z": [1.12, 1.14], "ox": 70, "oy": 30, "p": null}, {"t0": 19.967, "t1": 20.767, "z": [1.0, 1.02], "ox": 70, "oy": 30, "p": null}, {"t0": 20.767, "t1": 21.7, "z": [1.14, 1.16], "ox": 70, "oy": 30, "p": null}, {"t0": 21.7, "t1": 23.3, "z": [1.04, 1.12], "ox": 68, "oy": 40, "p": null}, {"t0": 23.3, "t1": 26.0, "z": [1.0, 1.06], "ox": 70, "oy": 35, "p": null}, {"t0": 26.0, "t1": 28.7, "z": [1.0, 1.06], "ox": 70, "oy": 22, "p": null}, {"t0": 28.7, "t1": 31.3, "z": [1.08, 1.02], "ox": 60, "oy": 40, "p": null}, {"t0": 31.3, "t1": 33.9, "z": [1.0, 1.06], "ox": 55, "oy": 30, "p": null}, {"t0": 33.9, "t1": 36.5, "z": [1.06, 1.0], "ox": 70, "oy": 35, "p": null}, {"t0": 36.5, "t1": 39.1, "z": [1.0, 1.06], "ox": 72, "oy": 25, "p": null}, {"t0": 39.1, "t1": 42.5, "z": [1.02, 1.08], "ox": 75, "oy": 25, "p": null}]) {
+      for (const s of [{"t0": 0.0, "t1": 2.333, "z": [1.1, 1.02], "ox": 78, "oy": 22, "p": 1.5}, {"t0": 2.333, "t1": 4.833, "z": [1.0, 1.07], "ox": 50, "oy": 40, "p": null}, {"t0": 4.833, "t1": 7.633, "z": [1.0, 1.06], "ox": 62, "oy": 30, "p": null}, {"t0": 7.633, "t1": 10.233, "z": [1.12, 1.18], "ox": 60, "oy": 45, "p": null}, {"t0": 10.233, "t1": 12.933, "z": [1.0, 1.05], "ox": 65, "oy": 25, "p": null}, {"t0": 12.933, "t1": 17.633, "z": [1.0, 1.04], "ox": 72, "oy": 28, "p": 15.15}, {"t0": 17.633, "t1": 19.233, "z": [1.0, 1.03], "ox": 70, "oy": 30, "p": null}, {"t0": 19.233, "t1": 19.967, "z": [1.12, 1.14], "ox": 70, "oy": 30, "p": null}, {"t0": 19.967, "t1": 20.767, "z": [1.0, 1.02], "ox": 70, "oy": 30, "p": null}, {"t0": 20.767, "t1": 21.7, "z": [1.14, 1.16], "ox": 70, "oy": 30, "p": null}, {"t0": 21.7, "t1": 23.3, "z": [1.04, 1.12], "ox": 68, "oy": 40, "p": null}, {"t0": 23.3, "t1": 26.0, "z": [1.0, 1.06], "ox": 70, "oy": 35, "p": null}, {"t0": 26.0, "t1": 28.7, "z": [1.0, 1.06], "ox": 70, "oy": 22, "p": null}, {"t0": 28.7, "t1": 31.3, "z": [1.08, 1.02], "ox": 60, "oy": 40, "p": null}, {"t0": 31.3, "t1": 33.9, "z": [1.0, 1.06], "ox": 55, "oy": 30, "p": null}, {"t0": 33.9, "t1": 36.5, "z": [1.06, 1.0], "ox": 70, "oy": 35, "p": null}, {"t0": 36.5, "t1": 39.1, "z": [1.0, 1.06], "ox": 72, "oy": 25, "p": null}, {"t0": 39.1, "t1": 41.8, "z": [1.0, 1.04], "ox": 30, "oy": 95, "p": null}, {"t0": 41.8, "t1": 45.0, "z": [1.12, 1.16], "ox": 50, "oy": 95, "p": null}]) {
         const o = s.ox + "% " + s.oy + "%";
         tl.set("#vwrap", { scale: s.z[0], transformOrigin: o }, s.t0);
         tl.to("#vwrap", { scale: s.z[1], ease: "none", duration: s.t1 - s.t0 }, s.t0);
@@ -145,7 +151,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       // doodles draw on
       document.querySelectorAll(".doodle path, .tick path").forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L; });
       // graphics: stickers flop in with a little overshoot, titles rise, doodles draw
-      for (const g of [{"id": "g_hook", "t0": 0.0, "t1": 2.333}, {"id": "g_venue", "t0": 2.413, "t1": 4.833}, {"id": "g_bag", "t0": 4.983, "t1": 7.633}, {"id": "g_box", "t0": 10.433, "t1": 12.933}, {"id": "g_spray", "t0": 12.983, "t1": 17.633}, {"id": "g_rub", "t0": 23.45, "t1": 25.78}, {"id": "g_w1", "t0": 26.3, "t1": 28.7}, {"id": "g_w2", "t0": 28.82, "t1": 31.3}, {"id": "g_w3", "t0": 31.42, "t1": 33.9}, {"id": "g_w4", "t0": 34.02, "t1": 36.5}, {"id": "g_w5", "t0": 36.62, "t1": 39.1}, {"id": "g_end", "t0": 39.25, "t1": 42.5}]) {
+      for (const g of [{"id": "g_hook", "t0": 0.0, "t1": 2.333}, {"id": "g_venue", "t0": 2.413, "t1": 4.833}, {"id": "g_bag", "t0": 4.983, "t1": 7.633}, {"id": "g_box", "t0": 10.433, "t1": 12.933}, {"id": "g_spray", "t0": 12.983, "t1": 17.633}, {"id": "g_rub", "t0": 23.45, "t1": 25.78}, {"id": "g_w1", "t0": 26.3, "t1": 28.7}, {"id": "g_w2", "t0": 28.82, "t1": 31.3}, {"id": "g_w3", "t0": 31.42, "t1": 33.9}, {"id": "g_w4", "t0": 34.02, "t1": 36.5}, {"id": "g_w5", "t0": 36.62, "t1": 39.1}, {"id": "g_end1", "t0": 39.22, "t1": 41.8}, {"id": "g_end2", "t0": 41.9, "t1": 45.0}]) {
         const root = "#" + g.id;
         const kids = document.querySelectorAll(root + " > *:not(svg)");
         kids.forEach((k, i) => {

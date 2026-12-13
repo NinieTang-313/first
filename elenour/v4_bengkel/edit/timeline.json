@@ -1,5 +1,5 @@
 {
- "duration": 42.5,
+ "duration": 45.0,
  "shots": [
   {
    "id": "hook",
@@ -138,11 +138,19 @@
    "audio": "bed"
   },
   {
-   "id": "end",
+   "id": "end1",
    "t0": 39.1,
-   "t1": 42.5,
+   "t1": 41.8,
    "src": "v2",
    "in": 486.0,
+   "audio": "bed"
+  },
+  {
+   "id": "end2",
+   "t0": 41.8,
+   "t1": 45.0,
+   "src": "v2",
+   "in": 488.7,
    "audio": "bed"
   }
  ]

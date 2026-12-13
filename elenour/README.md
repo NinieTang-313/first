@@ -55,7 +55,7 @@ Hydrating · Glowing · Brightening · rose-scented · pick-me-up termasuk lepas
 - Rebuild: `THEME=quicksand FRAME=ribbon NOPRICE=1 SHOTS=edit/shots_v3.json OUTP=<proj> python3 v3_akaun2/scripts/gen_hf_v3.py <scratch>`.
 
 ## v4 Bengkel (3 klip baharu: venue, buka beg + cuba produk, bengkel bunga)
-- Preview: `preview/v4_bengkel/elenour_bengkel_preview_v1.mp4` (42.5s, 1080×1920, -13.2 LUFS).
+- Preview: `preview/v4_bengkel/elenour_bengkel_preview_v2.mp4` (45.0s, 1080×1920, -13.2 LUFS). v2: chip "rewind · pagi tadi" dibuang; ending baru "hasil akhir..." + CTA "Markah berapa?". Footage bouquet siap tiada dalam 3 klip ini.
 - Audio: suara asli daripada video (tiada VO baharu); muzik venue dibuang dengan Demucs (stem vokal sahaja), bunyi latar perlahan pada B-roll.
 - Hook: "Inilah hasil kalau tak dengar cakap cikgu." (bengkel 8:14) → rewind ke venue → buka beg → spray serentak + kiraan 5-1 → bengkel bunga (montaj 4 langkah) → CTA "Cantik ke tak?".
 - Design "Sage Studio" (berbeza daripada v1–v3): caption huruf biasa dalam chip krim (Plus Jakarta Sans 800), kata kunci blok sage, sticker scrapbook + pita washi (Caveat), tajuk & nombor Fraunces, doodle coral, wipe kertas antara bab.
