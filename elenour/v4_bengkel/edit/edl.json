@@ -1,0 +1,20 @@
+[
+ {"id":"hook",   "src":"v2","in":494.65,"out":497.00,"audio":"speech","note":"Inilah hasil kalau tak dengar cakap cikgu"},
+ {"id":"venue",  "src":"v1","in":0.80,  "out":3.30,  "audio":"bed"},
+ {"id":"bag",    "src":"v3","in":7.00,  "out":9.80,  "audio":"bed"},
+ {"id":"ribbon", "src":"v3","in":16.60, "out":19.20, "audio":"bed"},
+ {"id":"box",    "src":"v3","in":29.60, "out":32.30, "audio":"bed"},
+ {"id":"spray",  "src":"v3","in":105.80,"out":110.50,"audio":"speech","note":"Secara serentak, you guys spray dekat belakang tangan dan sapukan"},
+ {"id":"n5",     "src":"v3","in":118.15,"out":119.75,"audio":"speech","note":"Dalam kiraan lima"},
+ {"id":"n4",     "src":"v3","in":120.35,"out":121.05,"audio":"speech","note":"empat"},
+ {"id":"n3",     "src":"v3","in":121.65,"out":122.45,"audio":"speech","note":"tiga"},
+ {"id":"n2",     "src":"v3","in":122.95,"out":123.85,"audio":"speech","note":"dua"},
+ {"id":"n1",     "src":"v3","in":124.40,"out":126.00,"audio":"speech","note":"satu, spray sekarang"},
+ {"id":"rub",    "src":"v3","in":127.00,"out":129.70,"audio":"bed"},
+ {"id":"w1",     "src":"v2","in":106.00,"out":108.70,"audio":"bed"},
+ {"id":"w2",     "src":"v2","in":252.00,"out":254.60,"audio":"bed"},
+ {"id":"w3",     "src":"v2","in":284.00,"out":286.60,"audio":"bed"},
+ {"id":"w4",     "src":"v2","in":386.00,"out":388.60,"audio":"bed"},
+ {"id":"w5",     "src":"v2","in":458.00,"out":460.60,"audio":"bed"},
+ {"id":"end",    "src":"v2","in":486.00,"out":489.40,"audio":"bed"}
+]

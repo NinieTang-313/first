@@ -53,3 +53,11 @@ Hydrating · Glowing · Brightening · rose-scented · pick-me-up termasuk lepas
 - `final/Elenour_GlowSerumMist_9x16_akaun2_v2_quicksand.mp4`: 51.6s, 1080×1920, -14.2 LUFS.
 - Font Quicksand 700, warna Mocha, reben/bunga kecil di 4 penjuru, kad RM89.90 dibuang (harga jadi subtitle).
 - Rebuild: `THEME=quicksand FRAME=ribbon NOPRICE=1 SHOTS=edit/shots_v3.json OUTP=<proj> python3 v3_akaun2/scripts/gen_hf_v3.py <scratch>`.
+
+## v4 Bengkel (3 klip baharu: venue, buka beg + cuba produk, bengkel bunga)
+- Preview: `preview/v4_bengkel/elenour_bengkel_preview_v1.mp4` (42.5s, 1080×1920, -13.2 LUFS).
+- Audio: suara asli daripada video (tiada VO baharu); muzik venue dibuang dengan Demucs (stem vokal sahaja), bunyi latar perlahan pada B-roll.
+- Hook: "Inilah hasil kalau tak dengar cakap cikgu." (bengkel 8:14) → rewind ke venue → buka beg → spray serentak + kiraan 5-1 → bengkel bunga (montaj 4 langkah) → CTA "Cantik ke tak?".
+- Design "Sage Studio" (berbeza daripada v1–v3): caption huruf biasa dalam chip krim (Plus Jakarta Sans 800), kata kunci blok sage, sticker scrapbook + pita washi (Caveat), tajuk & nombor Fraunces, doodle coral, wipe kertas antara bab.
+- Safe zone ikut `hyperframes check` (y 288–1248, x 120–888; x ≤ 780 bawah y 840).
+- Rebuild: `python3 v4_bengkel/scripts/build_edit.py <scratch> v4_bengkel/edit/edl.json <out>` → salin `broll.mp4`, `voice.wav` ke `hyperframes/assets/` → `python3 v4_bengkel/scripts/gen_hf_v4.py <out>/timeline.json v4_bengkel/hyperframes` → `npx hyperframes render`.

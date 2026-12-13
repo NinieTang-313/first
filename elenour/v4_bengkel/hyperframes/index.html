@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+:root { --cream: #fbf6ee; --paper: #fffdf8; --ink: #2b2622; --sage: #7f9c79; --sage-d: #4c6a48; --coral: #ff7f6e; --coral-d: #c8402b; --tape: rgba(206,225,196,.82); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Jakarta", sans-serif; }
+#vwrap, #punch { position: absolute; inset: 0; will-change: transform; }
+#vwrap video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+/* captions: safe zone x 100-890, y 1180-1330 (clear of TikTok / Reels / Shorts UI) */
+.cap { position: absolute; left: 120px; width: 660px; top: 1000px; height: 240px; display: flex; justify-content: center; align-items: flex-end; }
+.cap span { display: inline-block; background: var(--cream); color: var(--ink); font-weight: 800; font-size: 52px; line-height: 1.14;
+  padding: 12px 26px 15px; border-radius: 24px; letter-spacing: -.01em; text-align: center; max-width: 660px; text-wrap: balance;
+  box-shadow: 0 10px 26px rgba(43,38,34,.22), 0 2px 0 rgba(43,38,34,.08); }
+.cap b { font-weight: 800; color: var(--cream); background: var(--sage-d); padding: 0 12px 4px; border-radius: 12px; margin: 0 -2px; }
+/* graphics */
+.g { position: absolute; inset: 0; pointer-events: none; }
+.g > * { position: absolute; }
+.chip { display: flex; align-items: center; gap: 14px; background: var(--sage-d); color: var(--cream); font-weight: 700; font-size: 32px;
+  padding: 12px 26px 14px 20px; border-radius: 40px; box-shadow: 0 6px 16px rgba(43,38,34,.25); }
+.chip .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--coral); display: block; }
+.chip.ghost { background: rgba(251,246,238,.94); color: var(--sage-d); }
+.sticker { background: var(--paper); color: var(--ink); font-family: "Caveat", cursive; font-weight: 700; font-size: 66px; line-height: 1;
+  padding: 26px 34px 24px; border-radius: 6px; box-shadow: 0 12px 24px rgba(43,38,34,.24); }
+.sticker .tape { position: absolute; left: 50%; top: -18px; width: 120px; height: 34px; background: var(--tape); display: block;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.sticker.step em { font-style: normal; color: var(--coral-d); margin-right: 6px; }
+.sticker.list { font-size: 54px; padding: 30px 34px 22px 26px; }
+.sticker.list p { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.tick { width: 40px; height: 40px; flex: none; }
+.tick path { fill: none; stroke: var(--sage-d); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.title { display: flex; flex-direction: column; color: var(--paper); text-shadow: 0 4px 18px rgba(43,38,34,.6), 0 1px 3px rgba(43,38,34,.55); }
+.title .serif { font-family: "Fraunces", serif; font-weight: 800; font-size: 150px; line-height: .95; letter-spacing: -.02em; }
+.title .serif.it { font-style: italic; font-weight: 700; font-size: 128px; line-height: .98; }
+.title .hand { font-family: "Caveat", cursive; font-weight: 700; font-size: 78px; color: var(--cream); margin: 4px 0 0 10px; transform: rotate(-3deg); }
+.label { display: flex; flex-direction: column; background: var(--paper); border: 4px solid var(--sage); border-radius: 18px; padding: 18px 32px 22px;
+  box-shadow: 0 12px 26px rgba(43,38,34,.24); }
+.label .lk { font-weight: 700; font-size: 30px; color: var(--sage-d); letter-spacing: .14em; text-transform: uppercase; }
+.label .ln { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; font-size: 72px; color: var(--ink); line-height: 1.02; }
+.label .lr { display: block; height: 6px; width: 120px; background: var(--coral); border-radius: 3px; margin-top: 10px; }
+.cta { display: flex; flex-direction: column; align-items: flex-start; background: var(--paper); border-radius: 26px; padding: 26px 40px 30px;
+  box-shadow: 0 14px 30px rgba(43,38,34,.26); }
+.cta .serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; font-size: 84px; color: var(--ink); line-height: 1; }
+.cta .hand { font-family: "Caveat", cursive; font-weight: 700; font-size: 58px; color: var(--sage-d); margin-top: 6px; }
+.doodle { fill: none; overflow: visible; }
+.doodle path { fill: none; stroke: var(--coral); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+/* countdown */
+.num { position: absolute; left: 110px; top: 292px; width: 360px; height: 360px; display: flex; align-items: center; justify-content: center; }
+.num span { font-family: "Fraunces", serif; font-style: italic; font-weight: 700; font-size: 270px; line-height: 1; color: var(--sage-d);
+  -webkit-text-stroke: 14px var(--paper); paint-order: stroke fill; text-shadow: 0 8px 24px rgba(43,38,34,.3); margin-top: -26px; }
+.num .ring { position: absolute; inset: 0; width: 360px; height: 360px; }
+.num .ring path { stroke: var(--coral); stroke-width: 9; }
+/* paper wipe between chapters */
+#wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--cream); }
+#wipe i { position: absolute; right: 0; top: 0; width: 26px; height: 100%; background: var(--sage); display: block; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.5" data-width="1080" data-height="1920" data-fps="30">
+      <div id="vwrap"><div id="punch">
+        <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="42.5" muted playsinline></video>
+      </div></div>
+      <div class="g clip" id="g_hook" data-start="0.0" data-duration="2.333"><div class="chip" style="left:120px;top:300px"><i class="dot"></i>bengkel bunga</div><div class="sticker note" style="left:124px;top:860px;transform:rotate(-5deg)"><i class="tape" style="transform:translateX(-50%) rotate(-8deg)"></i>my bouquet...</div><svg class="doodle" viewBox="0 0 220 200" style="left:170px;top:990px;width:200px;height:190px"><path d="M40 10 C 10 60, 30 120, 120 170"/><path d="M92 176 L122 171 L112 142"/></svg></div>
+      <div class="g clip" id="g_venue" data-start="2.413" data-duration="2.42"><div class="chip ghost" style="left:120px;top:300px">rewind &middot; pagi tadi</div><div class="title" style="left:120px;top:372px"><span class="serif">Elenour</span><span class="hand">launch day</span></div></div>
+      <div class="g clip" id="g_bag" data-start="4.983" data-duration="2.65"><div class="sticker note" style="left:124px;top:312px;transform:rotate(-4deg)"><i class="tape" style="transform:translateX(-50%) rotate(5deg)"></i>goodie bag!</div></div>
+      <div class="g clip" id="g_box" data-start="10.433" data-duration="2.5"><div class="label" style="left:120px;top:1030px"><span class="lk">by Elenour</span><span class="ln">Glow Serum Mist</span><span class="lr"></span></div></div>
+      <div class="g clip" id="g_spray" data-start="12.983" data-duration="4.65"><div class="chip" style="left:120px;top:300px"><i class="dot"></i>test time</div></div>
+      <div class="g clip" id="g_rub" data-start="23.45" data-duration="2.33"><div class="sticker list" style="left:124px;top:316px;transform:rotate(-3deg)"><i class="tape" style="transform:translateX(-50%) rotate(4deg)"></i><p><svg class="tick" viewBox="0 0 40 40"><path d="M6 21 L16 31 L35 8"/></svg>rose-scented</p><p><svg class="tick" viewBox="0 0 40 40"><path d="M6 21 L16 31 L35 8"/></svg>lightweight</p><p><svg class="tick" viewBox="0 0 40 40"><path d="M6 21 L16 31 L35 8"/></svg>hydrating</p></div></div>
+      <div class="g clip" id="g_w1" data-start="26.3" data-duration="2.4"><div class="chip" style="left:120px;top:300px"><i class="dot"></i>part 2</div><div class="title" style="left:120px;top:372px"><span class="serif it">Bengkel</span><span class="serif it">bunga</span></div></div>
+      <div class="g clip" id="g_w2" data-start="28.82" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(-4deg)"><i class="tape" style="transform:translateX(-50%) rotate(6deg)"></i><em>1.</em> pilih</div></div>
+      <div class="g clip" id="g_w3" data-start="31.42" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(3deg)"><i class="tape" style="transform:translateX(-50%) rotate(-5deg)"></i><em>2.</em> susun</div></div>
+      <div class="g clip" id="g_w4" data-start="34.02" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(-3deg)"><i class="tape" style="transform:translateX(-50%) rotate(4deg)"></i><em>3.</em> balut</div></div>
+      <div class="g clip" id="g_w5" data-start="36.62" data-duration="2.48"><div class="sticker step" style="left:124px;top:316px;transform:rotate(4deg)"><i class="tape" style="transform:translateX(-50%) rotate(-6deg)"></i><em>4.</em> improvise...</div></div>
+      <div class="g clip" id="g_end" data-start="39.25" data-duration="3.25"><div class="cta" style="left:120px;top:900px"><span class="serif">Cantik ke tak?</span><span class="hand">jujur je, komen kat bawah</span></div><svg class="doodle" viewBox="0 0 120 150" style="left:420px;top:1110px;width:80px;height:110px"><path d="M60 8 C 48 50, 70 90, 58 136"/><path d="M36 112 L58 138 L80 110"/></svg></div>
+      <div class="g clip num-wrap" id="n5" data-start="18.5" data-duration="0.733"><div class="num"><span>5</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
+      <div class="g clip num-wrap" id="n4" data-start="19.263" data-duration="0.704"><div class="num"><span>4</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
+      <div class="g clip num-wrap" id="n3" data-start="19.997" data-duration="0.77"><div class="num"><span>3</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
+      <div class="g clip num-wrap" id="n2" data-start="20.797" data-duration="0.903"><div class="num"><span>2</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
+      <div class="g clip num-wrap" id="n1" data-start="21.73" data-duration="1.17"><div class="num"><span>1</span><svg class="doodle ring" viewBox="0 0 400 400"><path d="M200 30 C 320 28, 372 120, 366 210 C 360 310, 270 372, 190 368 C 90 362, 30 290, 34 196 C 38 104, 110 40, 214 40"/></svg></div></div>
+      <div class="cap clip" id="c0" data-start="0.0" data-duration="0.9"><span>Inilah <b>hasil</b></span></div>
+      <div class="cap clip" id="c1" data-start="0.9" data-duration="0.6"><span>kalau tak dengar</span></div>
+      <div class="cap clip" id="c2" data-start="1.5" data-duration="0.833"><span>cakap <b>cikgu.</b></span></div>
+      <div class="cap clip" id="c3" data-start="12.933" data-duration="1.017"><span>Secara <b>serentak,</b></span></div>
+      <div class="cap clip" id="c4" data-start="13.95" data-duration="1.2"><span>you guys <b>spray</b></span></div>
+      <div class="cap clip" id="c5" data-start="15.15" data-duration="1.67"><span>dekat belakang tangan</span></div>
+      <div class="cap clip" id="c6" data-start="16.82" data-duration="0.813"><span>dan <b>sapukan.</b></span></div>
+      <div class="cap clip" id="c7" data-start="17.633" data-duration="0.867"><span>Dalam kiraan</span></div>
+      <div class="cap clip" id="c8" data-start="22.1" data-duration="1.2"><span><b>Spray</b> sekarang!</span></div>
+      <div id="wipe"><i></i></div>
+    </div>
+    <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="42.5" data-volume="1"></audio>
+    <audio id="sfx0" src="assets/sfx/v4_pluck.wav" data-start="0.10" data-duration="0.25" data-volume="0.115"></audio>
+    <audio id="sfx1" src="assets/sfx/v4_scribble.wav" data-start="0.40" data-duration="0.55" data-volume="0.115"></audio>
+    <audio id="sfx2" src="assets/sfx/v4_rise.wav" data-start="1.71" data-duration="0.7" data-volume="0.115"></audio>
+    <audio id="sfx3" src="assets/sfx/v4_swish.wav" data-start="2.25" data-duration="0.42" data-volume="0.216"></audio>
+    <audio id="sfx4" src="assets/sfx/v4_pluck.wav" data-start="5.01" data-duration="0.25" data-volume="0.13"></audio>
+    <audio id="sfx5" src="assets/sfx/v4_swish.wav" data-start="7.58" data-duration="0.42" data-volume="0.072"></audio>
+    <audio id="sfx6" src="assets/sfx/v4_pluck.wav" data-start="10.48" data-duration="0.25" data-volume="0.115"></audio>
+    <audio id="sfx7" src="assets/sfx/v4_swish.wav" data-start="12.87" data-duration="0.42" data-volume="0.101"></audio>
+    <audio id="sfx8" src="assets/sfx/v4_tap.wav" data-start="13.01" data-duration="0.09" data-volume="0.101"></audio>
+    <audio id="sfx9" src="assets/sfx/v4_tap.wav" data-start="18.50" data-duration="0.09" data-volume="0.158"></audio>
+    <audio id="sfx10" src="assets/sfx/v4_tap.wav" data-start="19.26" data-duration="0.09" data-volume="0.158"></audio>
+    <audio id="sfx11" src="assets/sfx/v4_tap.wav" data-start="20.00" data-duration="0.09" data-volume="0.158"></audio>
+    <audio id="sfx12" src="assets/sfx/v4_tap.wav" data-start="20.80" data-duration="0.09" data-volume="0.158"></audio>
+    <audio id="sfx13" src="assets/sfx/v4_tap.wav" data-start="21.73" data-duration="0.09" data-volume="0.173"></audio>
+    <audio id="sfx14" src="assets/sfx/v4_ding.wav" data-start="22.12" data-duration="1.1" data-volume="0.115"></audio>
+    <audio id="sfx15" src="assets/sfx/v4_pluck.wav" data-start="23.48" data-duration="0.25" data-volume="0.101"></audio>
+    <audio id="sfx16" src="assets/sfx/v4_scribble.wav" data-start="23.75" data-duration="0.55" data-volume="0.072"></audio>
+    <audio id="sfx17" src="assets/sfx/v4_scribble.wav" data-start="24.10" data-duration="0.55" data-volume="0.072"></audio>
+    <audio id="sfx18" src="assets/sfx/v4_scribble.wav" data-start="24.45" data-duration="0.55" data-volume="0.072"></audio>
+    <audio id="sfx19" src="assets/sfx/v4_swish.wav" data-start="25.92" data-duration="0.42" data-volume="0.216"></audio>
+    <audio id="sfx20" src="assets/sfx/v4_pluck.wav" data-start="26.32" data-duration="0.25" data-volume="0.101"></audio>
+    <audio id="sfx21" src="assets/sfx/v4_pluck.wav" data-start="28.85" data-duration="0.25" data-volume="0.094"></audio>
+    <audio id="sfx22" src="assets/sfx/v4_pluck.wav" data-start="31.45" data-duration="0.25" data-volume="0.094"></audio>
+    <audio id="sfx23" src="assets/sfx/v4_pluck.wav" data-start="34.05" data-duration="0.25" data-volume="0.094"></audio>
+    <audio id="sfx24" src="assets/sfx/v4_pluck.wav" data-start="36.65" data-duration="0.25" data-volume="0.094"></audio>
+    <audio id="sfx25" src="assets/sfx/v4_swish.wav" data-start="39.05" data-duration="0.42" data-volume="0.086"></audio>
+    <audio id="sfx26" src="assets/sfx/v4_ding.wav" data-start="39.30" data-duration="1.1" data-volume="0.101"></audio>
+    <audio id="sfx27" src="assets/sfx/v4_scribble.wav" data-start="39.80" data-duration="0.55" data-volume="0.086"></audio>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 42.5;
+      // camera
+      for (const s of [{"t0": 0.0, "t1": 2.333, "z": [1.1, 1.02], "ox": 78, "oy": 22, "p": 1.5}, {"t0": 2.333, "t1": 4.833, "z": [1.0, 1.07], "ox": 50, "oy": 40, "p": null}, {"t0": 4.833, "t1": 7.633, "z": [1.0, 1.06], "ox": 62, "oy": 30, "p": null}, {"t0": 7.633, "t1": 10.233, "z": [1.12, 1.18], "ox": 60, "oy": 45, "p": null}, {"t0": 10.233, "t1": 12.933, "z": [1.0, 1.05], "ox": 65, "oy": 25, "p": null}, {"t0": 12.933, "t1": 17.633, "z": [1.0, 1.04], "ox": 72, "oy": 28, "p": 15.15}, {"t0": 17.633, "t1": 19.233, "z": [1.0, 1.03], "ox": 70, "oy": 30, "p": null}, {"t0": 19.233, "t1": 19.967, "z": [1.12, 1.14], "ox": 70, "oy": 30, "p": null}, {"t0": 19.967, "t1": 20.767, "z": [1.0, 1.02], "ox": 70, "oy": 30, "p": null}, {"t0": 20.767, "t1": 21.7, "z": [1.14, 1.16], "ox": 70, "oy": 30, "p": null}, {"t0": 21.7, "t1": 23.3, "z": [1.04, 1.12], "ox": 68, "oy": 40, "p": null}, {"t0": 23.3, "t1": 26.0, "z": [1.0, 1.06], "ox": 70, "oy": 35, "p": null}, {"t0": 26.0, "t1": 28.7, "z": [1.0, 1.06], "ox": 70, "oy": 22, "p": null}, {"t0": 28.7, "t1": 31.3, "z": [1.08, 1.02], "ox": 60, "oy": 40, "p": null}, {"t0": 31.3, "t1": 33.9, "z": [1.0, 1.06], "ox": 55, "oy": 30, "p": null}, {"t0": 33.9, "t1": 36.5, "z": [1.06, 1.0], "ox": 70, "oy": 35, "p": null}, {"t0": 36.5, "t1": 39.1, "z": [1.0, 1.06], "ox": 72, "oy": 25, "p": null}, {"t0": 39.1, "t1": 42.5, "z": [1.02, 1.08], "ox": 75, "oy": 25, "p": null}]) {
+        const o = s.ox + "% " + s.oy + "%";
+        tl.set("#vwrap", { scale: s.z[0], transformOrigin: o }, s.t0);
+        tl.to("#vwrap", { scale: s.z[1], ease: "none", duration: s.t1 - s.t0 }, s.t0);
+        if (s.p) { tl.set("#punch", { scale: 1.15, transformOrigin: o }, s.p); tl.set("#punch", { scale: 1 }, s.t1); }
+      }
+      // paper wipe at chapter changes: sweeps across in 0.36s, the cut happens under it
+      [2.333, 26.0].forEach((t, i) => {
+        tl.fromTo("#wipe", { xPercent: -106 }, { xPercent: 0, duration: 0.18, ease: "power2.in", immediateRender: i === 0 }, t - 0.18);
+        tl.to("#wipe", { xPercent: 106, duration: 0.2, ease: "power2.out" }, t);
+      });
+      // doodles draw on
+      document.querySelectorAll(".doodle path, .tick path").forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L; });
+      // graphics: stickers flop in with a little overshoot, titles rise, doodles draw
+      for (const g of [{"id": "g_hook", "t0": 0.0, "t1": 2.333}, {"id": "g_venue", "t0": 2.413, "t1": 4.833}, {"id": "g_bag", "t0": 4.983, "t1": 7.633}, {"id": "g_box", "t0": 10.433, "t1": 12.933}, {"id": "g_spray", "t0": 12.983, "t1": 17.633}, {"id": "g_rub", "t0": 23.45, "t1": 25.78}, {"id": "g_w1", "t0": 26.3, "t1": 28.7}, {"id": "g_w2", "t0": 28.82, "t1": 31.3}, {"id": "g_w3", "t0": 31.42, "t1": 33.9}, {"id": "g_w4", "t0": 34.02, "t1": 36.5}, {"id": "g_w5", "t0": 36.62, "t1": 39.1}, {"id": "g_end", "t0": 39.25, "t1": 42.5}]) {
+        const root = "#" + g.id;
+        const kids = document.querySelectorAll(root + " > *:not(svg)");
+        kids.forEach((k, i) => {
+          if (g.t0 < 0.01 && i === 0) return;
+          const rot = (k.style.transform.match(/rotate\(([-\d.]+)deg\)/) || [0, 0])[1];
+          tl.fromTo(k, { opacity: 0, scale: 0.55, rotation: rot - 10, y: 20 }, { opacity: 1, scale: 1, rotation: +rot, y: 0, duration: 0.34, ease: "back.out(2.2)" }, g.t0 + i * 0.12);
+        });
+        document.querySelectorAll(root + " .doodle path").forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: i ? 0.14 : 0.42, ease: "power1.inOut" }, g.t0 + 0.25 + i * 0.42));
+        document.querySelectorAll(root + " .tick path").forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, g.t0 + 0.3 + i * 0.35));
+        document.querySelectorAll(root + " .title > span").forEach((s, i) => tl.from(s, { yPercent: 40, opacity: 0, duration: 0.36, ease: "power3.out" }, g.t0 + 0.08 + i * 0.12));
+        if (g.t1 < DUR - 0.05) tl.to(kids, { opacity: 0, scale: 0.92, duration: 0.16, ease: "power2.in" }, g.t1 - 0.16);
+      }
+      // countdown: numeral drops in, ring draws round it
+      for (const n of [{"id": "n5", "t0": 18.5, "t1": 19.233}, {"id": "n4", "t0": 19.263, "t1": 19.967}, {"id": "n3", "t0": 19.997, "t1": 20.767}, {"id": "n2", "t0": 20.797, "t1": 21.7}, {"id": "n1", "t0": 21.73, "t1": 22.9}]) {
+        const r = "#" + n.id;
+        tl.fromTo(r + " .num span", { scale: 1.7, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.22, ease: "back.out(2)" }, n.t0);
+        const p = document.querySelector(r + " .ring path");
+        tl.to(p, { strokeDashoffset: 0, duration: Math.min(0.5, n.t1 - n.t0 - 0.1), ease: "power2.out" }, n.t0 + 0.02);
+      }
+      // captions: chip pops up with a slight tilt that settles
+      for (const c of [{"id": "c0", "t0": 0.0, "r": 1.5}, {"id": "c1", "t0": 0.9, "r": -1.5}, {"id": "c2", "t0": 1.5, "r": 1.5}, {"id": "c3", "t0": 12.933, "r": -1.5}, {"id": "c4", "t0": 13.95, "r": 1.5}, {"id": "c5", "t0": 15.15, "r": -1.5}, {"id": "c6", "t0": 16.82, "r": 1.5}, {"id": "c7", "t0": 17.633, "r": -1.5}, {"id": "c8", "t0": 22.1, "r": 1.5}]) {
+        if (c.t0 < 0.01) continue;
+        tl.fromTo("#" + c.id + " span", { y: 22, scale: 0.9, rotation: c.r, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.16, ease: "back.out(2.4)" }, c.t0);
+      }
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
