@@ -55,11 +55,6 @@ GFX = [  # id, t0, t1, html (absolute-positioned children), sfx in
     ("g_w3", T("w3") + 0.12, E("w3"), f'<div class="sticker step" style="left:124px;top:316px;transform:rotate(3deg)">{tape(-5)}<em>2.</em> susun</div>'),
     ("g_w4", T("w4") + 0.12, E("w4"), f'<div class="sticker step" style="left:124px;top:316px;transform:rotate(-3deg)">{tape(4)}<em>3.</em> balut</div>'),
     ("g_w5", T("w5") + 0.12, E("w5"), f'<div class="sticker step" style="left:124px;top:316px;transform:rotate(4deg)">{tape(-6)}<em>4.</em> improvise...</div>'),
-    ("g_end1", T("end1") + 0.12, E("end1"),
-     f'<div class="sticker note" style="left:124px;top:1010px;transform:rotate(-4deg)">{tape(6)}hasil akhir...</div>' + ARROW_RES + RING_RES),
-    ("g_end2", T("end2") + 0.1, DUR,
-     '<div class="cta" style="left:120px;top:880px"><span class="serif">Markah berapa?</span>'
-     '<span class="hand">1 sampai 10, komen kat bawah</span></div>' + ARROW_END),
 ]
 # countdown numerals (graphic carries the words lima..satu, so the captions skip them)
 NUMS = [("5", 18.50, T("n4")), ("4", T("n4") + 0.03, T("n3")), ("3", T("n3") + 0.03, T("n2")),
@@ -72,7 +67,7 @@ CAM = {  # id: (z0, z1, ox%, oy%, punch_at or None)
     "n5": (1.0, 1.03, 70, 30, None), "n4": (1.12, 1.14, 70, 30, None), "n3": (1.0, 1.02, 70, 30, None),
     "n2": (1.14, 1.16, 70, 30, None), "n1": (1.04, 1.12, 68, 40, None), "rub": (1.0, 1.06, 70, 35, None),
     "w1": (1.0, 1.06, 70, 22, None), "w2": (1.08, 1.02, 60, 40, None), "w3": (1.0, 1.06, 55, 30, None),
-    "w4": (1.06, 1.0, 70, 35, None), "w5": (1.0, 1.06, 72, 25, None), "end1": (1.0, 1.04, 30, 95, None), "end2": (1.12, 1.16, 50, 95, None),
+    "w4": (1.06, 1.0, 70, 35, None), "w5": (1.0, 1.06, 72, 25, None), "end": (1.0, 1.07, 70, 30, None),
 }
 cams = [dict(t0=SH[k]["t0"], t1=SH[k]["t1"], z=[v[0], v[1]], ox=v[2], oy=v[3], p=v[4]) for k, v in CAM.items()]
 
@@ -87,8 +82,7 @@ SFX = [  # file, t, vol
     ("v4_pluck", T("rub") + 0.18, 0.14), ("v4_scribble", T("rub") + 0.45, 0.10), ("v4_scribble", T("rub") + 0.80, 0.10), ("v4_scribble", T("rub") + 1.15, 0.10),
     ("v4_swish", T("w1") - 0.08, 0.30), ("v4_pluck", T("w1") + 0.32, 0.14),
     ("v4_pluck", T("w2") + 0.15, 0.13), ("v4_pluck", T("w3") + 0.15, 0.13), ("v4_pluck", T("w4") + 0.15, 0.13), ("v4_pluck", T("w5") + 0.15, 0.13),
-    ("v4_swish", T("end1") - 0.05, 0.12), ("v4_pluck", T("end1") + 0.15, 0.14), ("v4_scribble", T("end1") + 0.45, 0.14),
-    ("v4_tap", T("end2") + 0.02, 0.16), ("v4_ding", T("end2") + 0.15, 0.14), ("v4_scribble", T("end2") + 0.7, 0.12),
+    ("v4_swish", T("end") - 0.05, 0.12),
 ]
 SFXLEN = {"v4_pluck": 0.25, "v4_scribble": 0.55, "v4_rise": 0.7, "v4_swish": 0.42, "v4_tap": 0.09, "v4_ding": 1.1}
 

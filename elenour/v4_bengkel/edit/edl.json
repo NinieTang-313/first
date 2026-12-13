@@ -126,19 +126,11 @@
   "audio": "bed"
  },
  {
-  "id": "end1",
+  "id": "end",
   "src": "v2",
-  "in": 486.0,
-  "out": 488.7,
+  "in": 439.4,
+  "out": 442.8,
   "audio": "bed",
-  "note": "hasil akhir reveal"
- },
- {
-  "id": "end2",
-  "src": "v2",
-  "in": 488.7,
-  "out": 491.9,
-  "audio": "bed",
-  "note": "CTA markah"
+  "note": "smile with pink paper, clean ending, no CTA"
  }
 ]
