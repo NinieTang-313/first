@@ -1,6 +1,6 @@
 # Pickleball — video pendek 9:16 (aesthetic)
 
-Status: **preview v3** — menunggu semakan Ninie sebelum render final.
+Status: **preview v4** — menunggu semakan Ninie sebelum render final.
 
 ## Sumber
 6 klip Google Drive (iPhone, 4K HLG HDR, portrait, ±60s mentah):
@@ -30,6 +30,11 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
   "focus." / "stay cool." / "nonchalant.", papan skor 10–7, end card "one more round?". Chip bab dan tag dibuang.
 - Blur perut kawan sebelah Ninie (atas permintaan dia) dalam semua shot bench (clip06): blur elips lembut,
   keyframe dalam `shots.json` (`blur`), digunakan pada sumber 4K sebelum crop.
+
+## v4: tambah sikit orang lain (35.1s)
+- Ninie minta ada orang lain sikit supaya tak nampak macam shot sendiri; Ninie masih ±70% video.
+- Ditambah: Kak Reni di net (clip04 5.6–8.9, lepas serve), rally wide (clip02 13.4–16.6, Kak Reni depan + Ninie belakang),
+  opponent baju hitam bertopi dengan Kak Reni (clip02 18.0–21.0). Shot gelak Kak Reni masih tak digunakan.
 
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
