@@ -78,7 +78,9 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 ## v9 (preview, tanpa tulisan)
 - Ninie mahu tiada tulisan langsung sepanjang video: versi `NOTEXT=1` (tiada tajuk, caption, papan skor; tiada shade).
   Polaroid foto, blur, slow-mo, whoosh dan shutter kekal. Mute dari 36.0s.
-- Preview: `preview/pickleball_preview_v9_notext.mp4`. Final belum render.
+- Preview: `preview/pickleball_preview_v9_notext.mp4`.
+- **Final:** `final/Pickleball_9x16_v9_final_notext.mp4`: 37.6s, 1080x1920 30fps, -14.2 LUFS, ~16.5 Mbps,
+  render `-q delivery`, x264 CRF 17 (maks 16 Mbps), AAC 256k. Senyap dari 36.0s.
 
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
