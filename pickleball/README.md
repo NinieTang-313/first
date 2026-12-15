@@ -58,11 +58,16 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 - Blur perut jiran kekal pada semua shot clip06; gelak Kak Reni dan tangan penonton masih tak digunakan.
 - Preview: `preview/pickleball_preview_v5.mp4`.
 
+## v6 (preview)
+- Garisan "rally line" (line + bola bergerak di tengah) dibuang: Ninie rasa ia mengganggu, terutama tanpa tulisan.
+- End card: "3 wins. / day one." (Ninie menang 3 game hari pertama, dengan teammate bertukar-tukar).
+- Preview: `preview/pickleball_preview_v6.mp4`. Final belum render.
+
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
 - Warna: cream `#fbf6ea`, hijau jersi `#10261c`, lime bola `#dcff4a`. Grade "film" (hitam matte, highlight hangat, grain halus).
 - Motion graphics: papan skor flip ikut suara sebenar, bola lime melantun pada "era",
-  garisan "rally line" progress, end card "one more round?".
+  end card ("3 wins. / day one." sejak v6; rally line dibuang).
 - Caption 1–4 perkataan; kata kunci serif italic lime. Skrip menyemak caption tak ulang perkataan motion graphics.
 - Semua teks dalam safe zone TikTok + Reels + Shorts (y 288–1248; x 120–780 bawah y 840) — disahkan `hyperframes check`.
 - SFX baru (disintesis, `scripts/make_sfx.py`): air, bloop, tap, tick, glint — perlahan, tiada muzik.

@@ -2,7 +2,7 @@
 Look ('court diary'), deliberately unlike the Elenour edits (Montserrat/Quicksand caps, outlines, frames):
   Instrument Serif display + DM Mono labels + Inter Tight captions, sentence case, no outlines;
   colours: cream #fbf6ea, jersey green #10261c, ball lime #dcff4a; film grade; motion = chapter chips,
-  bouncing ball dot, flip scoreboard synced to the real score call, rally-line progress bar.
+  bouncing ball dot, flip scoreboard synced to the real score call (the rally-line progress bar was removed in v6).
 usage: python3 gen_hf.py <build dir with broll.mp4 court.wav> <sfx dir> <fonts dir> <project out dir>
 """
 import json, os, re, shutil, sys
@@ -33,7 +33,7 @@ MG = [
     dict(id="hook", t0=0.0, t1=at("hook", -0.06), text="first time ever my pickleball era"),
     *[dict(id=c, t0=at(sh, 0.05), t1=at(sh, 2.45), text=f"{n} {lab}") for c, n, lab, sh in CHIPS],
     dict(id="score", t0=at("score", 0.08), t1=at("score", 2.95), text="10 7 score"),
-    dict(id="end", t0=at("bench2", 0.05), t1=DUR, text="one more round?"),
+    dict(id="end", t0=at("bench2", 0.05), t1=DUR, text="3 wins. day one."),
 ]
 PH = T["photo"]
 SCORE_FLIPS = [at("score", 0.40), at("score", 1.35)]      # on the spoken 'sepuluh' / 'tujuh'
@@ -149,10 +149,6 @@ html = f"""<!doctype html>
         border-radius: 6px; box-shadow: 0 30px 60px rgba(8,22,15,.45), 0 4px 12px rgba(8,22,15,.3); }}
       #pola img {{ display: block; width: 728px; height: 728px; object-fit: cover; }}
       #flash {{ position: absolute; inset: 0; background: #fffdf6; opacity: 0; pointer-events: none; }}
-      /* rally line: progress along a baseline, ball at its head */
-      #rail {{ position: absolute; left: 120px; width: 660px; top: 1262px; height: 3px; background: rgba(251,246,234,.32); border-radius: 3px; }}
-      #fill {{ position: absolute; left: 0; top: 0; height: 3px; width: 660px; background: var(--lime); transform-origin: 0 50%; border-radius: 3px; }}
-      #head {{ position: absolute; top: -8px; left: -9px; width: 19px; height: 19px; border-radius: 50%; background: var(--lime); box-shadow: 0 2px 8px rgba(8,22,15,.4); }}
 {"      .mg, .cap, #shade { display: none !important; }" if NOTEXT else ""}
     </style>
   </head>
@@ -162,7 +158,6 @@ html = f"""<!doctype html>
         <video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="{DUR}" muted playsinline></video>
       </div></div>
       <div id="shade"></div>
-      <div id="rail"><i id="fill"></i><i id="head"></i></div>
       <div {clip("hook")}><div class="kick">first time ever</div><div class="l1"><i class="my">my</i>pickleball<br><span class="era">era</span><i class="dot" id="hdot"></i></div></div>
 {chips}
       <div {clip("score")}><div class="card"><div class="lab">score</div><div class="row">
@@ -170,7 +165,7 @@ html = f"""<!doctype html>
         <div class="d"><span class="dash" id="d2a">–</span><span id="d2b">7</span></div></div></div></div>
       <div class="clip" id="pola" data-start="{PH[0]}" data-duration="{PH[1] - PH[0]:.2f}"><div class="card"><img src="assets/photo_card.jpg" alt="" /></div></div>
       <div id="flash"></div>
-      <div {clip("end")}><div class="l1">one more<br><i>round?</i></div></div>
+      <div {clip("end")}><div class="l1">3 wins.<br><i>day one.</i></div></div>
 {caps}
     </div>
     <audio id="court" src="assets/court.wav" data-start="0" data-duration="{DUR}" data-volume="1"></audio>
@@ -187,10 +182,6 @@ html = f"""<!doctype html>
         tl.set("#punch", {{ scale: 1, transformOrigin: o }}, t0);
         if (p !== null) tl.to("#punch", {{ scale: 1.12, duration: 0.18, ease: "power2.out" }}, p);
       }}
-      // rally line
-      tl.fromTo("#fill", {{ scaleX: 0 }}, {{ scaleX: 1, ease: "none", duration: D }}, 0);
-      tl.fromTo("#head", {{ x: 0 }}, {{ x: 660, ease: "none", duration: D }}, 0);
-      tl.from("#rail", {{ opacity: 0, duration: 0.4 }}, 0.2);
       // hook: words rise in, ball drops onto 'era'
       tl.from("#hook .kick", {{ opacity: 0, y: 14, duration: 0.3, ease: "power2.out" }}, 0.05);
       tl.from("#hook .l1", {{ opacity: 0, y: 40, duration: 0.45, ease: "power3.out" }}, 0.1);
@@ -218,7 +209,6 @@ html = f"""<!doctype html>
       tl.to("#pola .card", {{ y: -60, opacity: 0, duration: 0.2, ease: "power2.in" }}, {PH[1] - 0.2});
       // end card
       tl.from("#end .l1", {{ opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }}, {mg["end"]["t0"]});
-      tl.to("#rail", {{ opacity: 0, duration: 0.3 }}, {mg["end"]["t0"] - 0.05});
       // captions: soft rise + fade in, quick fade out
       for (const el of document.querySelectorAll(".cap")) {{
         const a = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
