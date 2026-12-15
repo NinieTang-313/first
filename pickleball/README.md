@@ -46,6 +46,18 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
   tiada SFX yang ikut tulisan, tiada shade. Rally line, blur, slow-mo dan whoosh kekal.
 - Rebuild: `NOTEXT=1 python3 scripts/gen_hf.py <build> <sfx> <fonts> <proj>` kemudian render seperti biasa.
 
+## v5: recut dengan footage baru (preview sahaja, final belum render)
+- Sumber baru: clip07–11 (iPhone 1080p HLG 30fps, jersi hijau) + `photo01.jpg` (Ninie + partner, depan banner PICKLE LIFETIME).
+- Whisper (large-v3-turbo) + VAD: tiada suara sebenar dalam clip07–11 (cuma bunyi orang ramai; hasil Whisper = halusinasi).
+  Potongan ikut pukulan paddle (`transcripts/hits_v5.json`) dan gerakan.
+- Susunan (36.5s): hook tangkap bola (clip06) → jalan masuk court (clip10) → serve baru (clip11) → serve slow-mo (clip04)
+  → forehand (clip10) → papan skor 10–7 (clip02) → baseline → bola rendah (clip11) → rally Kak Reni → opponent
+  → overhead dengan partner (clip10) → polaroid foto → jalan balik (clip07) → tangkap bola slow-mo → end card.
+- Hook kicker: "first time ever" (game pertama). Caption: "game on.", "focus.", "stay cool.", "nonchalant.".
+- Foto: latar kabur + kad polaroid (flash + bunyi shutter). Polaroid kekal dalam versi tanpa tulisan.
+- Blur perut jiran kekal pada semua shot clip06; gelak Kak Reni dan tangan penonton masih tak digunakan.
+- Preview: `preview/pickleball_preview_v5.mp4`.
+
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
 - Warna: cream `#fbf6ea`, hijau jersi `#10261c`, lime bola `#dcff4a`. Grade "film" (hitam matte, highlight hangat, grain halus).

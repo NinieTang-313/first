@@ -11,7 +11,7 @@ B, SFX, FONTS, P = sys.argv[1:5]
 NOTEXT = bool(os.environ.get("NOTEXT"))   # clean version: no on-screen text at all (and no text-linked SFX)
 SHOTS_JSON = os.environ.get("SHOTS", os.path.join(os.path.dirname(__file__), "..", "edit", "shots.json"))
 os.makedirs(f"{P}/assets/sfx", exist_ok=True); os.makedirs(f"{P}/assets/fonts", exist_ok=True)
-for f in ["broll.mp4", "court.wav"]: shutil.copy(f"{B}/{f}", f"{P}/assets/{f}")
+for f in ["broll.mp4", "court.wav"] + [x for x in os.listdir(B) if x.endswith("_card.jpg")]: shutil.copy(f"{B}/{f}", f"{P}/assets/{f}")
 for f in os.listdir(SFX): shutil.copy(f"{SFX}/{f}", f"{P}/assets/sfx/{f}")
 for f in os.listdir(FONTS): shutil.copy(f"{FONTS}/{f}", f"{P}/assets/fonts/{f}")
 
@@ -30,18 +30,19 @@ def at(shot, rel):          # shot-relative seconds -> film seconds; negative = 
 # ---- motion graphics (their words are never repeated in captions) -------------------------
 CHIPS = []   # chapter chips (id, number, label, shot): none in v3, Ninie asked for minimal text
 MG = [
-    dict(id="hook", t0=0.0, t1=at("hook", -0.06), text="vol. 01 my pickleball era"),
+    dict(id="hook", t0=0.0, t1=at("hook", -0.06), text="first time ever my pickleball era"),
     *[dict(id=c, t0=at(sh, 0.05), t1=at(sh, 2.45), text=f"{n} {lab}") for c, n, lab, sh in CHIPS],
     dict(id="score", t0=at("score", 0.08), t1=at("score", 2.95), text="10 7 score"),
     dict(id="end", t0=at("bench2", 0.05), t1=DUR, text="one more round?"),
 ]
+PH = T["photo"]
 SCORE_FLIPS = [at("score", 0.40), at("score", 1.35)]      # on the spoken 'sepuluh' / 'tujuh'
 # ---- captions: 1-4 whole words, *word* = keyword (serif italic lime); (shot, rel start, rel end, text)
 # placed only where they sit below Ninie's face (checked per shot)
 CAPS_REL = [   # all English, kept minimal at Ninie's request
-    ("ball", 0.10, 1.05, "game *on.*"),
-    ("serve", 1.70, 3.42, "*focus.*"),
-    ("base", 1.00, 2.58, "stay *cool.*"),
+    ("walkin", 0.35, 2.35, "game *on.*"),
+    ("serve", 0.60, 2.20, "*focus.*"),
+    ("walkback", 0.10, 1.74, "stay *cool.*"),
     ("catchslow", 1.60, 3.32, "*nonchalant.*"),
 ]
 CAPS = [(at(s, a), at(s, b), c) for s, a, b, c in CAPS_REL]
@@ -63,11 +64,13 @@ SFXL = [  # file, t, volume  (subtle: under the court sound, never on top of the
     ("pb_air", 0.00, 0.22), ("pb_bloop", 0.78, 0.20),
     ("pb_air", at("serveslow", 0.0) - 0.12, 0.16),
     ("pb_tick", at("score", 0.28), 0.16), ("pb_tick", SCORE_FLIPS[0] + 0.55, 0.14), ("pb_tick", SCORE_FLIPS[1] + 0.40, 0.14),
+    ("pb_air", at("photo", 0.0) - 0.10, 0.14), ("pb_tap", at("photo", 0.02), 0.22),
     ("pb_air", at("catchslow", 0.0) - 0.12, 0.16), ("pb_glint", at("catchslow", 1.62), 0.10),
     ("pb_air", at("bench2", 0.0) - 0.05, 0.22),
 ]
 if NOTEXT:   # keep only the whooshes into the slow-motion shots; the rest belong to titles / scoreboard / captions
-    SFXL = [x for x in SFXL if x[0] == "pb_air" and x[1] not in (0.0, round(at("bench2", 0.0) - 0.05, 3))]
+    SFXL = [x for x in SFXL if (x[0] == "pb_air" and x[1] not in (0.0, round(at("bench2", 0.0) - 0.05, 3)))
+            or (x[0] == "pb_tap" and x[1] == at("photo", 0.02))]   # the photo 'shutter' stays: the polaroid is no text
 SFXD = {"pb_air": 0.42, "pb_bloop": 0.16, "pb_tap": 0.09, "pb_tick": 0.04, "pb_glint": 0.9}
 
 caps = "\n".join(f'      <div class="cap clip" id="c{i}" data-start="{a:.2f}" data-duration="{b - a:.2f}"><span>{cap_html(c)}</span></div>'
@@ -140,6 +143,12 @@ html = f"""<!doctype html>
       #end .l1 i {{ background: linear-gradient(180deg, transparent 58%, var(--lime) 58%, var(--lime) 92%, transparent 92%); padding: 0 6px; }}
       #end .tag {{ display: inline-block; margin-top: 26px; font-family: "DM Mono", monospace; font-size: 30px; letter-spacing: .08em; color: var(--ink);
         background: rgba(251,246,234,.94); padding: 12px 24px; border-radius: 60px; }}
+      /* polaroid snapshot of the duo photo (an image, not text: kept in the no-text version too) */
+      #pola {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }}
+      #pola .card {{ position: absolute; left: 150px; top: 430px; width: 780px; padding: 26px 26px 104px; background: #fbf6ea;
+        border-radius: 6px; box-shadow: 0 30px 60px rgba(8,22,15,.45), 0 4px 12px rgba(8,22,15,.3); }}
+      #pola img {{ display: block; width: 728px; height: 728px; object-fit: cover; }}
+      #flash {{ position: absolute; inset: 0; background: #fffdf6; opacity: 0; pointer-events: none; }}
       /* rally line: progress along a baseline, ball at its head */
       #rail {{ position: absolute; left: 120px; width: 660px; top: 1262px; height: 3px; background: rgba(251,246,234,.32); border-radius: 3px; }}
       #fill {{ position: absolute; left: 0; top: 0; height: 3px; width: 660px; background: var(--lime); transform-origin: 0 50%; border-radius: 3px; }}
@@ -154,11 +163,13 @@ html = f"""<!doctype html>
       </div></div>
       <div id="shade"></div>
       <div id="rail"><i id="fill"></i><i id="head"></i></div>
-      <div {clip("hook")}><div class="kick">vol. 01</div><div class="l1"><i class="my">my</i>pickleball<br><span class="era">era</span><i class="dot" id="hdot"></i></div></div>
+      <div {clip("hook")}><div class="kick">first time ever</div><div class="l1"><i class="my">my</i>pickleball<br><span class="era">era</span><i class="dot" id="hdot"></i></div></div>
 {chips}
       <div {clip("score")}><div class="card"><div class="lab">score</div><div class="row">
         <div class="d"><span class="dash" id="d1a">–</span><span id="d1b">10</span></div><i class="sep"></i>
         <div class="d"><span class="dash" id="d2a">–</span><span id="d2b">7</span></div></div></div></div>
+      <div class="clip" id="pola" data-start="{PH[0]}" data-duration="{PH[1] - PH[0]:.2f}"><div class="card"><img src="assets/photo_card.jpg" alt="" /></div></div>
+      <div id="flash"></div>
       <div {clip("end")}><div class="l1">one more<br><i>round?</i></div></div>
 {caps}
     </div>
@@ -199,6 +210,12 @@ html = f"""<!doctype html>
         tl.to(b, {{ rotateX: 0, opacity: 1, duration: 0.2, ease: "back.out(2)" }}, t + 0.12);
       }}
       tl.to("#score .card", {{ y: -20, opacity: 0, duration: 0.22, ease: "power2.in" }}, {mg["score"]["t1"] - 0.22});
+      // polaroid: shutter flash, card drops in with a slight tilt, drifts, leaves on the cut
+      tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 0.85, duration: 0.05 }}, {PH[0] - 0.03});
+      tl.to("#flash", {{ opacity: 0, duration: 0.35, ease: "power2.out" }}, {PH[0] + 0.03});
+      tl.fromTo("#pola .card", {{ y: 90, rotation: 6, scale: 1.1, opacity: 0 }}, {{ y: 0, rotation: -3, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.4)" }}, {PH[0] + 0.02});
+      tl.to("#pola .card", {{ rotation: -1.5, y: -14, duration: {PH[1] - PH[0] - 0.55:.2f}, ease: "sine.inOut" }}, {PH[0] + 0.52});
+      tl.to("#pola .card", {{ y: -60, opacity: 0, duration: 0.2, ease: "power2.in" }}, {PH[1] - 0.2});
       // end card
       tl.from("#end .l1", {{ opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }}, {mg["end"]["t0"]});
       tl.to("#rail", {{ opacity: 0, duration: 0.3 }}, {mg["end"]["t0"] - 0.05});

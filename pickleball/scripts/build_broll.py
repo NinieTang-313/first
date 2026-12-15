@@ -2,7 +2,10 @@
 then concat to broll.mp4. Also builds the matching court-audio track (court.wav) from the same in/out points.
 
 usage: python3 build_broll.py <scratch dir with raw/clipNN.mov> <shots.json> <out dir>
-Each shot: clip, in, out (source seconds), z (static crop zoom from the 4K source), fx/fy (crop centre 0-1), gain (audio).
+Each shot: clip, in, out (source seconds), z (static crop zoom from the source), fx/fy (crop centre 0-1), gain (audio),
+optional kx/ky (keyframed crop centre), speed (slow motion), blur (privacy blur).
+A shot with "photo" (a file in raw/) is a still: blurred backdrop here + <id>_card.jpg for a polaroid card in HyperFrames,
+with "audio": {clip, in, gain} for ambience.
 """
 import json, subprocess, sys, os
 
@@ -36,17 +39,44 @@ def track(keys, default):
 vlist, alist, t = [], [], 0.0
 for i, sh in enumerate(shots):
     # segments are cached by their cut/crop/gain/speed settings, so a recut only re-encodes shots that changed
-    extra = [sh.get(k) for k in ("speed", "kx", "ky", "blur")]
+    extra = [sh.get(k) for k in ("speed", "kx", "ky", "blur", "photo", "card", "audio")]
     key = hashlib.md5(json.dumps([sh[k] for k in ("clip", "in", "out")] + [sh.get(k) for k in ("z", "fx", "fy", "gain")]
                                  + ([extra] if any(x is not None for x in extra) else [])).encode()).hexdigest()[:8]
     out, aout = f"{OUT}/seg/v_{sh['id']}_{key}.mp4", f"{OUT}/seg/a_{sh['id']}_{key}.wav"
     n = nframes(sh)
-    if os.path.exists(out) and os.path.exists(aout):
+    if os.path.exists(out) and os.path.exists(aout) and (not sh.get("photo") or os.path.exists(f"{OUT}/{sh['id']}_card.jpg")):
         vlist.append(f"file '{out}'"); alist.append(f"file '{aout}'")
         print(f"{i:2d} {sh['id']:9s} {t:6.2f}-{t + n / FPS:6.2f}  (cached)", flush=True); t += n / FPS
         continue
-    src = f"{S}/raw/{sh['clip']}.mov"
     sp = sh.get("speed", 1.0)
+    if sh.get("photo"):
+        # still photo: blurred, dimmed full-frame backdrop with a slow push (the sharp photo itself is laid on top
+        # as a polaroid card by HyperFrames); court ambience borrowed from another clip so the sound doesn't drop out
+        ph = f"{S}/raw/{sh['photo']}"
+        bg = ("crop=w=trunc(ih*9/16/2)*2:h=ih:x=(iw-ow)/2:y=0,scale=1080:1920:flags=lanczos,gblur=sigma=28,"
+              "eq=brightness=-0.10:saturation=0.75,zoompan=z='1.04+0.0012*on':d=1:s=1080x1920:fps=30,"
+              + ",".join(FILM) + ",format=yuv420p")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", ph, "-vf", bg,
+                        "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", "30", "-g", "30",
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
+        pc = sh.get("card", [0.16, 0.29, 0.84, 0.80])    # polaroid crop (x0,y0,x1,y1, 0-1)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ph, "-vf",
+                        f"crop=w=iw*{pc[2]-pc[0]}:h=ih*{pc[3]-pc[1]}:x=iw*{pc[0]}:y=ih*{pc[1]},scale=900:-2:flags=lanczos,"
+                        + ",".join(FILM[:4]), "-q:v", "2", f"{OUT}/{sh['id']}_card.jpg"], check=True)
+        vlist.append(f"file '{out}'")
+        dur = n / FPS
+        a = sh["audio"]; asrc = f"{S}/raw/{a['clip']}.mov"
+        aidx = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index,codec_name",
+                               "-of", "csv=p=0", asrc], capture_output=True, text=True).stdout.split()
+        aac = next(l.split(",")[0] for l in aidx if l.endswith("aac"))
+        af = f"highpass=f=90,volume={a.get('gain', 0.6)},afade=t=in:d=0.15,afade=t=out:st={dur - 0.15:.3f}:d=0.15"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a["in"]), "-i", asrc, "-map", f"0:{aac}",
+                        "-af", af, "-t", f"{dur:.4f}", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", aout], check=True)
+        alist.append(f"file '{aout}'")
+        print(f"{i:2d} {sh['id']:9s} {t:6.2f}-{t + dur:6.2f}  ({dur:.2f}s, photo)", flush=True)
+        t += dur
+        continue
+    src = f"{S}/raw/{sh['clip']}.mov"
     z = sh.get("z", 1.0)
     # keyframe times in shots.json are source seconds; make them shot-relative
     kx = [[a - sh["in"], v] for a, v in sh.get("kx", [])]; ky = [[a - sh["in"], v] for a, v in sh.get("ky", [])]
