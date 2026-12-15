@@ -8,6 +8,7 @@ usage: python3 gen_hf.py <build dir with broll.mp4 court.wav> <sfx dir> <fonts d
 import json, os, re, shutil, sys
 
 B, SFX, FONTS, P = sys.argv[1:5]
+NOTEXT = bool(os.environ.get("NOTEXT"))   # clean version: no on-screen text at all (and no text-linked SFX)
 SHOTS_JSON = os.environ.get("SHOTS", os.path.join(os.path.dirname(__file__), "..", "edit", "shots.json"))
 os.makedirs(f"{P}/assets/sfx", exist_ok=True); os.makedirs(f"{P}/assets/fonts", exist_ok=True)
 for f in ["broll.mp4", "court.wav"]: shutil.copy(f"{B}/{f}", f"{P}/assets/{f}")
@@ -65,6 +66,8 @@ SFXL = [  # file, t, volume  (subtle: under the court sound, never on top of the
     ("pb_air", at("catchslow", 0.0) - 0.12, 0.16), ("pb_glint", at("catchslow", 1.62), 0.10),
     ("pb_air", at("bench2", 0.0) - 0.05, 0.22),
 ]
+if NOTEXT:   # keep only the whooshes into the slow-motion shots; the rest belong to titles / scoreboard / captions
+    SFXL = [x for x in SFXL if x[0] == "pb_air" and x[1] not in (0.0, round(at("bench2", 0.0) - 0.05, 3))]
 SFXD = {"pb_air": 0.42, "pb_bloop": 0.16, "pb_tap": 0.09, "pb_tick": 0.04, "pb_glint": 0.9}
 
 caps = "\n".join(f'      <div class="cap clip" id="c{i}" data-start="{a:.2f}" data-duration="{b - a:.2f}"><span>{cap_html(c)}</span></div>'
@@ -141,6 +144,7 @@ html = f"""<!doctype html>
       #rail {{ position: absolute; left: 120px; width: 660px; top: 1262px; height: 3px; background: rgba(251,246,234,.32); border-radius: 3px; }}
       #fill {{ position: absolute; left: 0; top: 0; height: 3px; width: 660px; background: var(--lime); transform-origin: 0 50%; border-radius: 3px; }}
       #head {{ position: absolute; top: -8px; left: -9px; width: 19px; height: 19px; border-radius: 50%; background: var(--lime); box-shadow: 0 2px 8px rgba(8,22,15,.4); }}
+{"      .mg, .cap, #shade { display: none !important; }" if NOTEXT else ""}
     </style>
   </head>
   <body>

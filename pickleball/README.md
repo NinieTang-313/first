@@ -41,6 +41,11 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 - Render: `npx hyperframes@0.10.15 render -q delivery --video-frame-format png`, kemudian loudnorm -14 LUFS (2-pass)
   dan x264 CRF 17 (maks 16 Mbps), AAC 256k.
 
+## Versi tanpa tulisan
+- `final/Pickleball_9x16_final_notext.mp4`: sama edit, tiada tulisan langsung (tajuk, caption, papan skor, end card dibuang),
+  tiada SFX yang ikut tulisan, tiada shade. Rally line, blur, slow-mo dan whoosh kekal.
+- Rebuild: `NOTEXT=1 python3 scripts/gen_hf.py <build> <sfx> <fonts> <proj>` kemudian render seperti biasa.
+
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
 - Warna: cream `#fbf6ea`, hijau jersi `#10261c`, lime bola `#dcff4a`. Grade "film" (hitam matte, highlight hangat, grain halus).
