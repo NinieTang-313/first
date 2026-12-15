@@ -75,6 +75,11 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 - Mute penuh dari 36.0s sampai habis (bench2 `fade_out`: fade 0.15s, senyap sebelum 36.0s).
 - Preview: `preview/pickleball_preview_v8.mp4`. Final belum render.
 
+## v9 (preview, tanpa tulisan)
+- Ninie mahu tiada tulisan langsung sepanjang video: versi `NOTEXT=1` (tiada tajuk, caption, papan skor; tiada shade).
+  Polaroid foto, blur, slow-mo, whoosh dan shutter kekal. Mute dari 36.0s.
+- Preview: `preview/pickleball_preview_v9_notext.mp4`. Final belum render.
+
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
 - Warna: cream `#fbf6ea`, hijau jersi `#10261c`, lime bola `#dcff4a`. Grade "film" (hitam matte, highlight hangat, grain halus).
