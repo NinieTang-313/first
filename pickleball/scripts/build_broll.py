@@ -1,0 +1,63 @@
+"""Pickleball short: cut each shot from the raw 4K HLG clips into 1080x1920 @30fps with the 'film' grade,
+then concat to broll.mp4. Also builds the matching court-audio track (court.wav) from the same in/out points.
+
+usage: python3 build_broll.py <scratch dir with raw/clipNN.mov> <shots.json> <out dir>
+Each shot: clip, in, out (source seconds), z (static crop zoom from the 4K source), fx/fy (crop centre 0-1), gain (audio).
+"""
+import json, subprocess, sys, os
+
+S, SHOTS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+os.makedirs(f"{OUT}/seg", exist_ok=True)
+FPS = 30
+shots = json.load(open(SHOTS))
+
+# HLG -> SDR BT.709 (reference white to SDR white, soft highlight roll-off)
+HDR = ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=mobius:param=0.5:desat=0",
+       "zscale=t=bt709:m=bt709:r=tv", "format=yuv420p"]
+# 'film' look: lifted matte blacks, soft highlights, warm highlights / cool shadows, slightly muted, fine grain
+FILM = ["colorchannelmixer=rr=1:gg=1.0:bb=1.03",
+        "curves=all='0/0.04 0.25/0.25 0.5/0.52 0.75/0.77 1/0.96'",
+        "colorbalance=rs=-0.02:gs=0.01:bs=0.03:rh=0.04:gh=0.01:bh=-0.04",
+        "eq=saturation=0.9:contrast=1.02", "cas=strength=0.35", "noise=alls=5:allf=t"]
+
+import hashlib
+vlist, alist, t = [], [], 0.0
+for i, sh in enumerate(shots):
+    # segments are cached by their cut/crop/gain settings, so a recut only re-encodes shots that changed
+    key = hashlib.md5(json.dumps([sh[k] for k in ("clip", "in", "out")] + [sh.get(k) for k in ("z", "fx", "fy", "gain")]).encode()).hexdigest()[:8]
+    out, aout = f"{OUT}/seg/v_{sh['id']}_{key}.mp4", f"{OUT}/seg/a_{sh['id']}_{key}.wav"
+    n = round(sh["out"] * FPS) - round(sh["in"] * FPS)
+    if os.path.exists(out) and os.path.exists(aout):
+        vlist.append(f"file '{out}'"); alist.append(f"file '{aout}'")
+        print(f"{i:2d} {sh['id']:8s} {t:6.2f}-{t + n / FPS:6.2f}  (cached)", flush=True); t += n / FPS
+        continue
+    src = f"{S}/raw/{sh['clip']}.mov"
+    n = round(sh["out"] * FPS) - round(sh["in"] * FPS)
+    z, fx, fy = sh.get("z", 1.0), sh.get("fx", 0.5), sh.get("fy", 0.5)
+    crop = (f"crop=w=trunc(iw/{z}/2)*2:h=trunc(ih/{z}/2)*2:"
+            f"x=min(max({fx}*iw-ow/2\\,0)\\,iw-ow):y=min(max({fy}*ih-oh/2\\,0)\\,ih-oh)")
+    vf = HDR + [crop, "scale=1080:1920:flags=lanczos", "fps=30"] + FILM + ["format=yuv420p"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-an", "-vf", ",".join(vf),
+                    "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", "30", "-g", "30",
+                    "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
+    vlist.append(f"file '{out}'")
+    # audio: stereo AAC track (clip01 has the 4ch APAC first, so pick the aac stream explicitly)
+    dur = n / FPS
+    aidx = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index,codec_name",
+                           "-of", "csv=p=0", src], capture_output=True, text=True).stdout.split()
+    aac = next(l.split(",")[0] for l in aidx if l.endswith("aac"))
+    g = sh.get("gain", 1.0)
+    af = f"highpass=f=90,volume={g},afade=t=in:d=0.02,afade=t=out:st={dur - 0.03:.3f}:d=0.03"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-map", f"0:{aac}", "-t", f"{dur:.4f}",
+                    "-af", af, "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", aout], check=True)
+    alist.append(f"file '{aout}'")
+    print(f"{i:2d} {sh['id']:8s} {t:6.2f}-{t + dur:6.2f}  ({dur:.2f}s)", flush=True)
+    t += dur
+
+open(f"{OUT}/seg/v.txt", "w").write("\n".join(vlist) + "\n")
+open(f"{OUT}/seg/a.txt", "w").write("\n".join(alist) + "\n")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/seg/v.txt", "-c", "copy",
+                f"{OUT}/broll.mp4"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/seg/a.txt",
+                "-af", "loudnorm=I=-16:TP=-2:LRA=9", "-ar", "48000", f"{OUT}/court.wav"], check=True)
+print("total", round(t, 2))
