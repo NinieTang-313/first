@@ -63,11 +63,19 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 - End card: "3 wins. / day one." (Ninie menang 3 game hari pertama, dengan teammate bertukar-tukar).
 - Preview: `preview/pickleball_preview_v6.mp4`. Final belum render.
 
+## v7 (preview)
+- End card dibuang terus: tiada tulisan pada shot terakhir (bench2).
+- Bunyi senyap pada hujung video (dulu 36s+, sekarang 37.0s+ sebab foto bertambah): fade 0.4s kemudian senyap.
+- 7 foto baru (`raw/photo02–08.jpg`, burst Ninie + partner): 5 polaroid jatuh bertindih satu-satu (flash + shutter
+  setiap satu), foto asal jadi yang terakhir. Shot foto jadi 3.4s; jumlah 37.5s.
+- "nonchalant." dipanjangkan (tulisan terakhir, perlu ≥2s).
+- Preview: `preview/pickleball_preview_v7.mp4`. Final belum render.
+
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
 - Warna: cream `#fbf6ea`, hijau jersi `#10261c`, lime bola `#dcff4a`. Grade "film" (hitam matte, highlight hangat, grain halus).
 - Motion graphics: papan skor flip ikut suara sebenar, bola lime melantun pada "era",
-  end card ("3 wins. / day one." sejak v6; rally line dibuang).
+  tiada end card sejak v7; rally line dibuang sejak v6.
 - Caption 1–4 perkataan; kata kunci serif italic lime. Skrip menyemak caption tak ulang perkataan motion graphics.
 - Semua teks dalam safe zone TikTok + Reels + Shorts (y 288–1248; x 120–780 bawah y 840) — disahkan `hyperframes check`.
 - SFX baru (disintesis, `scripts/make_sfx.py`): air, bloop, tap, tick, glint — perlahan, tiada muzik.

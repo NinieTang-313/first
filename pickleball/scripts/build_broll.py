@@ -39,12 +39,12 @@ def track(keys, default):
 vlist, alist, t = [], [], 0.0
 for i, sh in enumerate(shots):
     # segments are cached by their cut/crop/gain/speed settings, so a recut only re-encodes shots that changed
-    extra = [sh.get(k) for k in ("speed", "kx", "ky", "blur", "photo", "card", "audio")]
+    extra = [sh.get(k) for k in ("speed", "kx", "ky", "blur", "photo", "card", "audio", "cards", "fade_out")]
     key = hashlib.md5(json.dumps([sh[k] for k in ("clip", "in", "out")] + [sh.get(k) for k in ("z", "fx", "fy", "gain")]
                                  + ([extra] if any(x is not None for x in extra) else [])).encode()).hexdigest()[:8]
     out, aout = f"{OUT}/seg/v_{sh['id']}_{key}.mp4", f"{OUT}/seg/a_{sh['id']}_{key}.wav"
     n = nframes(sh)
-    if os.path.exists(out) and os.path.exists(aout) and (not sh.get("photo") or os.path.exists(f"{OUT}/{sh['id']}_card.jpg")):
+    if os.path.exists(out) and os.path.exists(aout) and (not sh.get("photo") or os.path.exists(f"{OUT}/{sh['id']}_card0.jpg")):
         vlist.append(f"file '{out}'"); alist.append(f"file '{aout}'")
         print(f"{i:2d} {sh['id']:9s} {t:6.2f}-{t + n / FPS:6.2f}  (cached)", flush=True); t += n / FPS
         continue
@@ -59,10 +59,11 @@ for i, sh in enumerate(shots):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", ph, "-vf", bg,
                         "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", "30", "-g", "30",
                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
-        pc = sh.get("card", [0.16, 0.29, 0.84, 0.80])    # polaroid crop (x0,y0,x1,y1, 0-1)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ph, "-vf",
-                        f"crop=w=iw*{pc[2]-pc[0]}:h=ih*{pc[3]-pc[1]}:x=iw*{pc[0]}:y=ih*{pc[1]},scale=900:-2:flags=lanczos,"
-                        + ",".join(FILM[:4]), "-q:v", "2", f"{OUT}/{sh['id']}_card.jpg"], check=True)
+        pc = sh.get("card", [0.16, 0.29, 0.84, 0.80])    # polaroid crop (x0,y0,x1,y1, 0-1), same for every card
+        for k, cf in enumerate(sh.get("cards", [sh["photo"]])):   # a burst of photos -> a stack of polaroids
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{S}/raw/{cf}", "-vf",
+                            f"crop=w=iw*{pc[2]-pc[0]}:h=ih*{pc[3]-pc[1]}:x=iw*{pc[0]}:y=ih*{pc[1]},scale=900:-2:flags=lanczos,"
+                            + ",".join(FILM[:4]), "-q:v", "2", f"{OUT}/{sh['id']}_card{k}.jpg"], check=True)
         vlist.append(f"file '{out}'")
         dur = n / FPS
         a = sh["audio"]; asrc = f"{S}/raw/{a['clip']}.mov"
@@ -109,7 +110,9 @@ for i, sh in enumerate(shots):
     aac = next(l.split(",")[0] for l in aidx if l.endswith("aac"))
     g = sh.get("gain", 1.0)
     tempo = f"atempo={sp}," if sp != 1.0 else ""   # slow-mo keeps the court sound's pitch, just stretched
-    af = f"{tempo}highpass=f=90,volume={g},afade=t=in:d=0.02,afade=t=out:st={dur - 0.03:.3f}:d=0.03"
+    fo = sh.get("fade_out")   # shot-relative second from which the shot is silent (0.4s fade before it)
+    af = (f"{tempo}highpass=f=90,volume={g},afade=t=in:d=0.02,"
+          + (f"afade=t=out:st={fo - 0.4:.3f}:d=0.4" if fo else f"afade=t=out:st={dur - 0.03:.3f}:d=0.03"))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-map", f"0:{aac}",
                     "-af", af, "-t", f"{dur:.4f}", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", aout], check=True)
     alist.append(f"file '{aout}'")

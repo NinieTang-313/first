@@ -11,7 +11,7 @@ B, SFX, FONTS, P = sys.argv[1:5]
 NOTEXT = bool(os.environ.get("NOTEXT"))   # clean version: no on-screen text at all (and no text-linked SFX)
 SHOTS_JSON = os.environ.get("SHOTS", os.path.join(os.path.dirname(__file__), "..", "edit", "shots.json"))
 os.makedirs(f"{P}/assets/sfx", exist_ok=True); os.makedirs(f"{P}/assets/fonts", exist_ok=True)
-for f in ["broll.mp4", "court.wav"] + [x for x in os.listdir(B) if x.endswith("_card.jpg")]: shutil.copy(f"{B}/{f}", f"{P}/assets/{f}")
+for f in ["broll.mp4", "court.wav"] + sorted(x for x in os.listdir(B) if re.match(r".+_card\d+\.jpg$", x)): shutil.copy(f"{B}/{f}", f"{P}/assets/{f}")
 for f in os.listdir(SFX): shutil.copy(f"{SFX}/{f}", f"{P}/assets/sfx/{f}")
 for f in os.listdir(FONTS): shutil.copy(f"{FONTS}/{f}", f"{P}/assets/fonts/{f}")
 
@@ -33,9 +33,11 @@ MG = [
     dict(id="hook", t0=0.0, t1=at("hook", -0.06), text="first time ever my pickleball era"),
     *[dict(id=c, t0=at(sh, 0.05), t1=at(sh, 2.45), text=f"{n} {lab}") for c, n, lab, sh in CHIPS],
     dict(id="score", t0=at("score", 0.08), t1=at("score", 2.95), text="10 7 score"),
-    dict(id="end", t0=at("bench2", 0.05), t1=DUR, text="3 wins. day one."),
 ]
 PH = T["photo"]
+NCARD = len(next(s for s in shots if s["id"] == "photo").get("cards", [0]))
+CARD_T = [round(0.42 * k, 2) for k in range(NCARD)]          # polaroids land one after another (photo burst)
+CARD_R = [-6, 5, -3, 7, -2][:NCARD]; CARD_X = [-28, 30, -12, 22, 0][:NCARD]; CARD_Y = [18, -10, 8, -16, 0][:NCARD]
 SCORE_FLIPS = [at("score", 0.40), at("score", 1.35)]      # on the spoken 'sepuluh' / 'tujuh'
 # ---- captions: 1-4 whole words, *word* = keyword (serif italic lime); (shot, rel start, rel end, text)
 # placed only where they sit below Ninie's face (checked per shot)
@@ -43,7 +45,7 @@ CAPS_REL = [   # all English, kept minimal at Ninie's request
     ("walkin", 0.35, 2.35, "game *on.*"),
     ("serve", 0.60, 2.20, "*focus.*"),
     ("walkback", 0.10, 1.74, "stay *cool.*"),
-    ("catchslow", 1.60, 3.32, "*nonchalant.*"),
+    ("catchslow", 1.15, 3.32, "*nonchalant.*"),
 ]
 CAPS = [(at(s, a), at(s, b), c) for s, a, b, c in CAPS_REL]
 def words(s): return {w for w in re.findall(r"[a-z0-9']+", s.lower().replace("*", "")) if w not in {"s"}}
@@ -64,13 +66,12 @@ SFXL = [  # file, t, volume  (subtle: under the court sound, never on top of the
     ("pb_air", 0.00, 0.22), ("pb_bloop", 0.78, 0.20),
     ("pb_air", at("serveslow", 0.0) - 0.12, 0.16),
     ("pb_tick", at("score", 0.28), 0.16), ("pb_tick", SCORE_FLIPS[0] + 0.55, 0.14), ("pb_tick", SCORE_FLIPS[1] + 0.40, 0.14),
-    ("pb_air", at("photo", 0.0) - 0.10, 0.14), ("pb_tap", at("photo", 0.02), 0.22),
+    ("pb_air", at("photo", 0.0) - 0.10, 0.14), *[("pb_tap", round(PH[0] + d + 0.02, 3), 0.2) for d in CARD_T],
     ("pb_air", at("catchslow", 0.0) - 0.12, 0.16), ("pb_glint", at("catchslow", 1.62), 0.10),
-    ("pb_air", at("bench2", 0.0) - 0.05, 0.22),
 ]
 if NOTEXT:   # keep only the whooshes into the slow-motion shots; the rest belong to titles / scoreboard / captions
-    SFXL = [x for x in SFXL if (x[0] == "pb_air" and x[1] not in (0.0, round(at("bench2", 0.0) - 0.05, 3)))
-            or (x[0] == "pb_tap" and x[1] == at("photo", 0.02))]   # the photo 'shutter' stays: the polaroid is no text
+    SFXL = [x for x in SFXL if (x[0] == "pb_air" and x[1] != 0.0)
+            or x[0] == "pb_tap"]   # the photo 'shutters' stay: the polaroids are no text
 SFXD = {"pb_air": 0.42, "pb_bloop": 0.16, "pb_tap": 0.09, "pb_tick": 0.04, "pb_glint": 0.9}
 
 caps = "\n".join(f'      <div class="cap clip" id="c{i}" data-start="{a:.2f}" data-duration="{b - a:.2f}"><span>{cap_html(c)}</span></div>'
@@ -163,9 +164,8 @@ html = f"""<!doctype html>
       <div {clip("score")}><div class="card"><div class="lab">score</div><div class="row">
         <div class="d"><span class="dash" id="d1a">–</span><span id="d1b">10</span></div><i class="sep"></i>
         <div class="d"><span class="dash" id="d2a">–</span><span id="d2b">7</span></div></div></div></div>
-      <div class="clip" id="pola" data-start="{PH[0]}" data-duration="{PH[1] - PH[0]:.2f}"><div class="card"><img src="assets/photo_card.jpg" alt="" /></div></div>
+      <div class="clip" id="pola" data-start="{PH[0]}" data-duration="{PH[1] - PH[0]:.2f}">{"".join(f'<div class="card" id="pc{k}"><img src="assets/photo_card{k}.jpg" alt="" /></div>' for k in range(NCARD))}</div>
       <div id="flash"></div>
-      <div {clip("end")}><div class="l1">3 wins.<br><i>day one.</i></div></div>
 {caps}
     </div>
     <audio id="court" src="assets/court.wav" data-start="0" data-duration="{DUR}" data-volume="1"></audio>
@@ -204,11 +204,14 @@ html = f"""<!doctype html>
       // polaroid: shutter flash, card drops in with a slight tilt, drifts, leaves on the cut
       tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 0.85, duration: 0.05 }}, {PH[0] - 0.03});
       tl.to("#flash", {{ opacity: 0, duration: 0.35, ease: "power2.out" }}, {PH[0] + 0.03});
-      tl.fromTo("#pola .card", {{ y: 90, rotation: 6, scale: 1.1, opacity: 0 }}, {{ y: 0, rotation: -3, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.4)" }}, {PH[0] + 0.02});
-      tl.to("#pola .card", {{ rotation: -1.5, y: -14, duration: {PH[1] - PH[0] - 0.55:.2f}, ease: "sine.inOut" }}, {PH[0] + 0.52});
-      tl.to("#pola .card", {{ y: -60, opacity: 0, duration: 0.2, ease: "power2.in" }}, {PH[1] - 0.2});
-      // end card
-      tl.from("#end .l1", {{ opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }}, {mg["end"]["t0"]});
+      for (const [k, d, r, x, y] of {json.dumps([[k, CARD_T[k], CARD_R[k], CARD_X[k], CARD_Y[k]] for k in range(NCARD)])}) {{
+        const t = {PH[0]} + d + 0.02;
+        tl.fromTo("#pc" + k, {{ x: x * 2.5, y: y + 110, rotation: r * 2, scale: 1.12, opacity: 0 }},
+                  {{ x: x, y: y, rotation: r, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.5)" }}, t);
+        if (k > 0) tl.to("#flash", {{ opacity: 0.35, duration: 0.03 }}, t - 0.02), tl.to("#flash", {{ opacity: 0, duration: 0.2 }}, t + 0.02);
+      }}
+      tl.to("#pola", {{ y: -14, duration: {PH[1] - PH[0] - 0.4:.2f}, ease: "sine.inOut" }}, {PH[0] + 0.2});
+      tl.to("#pola", {{ y: -70, opacity: 0, duration: 0.2, ease: "power2.in" }}, {PH[1] - 0.2});
       // captions: soft rise + fade in, quick fade out
       for (const el of document.querySelectorAll(".cap")) {{
         const a = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
