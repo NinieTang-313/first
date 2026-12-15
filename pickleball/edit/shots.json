@@ -1,16 +1,11 @@
 [
- {"id":"hook",   "clip":"clip04","in":0.00,"out":2.40,"z":1.15,"fx":0.62,"fy":0.40,"ox":55,"oy":45,"note":"HOOK: ready to serve, bouncing the ball (Kak Reni's laugh removed at Ninie's request)"},
- {"id":"ball",   "clip":"clip01","in":0.00,"out":1.10,"z":1.00,"fx":0.50,"fy":0.50,"ox":50,"oy":60,"note":"ball bounce on court"},
- {"id":"wu1",    "clip":"clip05","in":0.40,"out":3.00,"z":1.00,"fx":0.50,"fy":0.40,"ox":60,"oy":30,"note":"warm-up, team in jerseys"},
- {"id":"wu2",    "clip":"clip05","in":3.00,"out":5.60,"z":1.12,"fx":0.45,"fy":0.55,"ox":45,"oy":45,"note":"squats"},
- {"id":"serve",  "clip":"clip04","in":2.40,"out":4.95,"z":1.15,"fx":0.65,"fy":0.40,"ox":62,"oy":38,"punch":1.40,"note":"serve, hit 4.03"},
- {"id":"net",    "clip":"clip04","in":5.60,"out":8.90,"z":1.12,"fx":0.55,"fy":0.45,"ox":58,"oy":42,"punch":1.60,"note":"at the net, hits 5.74 / 7.22"},
- {"id":"wide",   "clip":"clip02","in":2.40,"out":5.40,"z":1.00,"fx":0.50,"fy":0.45,"ox":60,"oy":50,"punch":1.50,"note":"wide rally, hits 2.75 / 3.17"},
- {"id":"score",  "clip":"clip02","in":5.60,"out":8.30,"z":1.10,"fx":0.50,"fy":0.45,"ox":50,"oy":50,"gain":1.6,"note":"score call 'sepuluh' ~+0.7s, 'tujuh' ~+1.6s"},
- {"id":"rally",  "clip":"clip02","in":13.40,"out":16.60,"z":1.10,"fx":0.55,"fy":0.45,"ox":60,"oy":48,"punch":1.60,"note":"near net, hits 14.18 / 15.49"},
- {"id":"partner","clip":"clip02","in":18.00,"out":21.00,"z":1.00,"fx":0.50,"fy":0.40,"ox":62,"oy":42,"punch":1.40,"note":"with partner"},
- {"id":"hit",    "clip":"clip03","in":1.20,"out":4.00,"z":1.10,"fx":0.50,"fy":0.40,"ox":52,"oy":40,"note":"forehand (ends before the laugh)"},
- {"id":"walk",   "clip":"clip03","in":7.00,"out":9.30,"z":1.10,"fx":0.50,"fy":0.40,"ox":45,"oy":35,"note":"walks back smiling"},
- {"id":"bench1", "clip":"clip06","in":4.40,"out":8.00,"z":1.18,"fx":0.65,"fy":0.50,"ox":62,"oy":45,"punch":1.90,"note":"sideline"},
- {"id":"bench2", "clip":"clip06","in":9.00,"out":12.30,"z":1.00,"fx":0.55,"fy":0.50,"ox":55,"oy":50,"note":"sideline, end card"}
+ {"id":"hook",     "clip":"clip06","in":0.55,"out":2.45,"z":1.50,"fx":0.80,"fy":0.55,"ox":78,"oy":45,"note":"HOOK: Ninie's nonchalant ball catch on the bench"},
+ {"id":"ball",     "clip":"clip01","in":0.00,"out":1.10,"z":1.00,"fx":0.50,"fy":0.50,"ox":50,"oy":60,"note":"ball bounce on court"},
+ {"id":"serve",    "clip":"clip04","in":0.00,"out":3.50,"z":1.45,"fx":0.60,"fy":0.42,"kx":[[0.0,0.57],[2.0,0.62],[3.5,0.60]],"ox":55,"oy":35,"punch":1.70,"note":"Ninie bouncing the ball, ready to serve"},
+ {"id":"serveslow","clip":"clip04","in":3.50,"out":4.80,"speed":0.5,"z":1.35,"fy":0.45,"kx":[[3.5,0.60],[4.0,0.62],[4.5,0.70],[4.8,0.74]],"ox":55,"oy":35,"note":"serve hit (4.03) in 0.5x slow motion"},
+ {"id":"score",    "clip":"clip02","in":5.95,"out":9.15,"z":1.90,"fy":0.52,"kx":[[5.95,0.12],[6.6,0.20],[7.1,0.38],[7.6,0.47],[8.1,0.52],[8.6,0.53],[9.15,0.55]],"ox":50,"oy":35,"gain":1.6,"note":"Ninie at the baseline (tracked crop), score call 'sepuluh' ~6.35 / 'tujuh' ~7.3"},
+ {"id":"base",     "clip":"clip02","in":9.15,"out":13.15,"z":2.20,"fy":0.52,"kx":[[9.15,0.55],[9.6,0.52],[10.1,0.50],[10.6,0.40],[11.1,0.33],[11.6,0.27],[12.1,0.36],[12.6,0.39],[13.15,0.37]],"ox":50,"oy":33,"punch":1.90,"note":"Ninie at the baseline, tracked crop keeps the near player out"},
+ {"id":"catchslow","clip":"clip06","in":0.60,"out":2.30,"speed":0.5,"z":1.70,"fx":0.80,"fy":0.56,"ox":78,"oy":35,"note":"the catch again, 0.5x slow motion"},
+ {"id":"bench1",   "clip":"clip06","in":2.45,"out":5.00,"z":1.50,"fx":0.80,"fy":0.55,"ox":78,"oy":45,"note":"sideline rest, framed on Ninie"},
+ {"id":"bench2",   "clip":"clip06","in":9.00,"out":12.30,"z":1.00,"fx":0.55,"fy":0.50,"ox":55,"oy":50,"note":"sideline, end card (kept as Ninie liked it)"}
 ]

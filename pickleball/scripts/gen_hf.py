@@ -19,35 +19,31 @@ FPS = 30
 shots, T = json.load(open(SHOTS_JSON)), {}
 t = 0.0
 for sh in shots:
-    d = (round(sh["out"] * FPS) - round(sh["in"] * FPS)) / FPS
+    sp = sh.get("speed", 1.0)   # same rule as build_broll.nframes (slow-motion shots stretch the source)
+    d = (round(sh["out"] * FPS) - round(sh["in"] * FPS) if sp == 1.0 else round((sh["out"] - sh["in"]) / sp * FPS)) / FPS
     T[sh["id"]] = (round(t, 3), round(t + d, 3)); sh["t0"], sh["t1"] = T[sh["id"]]; t += d
 DUR = round(t, 3)
 def at(shot, rel):          # shot-relative seconds -> film seconds; negative = from the shot's end
     a, b = T[shot]; return round((b + rel) if rel < 0 else (a + rel), 3)
 
 # ---- motion graphics (their words are never repeated in captions) -------------------------
+CHIPS = [("ch1", "01", "let's play", "serve"), ("ch2", "02", "rehat", "bench1")]   # chapter chip: id, number, label, shot
 MG = [
-    dict(id="hook", t0=0.0, t1=at("hook", -0.1), text="vol. 01 my pickleball era"),
-    dict(id="ch1", t0=at("wu1", 0.05), t1=at("wu1", 2.5), text="01 warm-up"),
-    dict(id="ch2", t0=at("serve", 0.05), t1=at("serve", 2.45), text="02 let's play"),
-    dict(id="score", t0=at("score", 0.25), t1=at("score", 2.65), text="10 7 score"),
-    dict(id="ch3", t0=at("bench1", 0.05), t1=at("bench1", 2.5), text="03 rehat"),
+    dict(id="hook", t0=0.0, t1=at("hook", -0.06), text="vol. 01 my pickleball era"),
+    *[dict(id=c, t0=at(sh, 0.05), t1=at(sh, 2.45), text=f"{n} {lab}") for c, n, lab, sh in CHIPS],
+    dict(id="score", t0=at("score", 0.08), t1=at("score", 2.95), text="10 7 score"),
     dict(id="end", t0=at("bench2", 0.05), t1=DUR, text="one more round? tag geng main kau"),
 ]
-SCORE_FLIPS = [at("score", 0.70), at("score", 1.60)]      # on the spoken 'sepuluh' / 'tujuh'
+SCORE_FLIPS = [at("score", 0.40), at("score", 1.35)]      # on the spoken 'sepuluh' / 'tujuh'
 # ---- captions: 1-4 whole words, *word* = keyword (serif italic lime); (shot, rel start, rel end, text)
+# placed only where they sit below Ninie's face (checked per shot)
 CAPS_REL = [
     ("ball", 0.10, 1.05, "game *on.*"),
-    ("wu1", 0.22, 1.35, "regangan dulu,"), ("wu1", 1.35, 2.58, "badan kena *ready.*"),
-    ("wu2", 0.15, 1.30, "squat sikit,"), ("wu2", 1.30, 2.52, "jangan *cedera.*"),
-    ("serve", 0.30, 1.40, "tarik nafas…"), ("serve", 1.40, 2.50, "*fokus.*"),
-    ("net", 0.15, 1.60, "jaga *kitchen,*"), ("net", 1.60, 3.22, "*soft* hands."),
-    ("wide", 0.15, 1.50, "rally *panjang,*"), ("wide", 1.50, 2.92, "jangan *mengalah.*"),
-    ("rally", 0.15, 1.60, "satu lagi *point.*"), ("rally", 1.60, 3.12, "kejar!"),
-    ("partner", 0.20, 1.40, "partner paling"), ("partner", 1.40, 2.92, "*sporting.*"),
-    ("hit", 0.25, 1.50, "pukul…"), ("hit", 1.50, 2.72, "rasa *pro.*"),
-    ("walk", 0.15, 2.22, "no *regrets.*"),
-    ("bench1", 0.30, 1.90, "kaki lenguh,"), ("bench1", 1.90, 3.52, "hati *happy.*"),
+    ("serve", 0.35, 1.70, "tarik nafas…"), ("serve", 1.70, 3.42, "*fokus.*"),
+    ("serveslow", 0.20, 2.52, "serve *cantik.*"),
+    ("base", 0.15, 1.90, "jaga *baseline,*"), ("base", 1.90, 3.92, "tenang je."),
+    ("catchslow", 0.20, 1.60, "tangkap bola…"), ("catchslow", 1.60, 3.32, "*nonchalant.*"),
+    ("bench1", 0.25, 1.30, "kaki lenguh,"), ("bench1", 1.30, 2.48, "hati *happy.*"),
 ]
 CAPS = [(at(s, a), at(s, b), c) for s, a, b, c in CAPS_REL]
 def words(s): return {w for w in re.findall(r"[a-z0-9']+", s.lower().replace("*", "")) if w not in {"s"}}
@@ -66,11 +62,11 @@ def cap_html(c):
 SHOTS = [(sh["t0"], sh["t1"], sh.get("ox", 50), sh.get("oy", 45), at(sh["id"], sh["punch"]) if "punch" in sh else None) for sh in shots]
 SFXL = [  # file, t, volume  (subtle: under the court sound, never on top of the score call)
     ("pb_air", 0.00, 0.22), ("pb_bloop", 0.78, 0.20),
-    ("pb_tap", at("wu1", 0.05), 0.20), ("pb_tap", at("serve", 0.05), 0.20),
+    ("pb_tap", at("serve", 0.05), 0.20), ("pb_air", at("serveslow", 0.0) - 0.12, 0.16),
     ("pb_tick", at("score", 0.28), 0.16), ("pb_tick", SCORE_FLIPS[0] + 0.55, 0.14), ("pb_tick", SCORE_FLIPS[1] + 0.40, 0.14),
-    ("pb_glint", at("walk", 0.15), 0.10),
+    ("pb_air", at("catchslow", 0.0) - 0.12, 0.16), ("pb_glint", at("catchslow", 1.62), 0.10),
     ("pb_tap", at("bench1", 0.05), 0.20),
-    ("pb_air", at("bench2", -0.05) - 3.25, 0.22), ("pb_bloop", at("bench2", 0.85), 0.20),
+    ("pb_air", at("bench2", 0.0) - 0.05, 0.22), ("pb_bloop", at("bench2", 0.85), 0.20),
 ]
 SFXD = {"pb_air": 0.42, "pb_bloop": 0.16, "pb_tap": 0.09, "pb_tick": 0.04, "pb_glint": 0.9}
 
@@ -80,6 +76,7 @@ sfx = "\n".join(f'    <audio id="sfx{i}" src="assets/sfx/{f}.wav" data-start="{t
                 for i, (f, t, v) in enumerate(SFXL))
 mg = {m["id"]: m for m in MG}
 def clip(i): m = mg[i]; return f'class="mg clip" id="{i}" data-start="{m["t0"]}" data-duration="{m["t1"] - m["t0"]:.2f}"'
+chips = "\n".join(f'      <div {clip(c)}><div class="chip"><i class="b"></i><span class="n">{n}</span><span>{lab}</span></div></div>' for c, n, lab, _ in CHIPS)
 
 html = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
@@ -112,7 +109,7 @@ html = f"""<!doctype html>
       #hook::before {{ content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 420px; transform: translate(-50%, -50%);
         background: radial-gradient(closest-side, rgba(16,38,28,.62), rgba(16,38,28,.38) 55%, rgba(16,38,28,0)); }}
       #hook .kick, #hook .l1 {{ position: relative; }}
-      #hook .kick {{ font-family: "DM Mono", monospace; font-size: 28px; letter-spacing: .32em; text-transform: uppercase; opacity: .92; text-shadow: 0 1px 8px var(--sh); }}
+      #hook .kick {{ font-family: "DM Mono", monospace; font-size: 28px; letter-spacing: .32em; text-transform: uppercase; display: inline-block; padding: 6px 10px 6px 20px; border-radius: 40px; background: rgba(16,38,28,.78); }}
       #hook .l1 {{ font-family: "Instrument Serif", serif; font-size: 124px; line-height: .92; margin-top: 10px; text-shadow: 0 4px 26px var(--sh); }}
       #hook .l1 i, #end i {{ font-style: italic; }}
       #hook .my {{ font-size: 84px; margin-right: 10px; }}
@@ -157,9 +154,7 @@ html = f"""<!doctype html>
       <div id="shade"></div>
       <div id="rail"><i id="fill"></i><i id="head"></i></div>
       <div {clip("hook")}><div class="kick">vol. 01</div><div class="l1"><i class="my">my</i>pickleball<br><span class="era">era</span><i class="dot" id="hdot"></i></div></div>
-      <div {clip("ch1")}><div class="chip"><i class="b"></i><span class="n">01</span><span>warm-up</span></div></div>
-      <div {clip("ch2")}><div class="chip"><i class="b"></i><span class="n">02</span><span>let's play</span></div></div>
-      <div {clip("ch3")}><div class="chip"><i class="b"></i><span class="n">03</span><span>rehat</span></div></div>
+{chips}
       <div {clip("score")}><div class="card"><div class="lab">score</div><div class="row">
         <div class="d"><span class="dash" id="d1a">–</span><span id="d1b">10</span></div><i class="sep"></i>
         <div class="d"><span class="dash" id="d2a">–</span><span id="d2b">7</span></div></div></div></div>
@@ -190,7 +185,7 @@ html = f"""<!doctype html>
       tl.fromTo("#hdot", {{ y: -260, scale: 0.8 }}, {{ y: 0, scale: 1, duration: 0.62, ease: "bounce.out" }}, 0.25);
       tl.to("#hook", {{ opacity: 0, y: -20, duration: 0.22, ease: "power2.in" }}, {mg["hook"]["t1"] - 0.22});
       // chapter chips: slide from the left, leave to the left
-      for (const [id, t0, t1] of {json.dumps([["#" + k, mg[k]["t0"], mg[k]["t1"]] for k in ("ch1", "ch2", "ch3")])}) {{
+      for (const [id, t0, t1] of {json.dumps([["#" + k, mg[k]["t0"], mg[k]["t1"]] for k, *_ in CHIPS])}) {{
         tl.fromTo(id + " .chip", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, t0);
         tl.from(id + " .b", {{ scale: 0, duration: 0.3, ease: "back.out(3)" }}, t0 + 0.12);
         tl.to(id + " .chip", {{ x: -40, opacity: 0, duration: 0.22, ease: "power2.in" }}, t1 - 0.22);

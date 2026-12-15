@@ -21,22 +21,40 @@ FILM = ["colorchannelmixer=rr=1:gg=1.0:bb=1.03",
         "eq=saturation=0.9:contrast=1.02", "cas=strength=0.35", "noise=alls=5:allf=t"]
 
 import hashlib
+def nframes(sh):   # output frames; slow-motion shots ('speed' < 1) stretch the source (60fps sources -> clean 0.5x)
+    sp = sh.get("speed", 1.0)
+    return round(sh["out"] * FPS) - round(sh["in"] * FPS) if sp == 1.0 else round((sh["out"] - sh["in"]) / sp * FPS)
+def track(keys, default):
+    """Piecewise-linear crop centre over the shot ('kx'/'ky': [[source sec, 0-1], ...]) as an ffmpeg expression in t,
+    where t is seconds since the shot's in-point (input is seeked, so timestamps restart at 0)."""
+    if not keys: return str(default)
+    k = [(round(ts - 0, 3), v) for ts, v in keys]
+    e = str(k[-1][1])
+    for (t0, v0), (t1, v1) in reversed(list(zip(k, k[1:]))):
+        e = f"if(lt(t\\,{t1})\\,{v0}+({v1}-{v0})*(t-{t0})/{t1 - t0}\\,{e})"
+    return f"if(lt(t\\,{k[0][0]})\\,{k[0][1]}\\,{e})"
 vlist, alist, t = [], [], 0.0
 for i, sh in enumerate(shots):
-    # segments are cached by their cut/crop/gain settings, so a recut only re-encodes shots that changed
-    key = hashlib.md5(json.dumps([sh[k] for k in ("clip", "in", "out")] + [sh.get(k) for k in ("z", "fx", "fy", "gain")]).encode()).hexdigest()[:8]
+    # segments are cached by their cut/crop/gain/speed settings, so a recut only re-encodes shots that changed
+    extra = [sh.get(k) for k in ("speed", "kx", "ky")]
+    key = hashlib.md5(json.dumps([sh[k] for k in ("clip", "in", "out")] + [sh.get(k) for k in ("z", "fx", "fy", "gain")]
+                                 + ([extra] if any(x is not None for x in extra) else [])).encode()).hexdigest()[:8]
     out, aout = f"{OUT}/seg/v_{sh['id']}_{key}.mp4", f"{OUT}/seg/a_{sh['id']}_{key}.wav"
-    n = round(sh["out"] * FPS) - round(sh["in"] * FPS)
+    n = nframes(sh)
     if os.path.exists(out) and os.path.exists(aout):
         vlist.append(f"file '{out}'"); alist.append(f"file '{aout}'")
-        print(f"{i:2d} {sh['id']:8s} {t:6.2f}-{t + n / FPS:6.2f}  (cached)", flush=True); t += n / FPS
+        print(f"{i:2d} {sh['id']:9s} {t:6.2f}-{t + n / FPS:6.2f}  (cached)", flush=True); t += n / FPS
         continue
     src = f"{S}/raw/{sh['clip']}.mov"
-    n = round(sh["out"] * FPS) - round(sh["in"] * FPS)
-    z, fx, fy = sh.get("z", 1.0), sh.get("fx", 0.5), sh.get("fy", 0.5)
+    sp = sh.get("speed", 1.0)
+    z = sh.get("z", 1.0)
+    # keyframe times in shots.json are source seconds; make them shot-relative
+    kx = [[a - sh["in"], v] for a, v in sh.get("kx", [])]; ky = [[a - sh["in"], v] for a, v in sh.get("ky", [])]
+    fx, fy = track(kx, sh.get("fx", 0.5)), track(ky, sh.get("fy", 0.5))
     crop = (f"crop=w=trunc(iw/{z}/2)*2:h=trunc(ih/{z}/2)*2:"
-            f"x=min(max({fx}*iw-ow/2\\,0)\\,iw-ow):y=min(max({fy}*ih-oh/2\\,0)\\,ih-oh)")
-    vf = HDR + [crop, "scale=1080:1920:flags=lanczos", "fps=30"] + FILM + ["format=yuv420p"]
+            f"x=min(max(({fx})*iw-ow/2\\,0)\\,iw-ow):y=min(max(({fy})*ih-oh/2\\,0)\\,ih-oh)")
+    slow = [f"setpts=PTS/{sp}"] if sp != 1.0 else []
+    vf = HDR + [crop, "scale=1080:1920:flags=lanczos"] + slow + ["fps=30"] + FILM + ["format=yuv420p"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-an", "-vf", ",".join(vf),
                     "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", "30", "-g", "30",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
@@ -47,11 +65,12 @@ for i, sh in enumerate(shots):
                            "-of", "csv=p=0", src], capture_output=True, text=True).stdout.split()
     aac = next(l.split(",")[0] for l in aidx if l.endswith("aac"))
     g = sh.get("gain", 1.0)
-    af = f"highpass=f=90,volume={g},afade=t=in:d=0.02,afade=t=out:st={dur - 0.03:.3f}:d=0.03"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-map", f"0:{aac}", "-t", f"{dur:.4f}",
-                    "-af", af, "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", aout], check=True)
+    tempo = f"atempo={sp}," if sp != 1.0 else ""   # slow-mo keeps the court sound's pitch, just stretched
+    af = f"{tempo}highpass=f=90,volume={g},afade=t=in:d=0.02,afade=t=out:st={dur - 0.03:.3f}:d=0.03"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-map", f"0:{aac}",
+                    "-af", af, "-t", f"{dur:.4f}", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", aout], check=True)
     alist.append(f"file '{aout}'")
-    print(f"{i:2d} {sh['id']:8s} {t:6.2f}-{t + dur:6.2f}  ({dur:.2f}s)", flush=True)
+    print(f"{i:2d} {sh['id']:9s} {t:6.2f}-{t + dur:6.2f}  ({dur:.2f}s)", flush=True)
     t += dur
 
 open(f"{OUT}/seg/v.txt", "w").write("\n".join(vlist) + "\n")
