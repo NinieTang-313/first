@@ -1,6 +1,6 @@
 # Pickleball — video pendek 9:16 (aesthetic)
 
-Status: **preview v2** — menunggu semakan Ninie sebelum render final.
+Status: **preview v3** — menunggu semakan Ninie sebelum render final.
 
 ## Sumber
 6 klip Google Drive (iPhone, 4K HLG HDR, portrait, ±60s mentah):
@@ -25,10 +25,16 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 - Slow-mo guna footage 60fps (`speed: 0.5`), audio court diregang (atempo) tanpa ubah pic.
 - Caption hanya di bawah muka Ninie (disemak setiap shot).
 
+## v3: teks English, minimum + blur
+- Semua tulisan dalam English dan sedikit sahaja (permintaan Ninie): tajuk "my pickleball era", caption "game on." /
+  "focus." / "stay cool." / "nonchalant.", papan skor 10–7, end card "one more round?". Chip bab dan tag dibuang.
+- Blur perut kawan sebelah Ninie (atas permintaan dia) dalam semua shot bench (clip06): blur elips lembut,
+  keyframe dalam `shots.json` (`blur`), digunakan pada sumber 4K sebelum crop.
+
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
 - Warna: cream `#fbf6ea`, hijau jersi `#10261c`, lime bola `#dcff4a`. Grade "film" (hitam matte, highlight hangat, grain halus).
-- Motion graphics: chip bab (01/02), papan skor flip ikut suara sebenar, bola lime melantun pada "era",
+- Motion graphics: papan skor flip ikut suara sebenar, bola lime melantun pada "era",
   garisan "rally line" progress, end card "one more round?".
 - Caption 1–4 perkataan; kata kunci serif italic lime. Skrip menyemak caption tak ulang perkataan motion graphics.
 - Semua teks dalam safe zone TikTok + Reels + Shorts (y 288–1248; x 120–780 bawah y 840) — disahkan `hyperframes check`.

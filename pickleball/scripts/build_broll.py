@@ -36,7 +36,7 @@ def track(keys, default):
 vlist, alist, t = [], [], 0.0
 for i, sh in enumerate(shots):
     # segments are cached by their cut/crop/gain/speed settings, so a recut only re-encodes shots that changed
-    extra = [sh.get(k) for k in ("speed", "kx", "ky")]
+    extra = [sh.get(k) for k in ("speed", "kx", "ky", "blur")]
     key = hashlib.md5(json.dumps([sh[k] for k in ("clip", "in", "out")] + [sh.get(k) for k in ("z", "fx", "fy", "gain")]
                                  + ([extra] if any(x is not None for x in extra) else [])).encode()).hexdigest()[:8]
     out, aout = f"{OUT}/seg/v_{sh['id']}_{key}.mp4", f"{OUT}/seg/a_{sh['id']}_{key}.wav"
@@ -54,8 +54,21 @@ for i, sh in enumerate(shots):
     crop = (f"crop=w=trunc(iw/{z}/2)*2:h=trunc(ih/{z}/2)*2:"
             f"x=min(max(({fx})*iw-ow/2\\,0)\\,iw-ow):y=min(max(({fy})*ih-oh/2\\,0)\\,ih-oh)")
     slow = [f"setpts=PTS/{sp}"] if sp != 1.0 else []
-    vf = HDR + [crop, "scale=1080:1920:flags=lanczos"] + slow + ["fps=30"] + FILM + ["format=yuv420p"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-an", "-vf", ",".join(vf),
+    post = [crop, "scale=1080:1920:flags=lanczos"] + slow + ["fps=30"] + FILM + ["format=yuv420p"]
+    bl = sh.get("blur")
+    if bl:
+        # privacy blur, in source coordinates (0-1), keyframed centre [[source sec, cx, cy], ...]; feathered ellipse
+        k = [[a - sh["in"], cx, cy] for a, cx, cy in bl["k"]]
+        cx, cy = track([[a, c] for a, c, _ in k], 0.5), track([[a, c] for a, _, c in k], 0.5)
+        bw, bh = f"trunc(iw*{bl['w']}/2)*2", f"trunc(ih*{bl['h']}/2)*2"
+        alpha = "255*clip(2.5*(1-(pow((X-W/2)/(W/2),2)+pow((Y-H/2)/(H/2),2))),0,1)"
+        graph = (",".join(HDR) + ",split[m][b];"
+                 f"[b]crop=w={bw}:h={bh}:x=({cx})*iw-ow/2:y=({cy})*ih-oh/2,gblur=sigma={bl.get('sigma', 45)},"
+                 f"format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='{alpha}'[p];"
+                 f"[m][p]overlay=x=({cx})*W-w/2:y=({cy})*H-h/2:eval=frame:format=yuv420," + ",".join(post))
+    else:
+        graph = ",".join(HDR + post)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-an", "-vf", graph,
                     "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", "30", "-g", "30",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
     vlist.append(f"file '{out}'")

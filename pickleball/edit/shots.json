@@ -1,11 +1,11 @@
 [
- {"id":"hook",     "clip":"clip06","in":0.55,"out":2.45,"z":1.50,"fx":0.80,"fy":0.55,"ox":78,"oy":45,"note":"HOOK: Ninie's nonchalant ball catch on the bench"},
- {"id":"ball",     "clip":"clip01","in":0.00,"out":1.10,"z":1.00,"fx":0.50,"fy":0.50,"ox":50,"oy":60,"note":"ball bounce on court"},
- {"id":"serve",    "clip":"clip04","in":0.00,"out":3.50,"z":1.45,"fx":0.60,"fy":0.42,"kx":[[0.0,0.57],[2.0,0.62],[3.5,0.60]],"ox":55,"oy":35,"punch":1.70,"note":"Ninie bouncing the ball, ready to serve"},
- {"id":"serveslow","clip":"clip04","in":3.50,"out":4.80,"speed":0.5,"z":1.35,"fy":0.45,"kx":[[3.5,0.60],[4.0,0.62],[4.5,0.70],[4.8,0.74]],"ox":55,"oy":35,"note":"serve hit (4.03) in 0.5x slow motion"},
- {"id":"score",    "clip":"clip02","in":5.95,"out":9.15,"z":1.90,"fy":0.52,"kx":[[5.95,0.12],[6.6,0.20],[7.1,0.38],[7.6,0.47],[8.1,0.52],[8.6,0.53],[9.15,0.55]],"ox":50,"oy":35,"gain":1.6,"note":"Ninie at the baseline (tracked crop), score call 'sepuluh' ~6.35 / 'tujuh' ~7.3"},
- {"id":"base",     "clip":"clip02","in":9.15,"out":13.15,"z":2.20,"fy":0.52,"kx":[[9.15,0.55],[9.6,0.52],[10.1,0.50],[10.6,0.40],[11.1,0.33],[11.6,0.27],[12.1,0.36],[12.6,0.39],[13.15,0.37]],"ox":50,"oy":33,"punch":1.90,"note":"Ninie at the baseline, tracked crop keeps the near player out"},
- {"id":"catchslow","clip":"clip06","in":0.60,"out":2.30,"speed":0.5,"z":1.70,"fx":0.80,"fy":0.56,"ox":78,"oy":35,"note":"the catch again, 0.5x slow motion"},
- {"id":"bench1",   "clip":"clip06","in":2.45,"out":5.00,"z":1.50,"fx":0.80,"fy":0.55,"ox":78,"oy":45,"note":"sideline rest, framed on Ninie"},
- {"id":"bench2",   "clip":"clip06","in":9.00,"out":12.30,"z":1.00,"fx":0.55,"fy":0.50,"ox":55,"oy":50,"note":"sideline, end card (kept as Ninie liked it)"}
+ {"id":"hook","clip":"clip06","in":0.55,"out":2.45,"z":1.5,"fx":0.8,"fy":0.55,"ox":78,"oy":45,"note":"HOOK: Ninie's nonchalant ball catch on the bench","blur":{"w":0.18,"h":0.135,"k":[[0.5,0.616,0.6615],[1.0,0.604,0.657],[1.4,0.61,0.657],[1.8,0.616,0.6525],[2.2,0.598,0.6525],[3.0,0.58,0.657]],"note":"neighbour's belly, covered at her request"}},
+ {"id":"ball","clip":"clip01","in":0.0,"out":1.1,"z":1.0,"fx":0.5,"fy":0.5,"ox":50,"oy":60,"note":"ball bounce on court"},
+ {"id":"serve","clip":"clip04","in":0.0,"out":3.5,"z":1.45,"fx":0.6,"fy":0.42,"kx":[[0.0,0.57],[2.0,0.62],[3.5,0.6]],"ox":55,"oy":35,"punch":1.7,"note":"Ninie bouncing the ball, ready to serve"},
+ {"id":"serveslow","clip":"clip04","in":3.5,"out":4.8,"speed":0.5,"z":1.35,"fy":0.45,"kx":[[3.5,0.6],[4.0,0.62],[4.5,0.7],[4.8,0.74]],"ox":55,"oy":35,"note":"serve hit (4.03) in 0.5x slow motion"},
+ {"id":"score","clip":"clip02","in":5.95,"out":9.15,"z":1.9,"fy":0.52,"kx":[[5.95,0.12],[6.6,0.2],[7.1,0.38],[7.6,0.47],[8.1,0.52],[8.6,0.53],[9.15,0.55]],"ox":50,"oy":35,"gain":1.6,"note":"Ninie at the baseline (tracked crop), score call 'sepuluh' ~6.35 / 'tujuh' ~7.3"},
+ {"id":"base","clip":"clip02","in":9.15,"out":13.15,"z":2.2,"fy":0.52,"kx":[[9.15,0.55],[9.6,0.52],[10.1,0.5],[10.6,0.4],[11.1,0.33],[11.6,0.27],[12.1,0.36],[12.6,0.39],[13.15,0.37]],"ox":50,"oy":33,"punch":1.9,"note":"Ninie at the baseline, tracked crop keeps the near player out"},
+ {"id":"catchslow","clip":"clip06","in":0.6,"out":2.3,"speed":0.5,"z":1.7,"fx":0.8,"fy":0.56,"ox":78,"oy":35,"note":"the catch again, 0.5x slow motion","blur":{"w":0.18,"h":0.135,"k":[[0.5,0.616,0.6615],[1.0,0.604,0.657],[1.4,0.61,0.657],[1.8,0.616,0.6525],[2.2,0.598,0.6525],[3.0,0.58,0.657]],"note":"neighbour's belly, covered at her request"}},
+ {"id":"bench1","clip":"clip06","in":2.45,"out":5.0,"z":1.5,"fx":0.8,"fy":0.55,"ox":78,"oy":45,"note":"sideline rest, framed on Ninie","blur":{"w":0.18,"h":0.135,"k":[[1.0,0.604,0.657],[1.4,0.61,0.657],[1.8,0.616,0.6525],[2.2,0.598,0.6525],[3.0,0.58,0.657],[4.0,0.628,0.6525],[5.0,0.64,0.6615]],"note":"neighbour's belly, covered at her request"}},
+ {"id":"bench2","clip":"clip06","in":9.0,"out":12.3,"z":1.0,"fx":0.55,"fy":0.5,"ox":55,"oy":50,"note":"sideline, end card (kept as Ninie liked it)","blur":{"w":0.18,"h":0.16,"k":[[9.0,0.58,0.6645],[10.2,0.562,0.6645],[11.2,0.55,0.6645],[12.3,0.58,0.669]],"note":"neighbour's belly, covered at her request"}}
 ]
