@@ -1,6 +1,6 @@
 # Pickleball — video pendek 9:16 (aesthetic)
 
-Status: **preview v4** — menunggu semakan Ninie sebelum render final.
+Status: **final** — `final/Pickleball_9x16_final.mp4` (1080×1920, 30fps, 33.8s, -14 LUFS).
 
 ## Sumber
 6 klip Google Drive (iPhone, 4K HLG HDR, portrait, ±60s mentah):
@@ -35,6 +35,11 @@ Ada dalam: clip04 0–4.9s (serve), clip02 ±6.6–13.2s (baseline, jauh), clip0
 - Ninie minta ada orang lain sikit supaya tak nampak macam shot sendiri; Ninie masih ±70% video.
 - Ditambah: Kak Reni di net (clip04 5.6–8.9, lepas serve), rally wide (clip02 13.4–16.6, Kak Reni depan + Ninie belakang),
   opponent baju hitam bertopi dengan Kak Reni (clip02 18.0–21.0). Shot gelak Kak Reni masih tak digunakan.
+
+## Final
+- Shot baseline dipendekkan ke 11.8s supaya tangan penonton (masuk dari kiri pada 11.9s) tak masuk.
+- Render: `npx hyperframes@0.10.15 render -q delivery --video-frame-format png`, kemudian loudnorm -14 LUFS (2-pass)
+  dan x264 CRF 17 (maks 16 Mbps), AAC 256k.
 
 ## Rupa (berbeza daripada Elenour)
 - Font: Instrument Serif (tajuk, italic), DM Mono (label), Inter Tight (caption). Huruf kecil, tiada outline.
