@@ -40,7 +40,7 @@ SCORE_FLIPS = [at("score", 0.40), at("score", 1.35)]      # on the spoken 'sepul
 CAPS_REL = [   # all English, kept minimal at Ninie's request
     ("ball", 0.10, 1.05, "game *on.*"),
     ("serve", 1.70, 3.42, "*focus.*"),
-    ("base", 1.90, 3.92, "stay *cool.*"),
+    ("base", 1.00, 2.58, "stay *cool.*"),
     ("catchslow", 1.60, 3.32, "*nonchalant.*"),
 ]
 CAPS = [(at(s, a), at(s, b), c) for s, a, b, c in CAPS_REL]
@@ -180,7 +180,7 @@ html = f"""<!doctype html>
       tl.from("#hook .kick", {{ opacity: 0, y: 14, duration: 0.3, ease: "power2.out" }}, 0.05);
       tl.from("#hook .l1", {{ opacity: 0, y: 40, duration: 0.45, ease: "power3.out" }}, 0.1);
       tl.fromTo("#hdot", {{ y: -260, scale: 0.8 }}, {{ y: 0, scale: 1, duration: 0.62, ease: "bounce.out" }}, 0.25);
-      tl.to("#hook", {{ opacity: 0, y: -20, duration: 0.22, ease: "power2.in" }}, {mg["hook"]["t1"] - 0.22});
+      tl.to("#hook", {{ opacity: 0, duration: 0.18, ease: "power2.in" }}, {mg["hook"]["t1"] - 0.22});
       // chapter chips: slide from the left, leave to the left
       for (const [id, t0, t1] of {json.dumps([["#" + k, mg[k]["t0"], mg[k]["t1"]] for k, *_ in CHIPS])}) {{
         tl.fromTo(id + " .chip", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, t0);
