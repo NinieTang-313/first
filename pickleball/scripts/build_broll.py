@@ -110,9 +110,9 @@ for i, sh in enumerate(shots):
     aac = next(l.split(",")[0] for l in aidx if l.endswith("aac"))
     g = sh.get("gain", 1.0)
     tempo = f"atempo={sp}," if sp != 1.0 else ""   # slow-mo keeps the court sound's pitch, just stretched
-    fo = sh.get("fade_out")   # shot-relative second from which the shot is silent (0.4s fade before it)
+    fo = sh.get("fade_out")   # shot-relative second from which the shot is muted (short fade just before it)
     af = (f"{tempo}highpass=f=90,volume={g},afade=t=in:d=0.02,"
-          + (f"afade=t=out:st={fo - 0.4:.3f}:d=0.4" if fo else f"afade=t=out:st={dur - 0.03:.3f}:d=0.03"))
+          + (f"afade=t=out:st={fo - 0.15:.3f}:d=0.15" if fo else f"afade=t=out:st={dur - 0.03:.3f}:d=0.03"))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-map", f"0:{aac}",
                     "-af", af, "-t", f"{dur:.4f}", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", aout], check=True)
     alist.append(f"file '{aout}'")
