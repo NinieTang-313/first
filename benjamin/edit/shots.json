@@ -1,0 +1,16 @@
+[
+ {"id":"hook1","clip":"c06","in":0.30,"out":3.40,"z":1.75,"cx":0.42,"cy":0.50,"gain":1.25,"note":"Benjamin alone on stage: Hi mommy / Hi daddy"},
+ {"id":"hook2","clip":"c06","in":3.40,"out":5.90,"z":1.35,"cx":0.50,"cy":0.52,"gain":1.25,"note":"teachers come; he keeps calling"},
+ {"id":"hook3","clip":"c06","in":5.90,"out":8.10,"z":1.15,"cx":0.45,"cy":0.62,"gain":1.1,"note":"MC: dia nak buat K-walk lagi"},
+ {"id":"hug1","clip":"c04","in":0.20,"out":3.20,"z":1.45,"cx":0.47,"cy":0.55,"gain":0.5,"note":"mommy reaches for him behind the balloons"},
+ {"id":"hug2","clip":"c04","in":8.90,"out":11.40,"z":1.25,"cx":0.33,"cy":0.72,"gain":0.5,"note":"the hug"},
+ {"id":"film","clip":"c05","in":1.60,"out":4.60,"z":1.15,"cx":0.60,"cy":0.35,"gain":0.6,"note":"mommy filming from the crowd"},
+ {"id":"grad1","clip":"c02","in":3.00,"out":5.60,"z":1.05,"cx":0.50,"cy":0.35,"gain":0.7,"note":"daddy snapping photos"},
+ {"id":"grad2","clip":"c02","in":9.60,"out":13.40,"z":1.10,"cx":0.55,"cy":0.60,"gain":0.7,"punch":11.6,"note":"bouquet, friend says hi"},
+ {"id":"grad3","clip":"c02","in":26.20,"out":29.60,"z":1.10,"cx":0.45,"cy":0.50,"gain":0.7,"note":"daddy photographer"},
+ {"id":"grad4","clip":"c02","in":29.60,"out":32.40,"z":1.20,"cx":0.55,"cy":0.50,"gain":0.7,"note":"daddy kneels for the shot"},
+ {"id":"mom","clip":"c01","in":0.75,"out":3.25,"z":1.10,"cx":0.45,"cy":0.38,"gain":0.7,"note":"mommy laughing while filming"},
+ {"id":"girl","clip":"c01","in":3.55,"out":6.40,"z":1.00,"cx":0.50,"cy":0.50,"gain":0.7,"note":"friend dances into the camera"},
+ {"id":"group","clip":"c02","in":36.40,"out":40.50,"z":1.12,"cx":0.55,"cy":0.55,"gain":0.8,"punch":38.5,"note":"group photo; hall song: I'm so proud of you"},
+ {"id":"end","clip":"c02","in":40.50,"out":45.70,"freeze":{"clip":"c01","t":0.25},"gain":0.8,"note":"polaroid end card (freeze: daddy + Benjamin + certificate), hall song continues"}
+]
