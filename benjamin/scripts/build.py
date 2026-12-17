@@ -33,7 +33,7 @@ for i, sh in enumerate(shots):
     if "freeze" in sh:
         fz = sh["freeze"]; src = f"{S}/raw/{fz['clip']}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(fz["t"]), "-i", src, "-frames:v", "1",
-                        "-vf", ",".join(vf_for(src, 1.0, .5, .5)[:-1] + ["format=rgb24"]), f"{E}/freeze.png"], check=True)
+                        "-vf", ",".join(vf_for(src, fz.get("z", 1.0), fz.get("cx", .5), fz.get("cy", .5))[:-1] + ["format=rgb24"]), f"{E}/freeze.png"], check=True)
         # background under the polaroid: the same frame, blurred
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", f"{E}/freeze.png", "-frames:v", str(n),
                         "-vf", ("gblur=sigma=28,eq=brightness=-0.04:saturation=0.85," if fz.get("blur", True) else "") + "format=yuv420p", "-r", "30",
@@ -46,7 +46,8 @@ for i, sh in enumerate(shots):
                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
     lst.append(f"file '{out}'")
     # audio: the clip's own sound, 25 ms fades at each cut so nothing clicks
-    a_inputs += ["-ss", str(sh["in"]), "-t", f"{dur:.4f}", "-i", f"{S}/raw/{sh['clip']}.mp4"]
+    # "ain": take the sound from another moment of the same clip (e.g. the MC's line over his podium shot)
+    a_inputs += ["-ss", str(sh.get("ain", sh["in"])), "-t", f"{dur:.4f}", "-i", f"{S}/raw/{sh['clip']}.mp4"]
     fo = 1.4 if i == len(shots) - 1 else 0.025
     a_filters.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.4f},asetpts=PTS-STARTPTS,"
                      f"volume={sh['gain']},afade=t=in:d=0.025,afade=t=out:st={dur - fo:.4f}:d={fo}[a{i}]")

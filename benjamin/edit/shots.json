@@ -1,69 +1,103 @@
 [
  {
-  "id": "hook1",
+  "id": "a1",
   "clip": "c06",
-  "in": 0.3,
-  "out": 3.4,
-  "z": 1.75,
-  "cx": 0.42,
-  "cy": 0.5,
-  "gain": 1.25,
-  "note": "Benjamin alone on stage: Hi mommy / Hi daddy"
- },
- {
-  "id": "hook2",
-  "clip": "c06",
-  "in": 3.4,
-  "out": 5.9,
+  "in": 1.15,
+  "out": 2.65,
   "z": 1.35,
-  "cx": 0.5,
-  "cy": 0.52,
-  "gain": 1.25,
-  "note": "teachers come; he keeps calling"
- },
- {
-  "id": "hook3",
-  "clip": "c06",
-  "in": 5.9,
-  "out": 8.1,
-  "z": 1.15,
   "cx": 0.45,
-  "cy": 0.62,
-  "gain": 1.1,
-  "note": "MC: dia nak buat K-walk lagi"
+  "cy": 0.5,
+  "gain": 1.3,
+  "note": "Ayden on stage, Benjamin's voice on the mic"
  },
  {
-  "id": "hug1",
+  "id": "a2",
+  "clip": "c06",
+  "in": 2.65,
+  "out": 4.3,
+  "z": 1.05,
+  "cx": 0.45,
+  "cy": 0.5,
+  "gain": 1.3,
+  "note": "Benjamin (MC, yellow) walks on with the mic"
+ },
+ {
+  "id": "a3",
+  "clip": "c06",
+  "in": 4.3,
+  "out": 5.6,
+  "z": 1.3,
+  "cx": 0.36,
+  "cy": 0.5,
+  "gain": 1.3,
+  "note": "Benjamin waves, okay bye"
+ },
+ {
+  "id": "a4",
+  "clip": "c06",
+  "in": 5.6,
+  "out": 8.1,
+  "z": 1.1,
+  "cx": 0.5,
+  "cy": 0.6,
+  "gain": 1.3,
+  "note": "Benjamin: dia nak buat K-walk lagi"
+ },
+ {
+  "id": "b1",
   "clip": "c04",
-  "in": 0.2,
-  "out": 3.2,
+  "in": 0.0,
+  "out": 2.3,
   "z": 1.45,
   "cx": 0.47,
   "cy": 0.55,
-  "gain": 0.5,
-  "note": "mommy reaches for him behind the balloons"
+  "gain": 1.3,
+  "note": "Benjamin: okay, kita akan ke sesi... / mommy reaches for Ayden"
  },
  {
-  "id": "hug2",
+  "id": "b2",
+  "clip": "c04",
+  "in": 2.3,
+  "out": 4.45,
+  "z": 1.25,
+  "cx": 0.45,
+  "cy": 0.55,
+  "gain": 1.3,
+  "note": "...yang berikutnya"
+ },
+ {
+  "id": "hug",
   "clip": "c04",
   "in": 8.9,
   "out": 11.4,
   "z": 1.25,
   "cx": 0.33,
   "cy": 0.72,
-  "gain": 0.5,
-  "note": "the hug"
+  "gain": 0.6,
+  "note": "mommy hugs Ayden"
+ },
+ {
+  "id": "pod",
+  "clip": "c04",
+  "in": 13.35,
+  "out": 15.25,
+  "ain": 19.38,
+  "z": 1.0,
+  "cx": 0.5,
+  "cy": 0.5,
+  "gain": 1.3,
+  "note": "Benjamin at the podium, mommy + Ayden in front; audio: okay, kita teruskan sesi"
  },
  {
   "id": "film",
   "clip": "c05",
   "in": 1.6,
-  "out": 4.6,
+  "out": 4.3,
   "z": 1.15,
   "cx": 0.6,
   "cy": 0.35,
   "gain": 0.6,
-  "note": "mommy filming from the crowd"
+  "note": "mommy filming"
  },
  {
   "id": "grad1",
@@ -86,7 +120,7 @@
   "cy": 0.6,
   "gain": 0.7,
   "punch": 11.6,
-  "note": "bouquet, friend says hi"
+  "note": "Ayden's bouquet"
  },
  {
   "id": "grad3",
@@ -122,39 +156,30 @@
   "note": "mommy laughing while filming"
  },
  {
-  "id": "girl",
-  "clip": "c01",
-  "in": 3.55,
-  "out": 6.4,
-  "z": 1.0,
-  "cx": 0.5,
-  "cy": 0.5,
-  "gain": 0.7,
-  "note": "friend dances into the camera"
- },
- {
   "id": "group",
   "clip": "c02",
   "in": 36.4,
-  "out": 40.5,
+  "out": 38.4,
   "z": 1.12,
   "cx": 0.55,
   "cy": 0.55,
   "gain": 0.8,
-  "punch": 38.5,
-  "note": "group photo; hall song: I'm so proud of you"
+  "note": "group photo"
  },
  {
   "id": "end",
   "clip": "c02",
-  "in": 40.5,
-  "out": 45.7,
+  "in": 38.4,
+  "out": 43.4,
   "freeze": {
-   "clip": "c01",
-   "t": 0.25,
+   "clip": "c06",
+   "t": 3.75,
+   "z": 1.2,
+   "cx": 0.4,
+   "cy": 0.5,
    "blur": false
   },
-  "gain": 0.8,
-  "note": "polaroid end card (freeze: daddy + Benjamin + certificate), hall song continues"
+  "gain": 0.85,
+  "note": "freeze: Benjamin with the mic + Ayden; hall song: I'm so proud of you, look at who you've become"
  }
 ]
