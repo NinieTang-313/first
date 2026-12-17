@@ -26,6 +26,8 @@ CARDS = [
   ("g9", 15.08, 17.95, "left:80px;top:220px", '<span class="tag">SESUAI UNTUK</span><span class="big md">BEGINNER &amp;<br>RECREATIONAL</span>'),
   ("g10", 18.10, DUR, "left:80px;top:1120px", f'<span class="big">NAK TRY?</span><span class="btn">{CART}<b>{CTA_TXT}</b></span>'),
 ]
+if os.environ.get("NOCTA"):  # final ends on the smile shot with no CTA card
+    CARDS = [c for c in CARDS if c[0] != "g10"]
 HIT = 1.12  # ball meets paddle in shot 1
 
 SL = lambda n: round(wave.open(f"{P}/assets/sfx/{n}.wav").getnframes() / wave.open(f"{P}/assets/sfx/{n}.wav").getframerate(), 3)
@@ -34,7 +36,7 @@ for c in cuts[1:]:
     if abs(c - 4.5) > 0.01: SFX.append(("n_whoosh", c - 0.12, 0.45, None))
 for cid, t0, *_ in CARDS[1:]:
     SFX.append(("n_thump", t0 + 0.02, 0.35, None))
-SFX.append(("n_shimmer", 18.15, 0.3, None))
+if not os.environ.get("NOCTA"): SFX.append(("n_shimmer", 18.15, 0.3, None))
 def src(n, p): return p or f"assets/sfx/{n}.wav"
 def dur_of(n, p):
     f = wave.open(os.path.join(P, src(n, p))); return round(f.getnframes() / f.getframerate(), 3)
@@ -140,7 +142,7 @@ html = f"""<!doctype html>
         if (c.t1 < DUR - 0.05) tl.to(el, {{ opacity: 0, x: 80, duration: 0.14, ease: "power2.in" }}, c.t1 - 0.14);
       }}
       // CTA button pulses
-      tl.to("#g10 .btn", {{ scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5, transformOrigin: "left center" }}, 18.6);
+      if (document.querySelector("#g10")) tl.to("#g10 .btn", {{ scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5, transformOrigin: "left center" }}, 18.6);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

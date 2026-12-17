@@ -79,6 +79,10 @@ Tips rakam: bilik senyap, phone 15–20 cm dari mulut, senyum masa cakap, rakam 
 
 Grafik hook ikut skrip: A → "TAKDE PADDLE?", B → "SPEC CHECK!", C → "NAK NAMPAK CUN?".
 
+## Final
+- `final/Arronax_AOX62_9x16_final.mp4`: 1080×1920, 30fps, 21.6 s, -14.5 LUFS. Tanpa suara, tanpa kad CTA (habis pada shot senyum), satu fail untuk TikTok, IG dan Shopee.
+- Rebuild: `NOCTA=1 python3 scripts/gen_hf.py <proj>` dan render seperti di bawah.
+
 ## Fail
 - `preview/AOX62_preview_v1_tanpa_suara.mp4`: 1080×1920, 30fps, 21.6 s, -14 LUFS (CTA TikTok).
 - `edit/shots.json`: senarai shot (klip, masa mula, durasi, crop).
