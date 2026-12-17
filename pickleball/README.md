@@ -63,6 +63,22 @@ Hook alternatif (rakam juga, boleh A/B test):
 
 Tips rakam: bilik senyap, phone 15–20 cm dari mulut, senyum masa cakap, rakam setiap ayat 2–3 kali.
 
+## Skrip baru (pilihan A / B / C, ikut masa scene yang sama)
+
+| Masa | Scene | A. "Kawan ajak main" | B. "Spec check" | C. "Cantik + padu" |
+|------|-------|----------------------|-----------------|--------------------|
+| 0–1.5 | bola kena paddle | Kawan ajak main pickleball, tapi takde paddle? | Okay, spec check! | Main pickleball, tapi nak nampak cun? |
+| 1.5–4.5 | paddle terapung | Relax. Ni Arronax AOX62, paddle starter yang cun. | Arronax AOX62. Jom tengok apa yang ada. | Arronax AOX62. Warna tiffany dia lain macam. |
+| 4.5–6 | sisi paddle | Tebal enam belas mil, | Tebal? Enam belas mil. | Bukan cantik je. Tebal enam belas mil, |
+| 6–7.6 | honeycomb | luar fiberglass, dalam honeycomb. | Surface? Fiberglass. Core? Honeycomb. | fiberglass, honeycomb core. |
+| 7.6–10 | grip | Grip lembut, berpeluh pun tak licin. | Grip? Selesa, non-slip. | Grip selesa, tak licin. |
+| 10–12.5 | 227g | Dua dua tujuh gram, ringan je. | Berat? Dua dua tujuh gram. | Ringan, dua dua tujuh gram je. |
+| 12.5–15 | pusing paddle | Senang control, pukul pun ada power. | Control, check. Power, check. | Control dapat, power pun ada. |
+| 15–18 | gelanggang | Ngam untuk first timer macam kita. | Untuk siapa? Beginner dan main santai. | Beginner pun boleh terus main. |
+| 18–21.5 | CTA | Tak payah pinjam paddle kawan lagi. Tekan beg kuning! | Verdict? Berbaloi. Tekan beg kuning sekarang! | Cantik, padu. Tekan beg kuning sekarang! |
+
+Grafik hook ikut skrip: A → "TAKDE PADDLE?", B → "SPEC CHECK!", C → "NAK NAMPAK CUN?".
+
 ## Fail
 - `preview/AOX62_preview_v1_tanpa_suara.mp4`: 1080×1920, 30fps, 21.6 s, -14 LUFS (CTA TikTok).
 - `edit/shots.json`: senarai shot (klip, masa mula, durasi, crop).
