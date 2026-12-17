@@ -1,0 +1,11 @@
+[
+ {"n":1, "clip":"clip02", "in":10.20, "dur":1.5, "z":1.28, "ax":0.5, "ay":0.0,  "note":"hook: ball hits paddle on court (crop hides old caption)"},
+ {"n":2, "clip":"clip01", "in":1.50,  "dur":3.0, "z":1.06, "ax":0.5, "ay":0.0,  "note":"floating paddle reveal, dark arena: name"},
+ {"n":3, "clip":"clip01", "in":4.50,  "dur":1.5, "z":1.06, "ax":0.5, "ay":0.0,  "note":"edge-on spin: 16mm"},
+ {"n":4, "clip":"clip02", "in":5.80,  "dur":1.6, "z":1.5,  "ax":0.5, "ay":0.84, "note":"surface peels to honeycomb core (crop hides old labels)"},
+ {"n":5, "clip":"clip03", "in":0.00,  "dur":2.4, "z":1.06, "ax":0.5, "ay":0.0,  "note":"grip close-up: comfort grip"},
+ {"n":6, "clip":"clip03", "in":2.60,  "dur":2.5, "z":1.06, "ax":0.5, "ay":0.0,  "note":"grip to paddle: 227g"},
+ {"n":7, "clip":"clip01", "in":8.00,  "dur":2.5, "z":1.06, "ax":0.5, "ay":0.0,  "note":"turns paddle in hand: control + power"},
+ {"n":8, "clip":"clip03", "in":10.00, "dur":3.0, "z":1.06, "ax":0.5, "ay":0.0,  "note":"on court: beginner & recreational"},
+ {"n":9, "clip":"clip01", "in":11.50, "dur":3.5, "z":1.06, "ax":0.5, "ay":0.0,  "note":"smile to camera: CTA"}
+]
