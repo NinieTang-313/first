@@ -36,7 +36,7 @@ for i, sh in enumerate(shots):
                         "-vf", ",".join(vf_for(src, 1.0, .5, .5)[:-1] + ["format=rgb24"]), f"{E}/freeze.png"], check=True)
         # background under the polaroid: the same frame, blurred
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", f"{E}/freeze.png", "-frames:v", str(n),
-                        "-vf", "gblur=sigma=28,eq=brightness=-0.04:saturation=0.85,format=yuv420p", "-r", "30",
+                        "-vf", ("gblur=sigma=28,eq=brightness=-0.04:saturation=0.85," if fz.get("blur", True) else "") + "format=yuv420p", "-r", "30",
                         "-c:v", "libx264", "-crf", "16", "-g", "30", out], check=True)
     else:
         src = f"{S}/raw/{sh['clip']}.mp4"

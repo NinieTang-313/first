@@ -1,6 +1,8 @@
 # Video keluarga Benjamin: 9:16
 
-Status: **preview v1, menunggu kelulusan** (`preview/benjamin_preview_v1.mp4`). Render final hanya selepas diluluskan.
+Status: **preview v2 (minimal), menunggu kelulusan** (`preview/benjamin_preview_v2_minimal.mp4`). Render final hanya selepas diluluskan.
+
+v2: atas permintaan, kurangkan tulisan. Nota pita washi, cop PLAY/tarikh, doodle dan polaroid dibuang. Tinggal caption ucapan sahaja (Hi mommy / Hi daddy, "Dia nak buat K-walk lagi!") dan "Benjamin ♡" kecil pada freeze frame penutup. Peralihan: kilat hangat lembut antara konsert dan graduasi. Generator: `scripts/gen_hf_v2.py` (v1 ialah `scripts/gen_hf.py`).
 
 Gaya: video kenangan keluarga, seolah-olah keluarga sendiri yang edit. Tiada tema "goodbye" atau majlis.
 
@@ -31,7 +33,7 @@ Hook: "Hi mommy / Hi daddy" (c06) → concert day (c04 dakapan, c05 Mommy meraka
 ```
 python3 scripts/build.py <scratch>          # raw/cNN.mp4 -> edit/broll.mp4, bed_raw.wav, timeline.json, freeze.png
 ffmpeg -i <scratch>/edit/bed_raw.wav -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 <scratch>/hf/assets/bed.wav
-python3 scripts/gen_hf.py <scratch>         # -> <scratch>/hf/index.html
+python3 scripts/gen_hf_v2.py <scratch>      # -> <scratch>/hf/index.html (v1: gen_hf.py)
 cd <scratch>/hf && npx hyperframes@0.10.15 render -q delivery --video-frame-format png -o final.mp4
 ```
 Aset dalam `<scratch>/hf/assets`: broll.mp4, bed.wav, freeze.png, fonts/ (Caveat Brush, Caveat 700, VT323 dari @fontsource), sfx/.

@@ -5,156 +5,77 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-@font-face { font-family: "Brush"; src: url("assets/fonts/caveat-brush-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Hand"; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-@font-face { font-family: "VCR"; src: url("assets/fonts/vt323-latin-400-normal.woff2") format("woff2"); }
-:root { --ink: #1f2a44; --paper: #fffaf0; --tape: rgba(255, 214, 92, .88); --tape2: rgba(255, 158, 128, .86); --tape3: rgba(140, 205, 235, .88); --vcr: #ffc76a; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Brush", cursive; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Hand", cursive; font-weight: 700; }
 #vwrap, #punch { position: absolute; inset: 0; will-change: transform; }
 #vwrap video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
 #vig { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(25,12,0,.38) 100%),
-              linear-gradient(180deg, rgba(20,10,0,.22) 0%, rgba(0,0,0,0) 16%); }
-/* camcorder playback stamp, top-left inside TikTok/IG safe area */
-#hud { position: absolute; right: 192px; top: 300px; text-align: right; padding: 10px 18px 12px; background: rgba(20,14,8,.55); border-radius: 10px; font-family: "VCR", monospace; color: #fff; line-height: .9;
-  text-shadow: 0 0 6px rgba(255,180,70,.7), 2px 2px 0 rgba(0,0,0,.55); }
-#hud .play { font-size: 50px; letter-spacing: .06em; }
-#hud .play i { font-style: normal; display: inline-block; width: 0; height: 0; margin-left: 12px; vertical-align: 2px;
-  border-left: 30px solid #fff; border-top: 18px solid transparent; border-bottom: 18px solid transparent; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.5)); }
-#hud .date { font-size: 40px; color: var(--vcr); letter-spacing: .08em; margin-top: 6px; }
-/* speech bubbles from the stage */
-.bub { position: absolute; left: 120px; width: 768px; top: 470px; display: flex; justify-content: center; }
-.bub .in { position: relative; padding: 26px 58px 34px; }
-.bub svg.shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.bub svg.shape path { fill: #fff; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
-.bub span { position: relative; display: block; font-size: 100px; line-height: 1; color: var(--ink); white-space: nowrap; }
-.bub.r .in { transform: rotate(3deg) translateX(40px); } .bub.l .in { transform: rotate(-3deg) translateX(-40px); }
-/* spoken captions: handwritten, white with ink outline, centred in the safe zone */
-.cap { position: absolute; left: 130px; width: 650px; top: 1070px; height: 170px; display: flex; justify-content: center; align-items: flex-start; text-align: center; }
-.cap span { display: inline-block; font-size: 96px; line-height: 1; color: #fff; -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill;
-  transform: rotate(-2deg); filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
-.cap em { font-style: normal; color: #ffd65c; } .cap.left { justify-content: flex-start; }
-/* handwritten notes on washi tape */
-.note { position: absolute; top: 450px; display: flex; align-items: center; gap: 14px; }
-.note.tl, .note.bl { left: 132px; } .note.bl { top: 1040px; } .note.br { right: 300px; top: 1110px; flex-direction: row-reverse; } .note.tr { right: 205px; flex-direction: row-reverse; }
-.note .tape { position: relative; padding: 10px 34px 16px; font-family: "Hand"; font-weight: 700; font-size: 68px; line-height: 1; color: var(--ink); white-space: nowrap; isolation: isolate; }
-.note .tape::before { content: ""; position: absolute; inset: 0; background: var(--tape); z-index: -1;
-  clip-path: polygon(0 6%, 3% 0, 6% 8%, 9% 1%, 12% 7%, 100% 3%, 97% 10%, 100% 18%, 98% 30%, 100% 42%, 97% 56%, 100% 70%, 98% 84%, 100% 96%, 96% 100%, 90% 94%, 4% 100%, 0 92%, 3% 80%, 0 66%, 2% 50%, 0 36%, 3% 22%);
-  box-shadow: 0 6px 14px rgba(0,0,0,.25); }
-#n2 .tape::before { background: var(--tape2); } #n3 .tape::before { background: var(--tape3); } #n5 .tape::before { background: var(--tape2); }
-.note.tl .tape, .note.bl .tape { transform: rotate(-4deg); } .note.tr .tape, .note.br .tape { transform: rotate(3deg); }
-.doodle { width: 92px; height: 92px; }
-.doodle svg, .spark svg, .pol-doodle svg { width: 100%; height: 100%; overflow: visible; }
-.doodle svg *, .pol-doodle svg * { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 3px 0 rgba(31,42,68,.85)); }
-.spark { position: absolute; width: 74px; height: 74px; }
-.spark svg path { fill: #ffd65c; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
-/* polaroid end card */
-#end { position: absolute; inset: 0; }
-#pol { position: absolute; left: 150px; top: 300px; width: 620px; padding: 28px 28px 0; background: var(--paper);
-  box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 2px 0 rgba(0,0,0,.08); transform-origin: 50% 40%; }
-#pol .ph { width: 564px; height: 650px; overflow: hidden; background: #222; }
-#pol .ph img { width: 564px; height: 1003px; object-fit: cover; margin-top: -40px; display: block; filter: sepia(.12) saturate(1.05); }
-#pol .txt { height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-#pol .name { font-size: 92px; line-height: 1; color: var(--ink); }
-#pol .name b { font-weight: 400; color: #e8553f; }
-#pol .d { font-family: "VCR"; font-size: 40px; color: #8a7d68; letter-spacing: .1em; margin-top: 4px; }
-#pol .tp { position: absolute; top: -26px; width: 210px; height: 60px; background: var(--tape); box-shadow: 0 3px 6px rgba(0,0,0,.15); }
-#pol .tp.a { left: -40px; transform: rotate(-32deg); } #pol .tp.b { right: -40px; transform: rotate(30deg); background: var(--tape3); }
-.pol-doodle { position: absolute; width: 110px; height: 110px; }
+  background: radial-gradient(ellipse 90% 75% at 50% 48%, rgba(0,0,0,0) 62%, rgba(20,10,0,.30) 100%); }
+#dip { position: absolute; inset: 0; background: #fff4e2; opacity: 0; pointer-events: none; }
+#endimg { position: absolute; inset: 0; will-change: transform; }
+#endimg img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+/* captions: plain white handwriting with a soft shadow, inside the TikTok/IG/Shorts safe area */
+.cap { position: absolute; left: 130px; width: 650px; top: 1080px; height: 150px; display: flex; justify-content: center; align-items: flex-start; text-align: center; }
+.cap span { display: inline-block; font-size: 104px; line-height: 1; color: #fff; white-space: nowrap;
+  -webkit-text-stroke: 7px rgba(40,22,10,.85); paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#c4, #c5 { justify-content: flex-start; }
+#name { position: absolute; left: 130px; width: 650px; top: 1110px; display: flex; justify-content: flex-start; }
+#name span { font-size: 116px; line-height: 1; color: #fff; -webkit-text-stroke: 7px rgba(40,22,10,.85); paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#name b { font-weight: 700; color: #ff9c86; }
 </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="43.6" data-width="1080" data-height="1920" data-fps="30">
-      <div id="vwrap"><div id="punch"><video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="43.6" muted playsinline></video></div></div><div id="vig"></div>
-      <div id="hud" class="clip" data-start="0" data-duration="38.4"><div class="play">PLAY<i></i></div><div class="date">DEC 16 2026</div></div>
-      <div class="bub l clip" id="b1" data-start="1.15" data-duration="0.9"><div class="in"><svg class="shape" viewBox="0 0 100 60" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M8 3 C30 0 70 0 92 3 C99 4 100 10 99 24 C98 38 97 44 90 46 L60 47 L50 59 L46 47 L10 46 C3 45 1 40 1 25 C1 10 2 4 8 3Z"/></svg><span>Hi mommy!</span></div></div>
-      <div class="bub r clip" id="b2" data-start="2.1" data-duration="1.05"><div class="in"><svg class="shape" viewBox="0 0 100 60" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M8 3 C30 0 70 0 92 3 C99 4 100 10 99 24 C98 38 97 44 90 46 L60 47 L50 59 L46 47 L10 46 C3 45 1 40 1 25 C1 10 2 4 8 3Z"/></svg><span>Hi daddy!</span></div></div>
-      <div class="bub l clip" id="b3" data-start="3.85" data-duration="0.9"><div class="in"><svg class="shape" viewBox="0 0 100 60" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M8 3 C30 0 70 0 92 3 C99 4 100 10 99 24 C98 38 97 44 90 46 L60 47 L50 59 L46 47 L10 46 C3 45 1 40 1 25 C1 10 2 4 8 3Z"/></svg><span>Hi mommy!</span></div></div>
-      <div class="bub r clip" id="b4" data-start="4.8" data-duration="0.85"><div class="in"><svg class="shape" viewBox="0 0 100 60" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M8 3 C30 0 70 0 92 3 C99 4 100 10 99 24 C98 38 97 44 90 46 L60 47 L50 59 L46 47 L10 46 C3 45 1 40 1 25 C1 10 2 4 8 3Z"/></svg><span>Hi daddy!</span></div></div>
-      <div class="cap left clip" id="c0" data-start="6.0" data-duration="1.1"><span>Dia nak buat</span></div>
-      <div class="cap left clip" id="c1" data-start="7.1" data-duration="1.05"><span><em>K-walk</em> lagi!</span></div>
-      <div class="note tl clip" id="n1" data-start="7.95" data-duration="2.75"><div class="tape">concert day</div><div class="doodle"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="14"/><path d="M40 8v12M40 60v12M8 40h12M60 40h12M17 17l8 8M55 55l8 8M63 17l-8 8M25 55l-8 8"/></svg></div></div>
-      <div class="note br clip" id="n2" data-start="10.95" data-duration="2.25"><div class="tape">best hug ever</div><div class="doodle"><svg viewBox="0 0 80 72"><path d="M40 66C18 50 6 38 6 23 6 12 15 5 25 5c7 0 12 4 15 10 3-6 8-10 15-10 10 0 19 7 19 18 0 15-12 27-34 43z"/></svg></div></div>
-      <div class="note tl clip" id="n3" data-start="13.45" data-duration="2.75"><div class="tape">mommy mode: on</div><div class="doodle"><svg viewBox="0 0 80 60"><rect x="6" y="12" width="50" height="38" rx="7"/><path d="M56 26l18-10v30l-18-10z"/><circle cx="20" cy="24" r="4"/></svg></div></div>
-      <div class="note bl clip" id="n4" data-start="16.45" data-duration="3.35"><div class="tape">graduation day</div><div class="doodle"><svg viewBox="0 0 90 70"><path d="M45 8L5 26l40 18 40-18z"/><path d="M22 34v16c8 8 38 8 46 0V34"/><path d="M80 28v22"/><circle cx="80" cy="53" r="3"/></svg></div></div>
-      <div class="note bl clip" id="n5" data-start="22.85" data-duration="4.25"><div class="tape">daddy on duty</div><div class="doodle"><svg viewBox="0 0 84 64"><path d="M8 18h16l6-9h24l6 9h16v38H8z"/><circle cx="42" cy="36" r="12"/><circle cx="68" cy="27" r="2"/></svg></div></div>
-      <div class="spark clip" id="sp00" data-start="20.9" data-duration="1.6" style="left:150px;top:760px;transform:rotate(-10deg)"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div>
-      <div class="spark clip" id="sp01" data-start="21.02" data-duration="1.6" style="left:840px;top:640px;transform:rotate(14deg)"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div>
-      <div class="spark clip" id="sp02" data-start="21.14" data-duration="1.6" style="left:880px;top:1060px;transform:rotate(-6deg)"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div>
-      <div class="spark clip" id="sp10" data-start="36.4" data-duration="1.6" style="left:170px;top:600px;transform:rotate(12deg)"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div>
-      <div class="spark clip" id="sp11" data-start="36.52" data-duration="1.6" style="left:860px;top:720px;transform:rotate(-14deg)"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div>
-      <div class="spark clip" id="sp12" data-start="36.64" data-duration="1.6" style="left:520px;top:520px;transform:rotate(4deg)"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div>
-      <div id="end" class="clip" data-start="38.4" data-duration="5.2"><div id="pol"><span class="tp a"></span><span class="tp b"></span><div class="ph"><img src="assets/freeze.png"></div><div class="txt"><div class="name">Benjamin <b>&#9825;</b></div><div class="d">16 . 12 . 2026</div></div></div><div class="pol-doodle" id="pd1" style="left:70px;top:230px"><svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z"/></svg></div><div class="pol-doodle" id="pd2" style="left:800px;top:1060px"><svg viewBox="0 0 80 72"><path d="M40 66C18 50 6 38 6 23 6 12 15 5 25 5c7 0 12 4 15 10 3-6 8-10 15-10 10 0 19 7 19 18 0 15-12 27-34 43z"/></svg></div></div>
-      <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="43.6" data-volume="1"></audio>
-      <audio id="sfx0" src="assets/sfx/n_tick.wav" data-start="0" data-duration="0.05" data-volume="0.18"></audio>
-      <audio id="sfx1" src="assets/sfx/n_pop.wav" data-start="1.15" data-duration="0.11" data-volume="0.2"></audio>
-      <audio id="sfx2" src="assets/sfx/n_pop.wav" data-start="2.1" data-duration="0.11" data-volume="0.2"></audio>
-      <audio id="sfx3" src="assets/sfx/n_pop.wav" data-start="3.85" data-duration="0.11" data-volume="0.2"></audio>
-      <audio id="sfx4" src="assets/sfx/n_pop.wav" data-start="4.8" data-duration="0.11" data-volume="0.2"></audio>
-      <audio id="sfx5" src="assets/sfx/paper.wav" data-start="7.9" data-duration="0.32" data-volume="0.22"></audio>
-      <audio id="sfx6" src="assets/sfx/paper.wav" data-start="10.9" data-duration="0.32" data-volume="0.22"></audio>
-      <audio id="sfx7" src="assets/sfx/paper.wav" data-start="13.4" data-duration="0.32" data-volume="0.22"></audio>
-      <audio id="sfx8" src="assets/sfx/paper.wav" data-start="16.4" data-duration="0.32" data-volume="0.22"></audio>
-      <audio id="sfx9" src="assets/sfx/paper.wav" data-start="22.8" data-duration="0.32" data-volume="0.22"></audio>
-      <audio id="sfx10" src="assets/sfx/scribble.wav" data-start="8.3" data-duration="0.45" data-volume="0.12"></audio>
-      <audio id="sfx11" src="assets/sfx/scribble.wav" data-start="11.3" data-duration="0.45" data-volume="0.12"></audio>
-      <audio id="sfx12" src="assets/sfx/scribble.wav" data-start="13.8" data-duration="0.45" data-volume="0.12"></audio>
-      <audio id="sfx13" src="assets/sfx/scribble.wav" data-start="16.8" data-duration="0.45" data-volume="0.12"></audio>
-      <audio id="sfx14" src="assets/sfx/scribble.wav" data-start="23.2" data-duration="0.45" data-volume="0.12"></audio>
-      <audio id="sfx15" src="assets/sfx/shutter.wav" data-start="17.4" data-duration="0.22" data-volume="0.3"></audio>
-      <audio id="sfx16" src="assets/sfx/shutter.wav" data-start="23.8" data-duration="0.22" data-volume="0.3"></audio>
-      <audio id="sfx17" src="assets/sfx/shutter.wav" data-start="27.2" data-duration="0.22" data-volume="0.3"></audio>
-      <audio id="sfx18" src="assets/sfx/shutter.wav" data-start="36.4" data-duration="0.22" data-volume="0.3"></audio>
-      <audio id="sfx19" src="assets/sfx/n_shimmer.wav" data-start="20.9" data-duration="0.96" data-volume="0.12"></audio>
-      <audio id="sfx20" src="assets/sfx/n_shimmer.wav" data-start="36.4" data-duration="0.96" data-volume="0.12"></audio>
-      <audio id="sfx21" src="assets/sfx/n_whoosh.wav" data-start="38.3" data-duration="0.45" data-volume="0.25"></audio>
-      <audio id="sfx22" src="assets/sfx/shutter.wav" data-start="38.45" data-duration="0.22" data-volume="0.32"></audio>
-      <audio id="sfx23" src="assets/sfx/paper.wav" data-start="38.95" data-duration="0.32" data-volume="0.2"></audio>
-      <audio id="sfx24" src="assets/sfx/scribble.wav" data-start="39.4" data-duration="0.45" data-volume="0.14"></audio>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.3" data-width="1080" data-height="1920" data-fps="30">
+      <div id="vwrap"><div id="punch"><video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="43.3" muted playsinline></video></div></div>
+      <div id="endimg" class="clip" data-start="38.1" data-duration="5.2"><img src="assets/freeze.png"></div>
+      <div id="vig"></div>
+      <div id="dip" class="clip" data-start="0" data-duration="43.3"></div>
+      <div class="cap clip" id="c0" data-start="1.15" data-duration="0.93"><span>Hi mommy!</span></div>
+      <div class="cap clip" id="c1" data-start="2.08" data-duration="1.42"><span>Hi daddy!</span></div>
+      <div class="cap clip" id="c2" data-start="3.82" data-duration="0.96"><span>Hi mommy!</span></div>
+      <div class="cap clip" id="c3" data-start="4.78" data-duration="1.12"><span>Hi daddy!</span></div>
+      <div class="cap clip" id="c4" data-start="6.0" data-duration="1.1"><span>Dia nak buat</span></div>
+      <div class="cap clip" id="c5" data-start="7.1" data-duration="1.05"><span>K-walk lagi!</span></div>
+      <div id="name" class="clip" data-start="39.0" data-duration="4.3"><span>Benjamin <b>&#9825;</b></span></div>
+      <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="43.3" data-volume="1"></audio>
+      <audio id="sfx0" src="assets/sfx/n_pop.wav" data-start="1.15" data-duration="0.11" data-volume="0.16"></audio>
+      <audio id="sfx1" src="assets/sfx/n_pop.wav" data-start="2.08" data-duration="0.11" data-volume="0.16"></audio>
+      <audio id="sfx2" src="assets/sfx/n_pop.wav" data-start="3.82" data-duration="0.11" data-volume="0.16"></audio>
+      <audio id="sfx3" src="assets/sfx/n_pop.wav" data-start="4.78" data-duration="0.11" data-volume="0.16"></audio>
+      <audio id="sfx4" src="assets/sfx/shutter.wav" data-start="16.8" data-duration="0.22" data-volume="0.28"></audio>
+      <audio id="sfx5" src="assets/sfx/shutter.wav" data-start="23.5" data-duration="0.22" data-volume="0.28"></audio>
+      <audio id="sfx6" src="assets/sfx/shutter.wav" data-start="26.9" data-duration="0.22" data-volume="0.28"></audio>
+      <audio id="sfx7" src="assets/sfx/shutter.wav" data-start="36.1" data-duration="0.22" data-volume="0.28"></audio>
+      <audio id="sfx8" src="assets/sfx/n_whoosh.wav" data-start="7.6" data-duration="0.45" data-volume="0.14"></audio>
+      <audio id="sfx9" src="assets/sfx/n_whoosh.wav" data-start="16.1" data-duration="0.45" data-volume="0.14"></audio>
+      <audio id="sfx10" src="assets/sfx/shutter.wav" data-start="38.1" data-duration="0.22" data-volume="0.32"></audio>
+      <audio id="sfx11" src="assets/sfx/n_shimmer.wav" data-start="38.95" data-duration="0.96" data-volume="0.12"></audio>
     </div>
     <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-for (const s of [{"t0": 0, "t1": 3.1, "z": [1.0, 1.05], "p": null}, {"t0": 3.1, "t1": 5.6, "z": [1.0, 1.05], "p": 3.85}, {"t0": 5.6, "t1": 7.8, "z": [1.0, 1.05], "p": null}, {"t0": 7.8, "t1": 10.8, "z": [1.0, 1.05], "p": null}, {"t0": 10.8, "t1": 13.3, "z": [1.0, 1.05], "p": null}, {"t0": 13.3, "t1": 16.3, "z": [1.0, 1.05], "p": null}, {"t0": 16.3, "t1": 18.9, "z": [1.0, 1.05], "p": null}, {"t0": 18.9, "t1": 22.7, "z": [1.0, 1.05], "p": 20.9}, {"t0": 22.7, "t1": 26.1, "z": [1.0, 1.05], "p": null}, {"t0": 26.1, "t1": 28.9, "z": [1.0, 1.05], "p": null}, {"t0": 28.9, "t1": 31.4333, "z": [1.0, 1.05], "p": null}, {"t0": 31.4333, "t1": 34.3, "z": [1.0, 1.05], "p": null}, {"t0": 34.3, "t1": 38.4, "z": [1.0, 1.05], "p": 36.4}]) {
+tl.set("#dip", { opacity: 0 }, 0);
+for (const s of [{"t0": 0, "t1": 3.1, "z": [1.0, 1.05], "p": null}, {"t0": 3.1, "t1": 5.6, "z": [1.0, 1.05], "p": 3.82}, {"t0": 5.6, "t1": 7.8, "z": [1.0, 1.05], "p": null}, {"t0": 7.8, "t1": 10.8, "z": [1.0, 1.05], "p": null}, {"t0": 10.8, "t1": 13.3, "z": [1.0, 1.05], "p": null}, {"t0": 13.3, "t1": 16.3, "z": [1.0, 1.05], "p": null}, {"t0": 16.3, "t1": 18.6, "z": [1.0, 1.05], "p": null}, {"t0": 18.6, "t1": 22.4, "z": [1.0, 1.05], "p": 20.6}, {"t0": 22.4, "t1": 25.8, "z": [1.0, 1.05], "p": null}, {"t0": 25.8, "t1": 28.6, "z": [1.0, 1.05], "p": null}, {"t0": 28.6, "t1": 31.1333, "z": [1.0, 1.05], "p": null}, {"t0": 31.1333, "t1": 34.0, "z": [1.0, 1.05], "p": null}, {"t0": 34.0, "t1": 38.1, "z": [1.0, 1.05], "p": 36.1}]) {
   tl.set("#vwrap", { scale: s.z[0], transformOrigin: "50% 45%" }, s.t0);
   tl.to("#vwrap", { scale: s.z[1], ease: "none", duration: s.t1 - s.t0 }, s.t0);
   if (s.p) { tl.set("#punch", { scale: 1.15, transformOrigin: "50% 45%" }, s.p); tl.set("#punch", { scale: 1 }, s.t1); }
 }
-// camcorder stamp: PLAY blinks once at the start
-tl.fromTo("#hud", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.0);
-tl.to("#hud .play", { opacity: 0, duration: 0.01, repeat: 5, yoyo: true, repeatDelay: 0.22 }, 0.25);
-// speech bubbles: pop with a wobble
-for (const id of ["b1", "b2", "b3", "b4"]) {
-  const t = parseFloat(document.getElementById(id).dataset.start);
-  tl.fromTo("#" + id + " .in", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)" }, t);
-  tl.to("#" + id + " span", { rotation: 2.5, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, t + 0.2);
-}
-for (const id of ["c0", "c1"]) {
-  const t = parseFloat(document.getElementById(id).dataset.start);
-  tl.fromTo("#" + id + " span", { y: 26, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, t);
-}
-// notes: tape slaps on, doodle draws itself, then lifts away
-for (const n of [{"id": "n1", "t0": 7.95, "t1": 10.700000000000001}, {"id": "n2", "t0": 10.950000000000001, "t1": 13.200000000000001}, {"id": "n3", "t0": 13.450000000000001, "t1": 16.2}, {"id": "n4", "t0": 16.45, "t1": 19.799999999999997}, {"id": "n5", "t0": 22.849999999999998, "t1": 27.1}]) {
-  const tape = "#" + n.id + " .tape", d = "#" + n.id + " .doodle svg *";
-  tl.fromTo(tape, { scale: 1.35, opacity: 0, y: -30 }, { scale: 1, opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, n.t0);
-  tl.fromTo(d, { strokeDasharray: 400, strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut", stagger: 0.08 }, n.t0 + 0.3);
-  tl.to("#" + n.id + " .doodle", { rotation: 8, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, n.t0 + 0.9);
-  tl.to("#" + n.id, { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, n.t1 - 0.2);
-}
-for (const el of document.querySelectorAll(".spark")) {
+for (const el of document.querySelectorAll(".cap")) {
   const t = parseFloat(el.dataset.start);
-  tl.fromTo(el, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, t);
-  tl.to(el, { scale: 0, opacity: 0, duration: 0.25, ease: "power2.in" }, t + 1.3);
+  tl.fromTo(el.querySelector("span"), { y: 18, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.15, ease: "back.out(2)" }, t);
 }
-// polaroid end card: flash, drop in with a tilt, settle; doodles draw on
-const E = 38.4;
-tl.fromTo("#pol", { y: -1400, rotation: 14 }, { y: 0, rotation: -4, duration: 0.7, ease: "back.out(1.1)" }, E + 0.1);
-tl.fromTo("#pol .ph img", { filter: "brightness(2.4) sepia(.12)" }, { filter: "brightness(1) sepia(.12)", duration: 0.9, ease: "power2.out" }, E + 0.3);
-tl.fromTo("#pol .txt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, E + 1.0);
-tl.fromTo(".pol-doodle svg *", { strokeDasharray: 400, strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.7, stagger: 0.2 }, E + 1.2);
-tl.to("#pol", { rotation: -2.5, scale: 1.02, duration: 4.2, ease: "sine.inOut" }, E + 0.9);
+for (const c of [7.8, 16.3]) {
+  tl.fromTo("#dip", { opacity: 0 }, { opacity: 0.85, duration: 0.18, ease: "power1.in", immediateRender: false }, c - 0.18);
+  tl.to("#dip", { opacity: 0, duration: 0.35, ease: "power1.out" }, c);
+}
+// closing freeze frame: camera flash, slow push, name fades in, gentle fade at the very end
+const E = 38.1;
+tl.fromTo("#dip", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, E);
+tl.fromTo("#endimg", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.08, duration: 5.2, ease: "none" }, E);
+tl.fromTo("#name span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, E + 0.9);
+tl.to("#dip", { opacity: 0.9, duration: 0.9, ease: "power1.in" }, 43.3 - 0.9);
 window.__timelines["main"] = tl;
 tl.seek(0);
 </script>
