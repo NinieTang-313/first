@@ -17,7 +17,9 @@ for i, sh in enumerate(shots):
     out = f"{OUT}/seg/{sh['id']}.mp4"
     lst.append(f"file '{os.path.abspath(out)}'")
     sh["t0"] = round(t, 4); t += n / FPS; sh["t1"] = round(t, 4)
-    if os.path.exists(out) and sh["id"] not in only: continue   # reuse cut shots; ONLY=id,id forces a re-cut
+    sig = json.dumps({k: v for k, v in sh.items() if k not in ("t0", "t1", "audio", "sec")}, sort_keys=True)
+    if os.path.exists(out) and sh["id"] not in only and os.path.exists(out + ".sig") and open(out + ".sig").read() == sig:
+        continue   # reuse a cut shot whose parameters are unchanged; ONLY=id,id forces a re-cut
     if "img" in sh:
         src = f"{S}/src/{sh['img']}"
         if sh.get("fit") == "contain":   # whole photo, on a blurred copy of itself
@@ -38,6 +40,7 @@ for i, sh in enumerate(shots):
         vf += sh.get("fix", [])
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh["in"]), "-i", src, "-vf", ",".join(vf), "-frames:v", str(n)]
     subprocess.run(cmd + enc(out), check=True)
+    open(out + ".sig", "w").write(sig)
     print(f"{i:02d} {sh['id']:8s} {sh['t0']:7.2f}-{sh['t1']:7.2f}", flush=True)
 json.dump(shots, open(f"{OUT}/shots_timed.json", "w"), indent=1)
 open(f"{OUT}/seg/list.txt", "w").write("\n".join(lst) + "\n")
@@ -56,3 +59,33 @@ for name, p in PANELS.items():
                     "-frames:v", str(round(p["dur"] * FPS))] + enc(f"{OUT}/panel_{name}.mp4"), check=True)
     print("panel", name, flush=True)
 print("total", round(t, 2), "s")
+
+# ---- speaker soundbites: one 48 kHz track aligned to the b-roll, silence where Ninie's VO goes ----
+SR = 48000
+os.makedirs(f"{OUT}/aud", exist_ok=True)
+alst = []
+def loudness(path):
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    vals = [l.split("I:")[1].split("LUFS")[0] for l in r.splitlines() if l.strip().startswith("I:")]
+    return float(vals[-1])
+for sh in shots:
+    n = round(sh["dur"] * FPS) * (SR // FPS)          # exact samples for the shot's frames
+    out = f"{OUT}/aud/{sh['id']}.wav"
+    if "audio" in sh:
+        a = sh["audio"]; raw = f"{OUT}/aud/{sh['id']}_raw.wav"
+        clean = ["highpass=f=90", "lowpass=f=10000", "afftdn=nf=-30:tn=1", "acompressor=threshold=-24dB:ratio=2.5:attack=8:release=120"]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a["in"]), "-i", f"{S}/src/{a['clip']}.mp4", "-vn", "-ac", "1", "-ar", str(SR),
+                        "-af", ",".join(clean), "-t", str(sh["dur"] + 0.5), raw], check=True)
+        gain = -18.0 - loudness(raw)
+        d = n / SR
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+                        f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false,atrim=end_sample={n},apad=whole_len={n},"
+                        f"afade=t=in:d=0.06,afade=t=out:st={d - 0.08:.3f}:d=0.08", "-ac", "2", "-c:a", "pcm_s16le", out], check=True)
+        print("audio", sh["id"], f"gain {gain:+.1f} dB", flush=True)
+    else:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo", "-af", f"atrim=end_sample={n}",
+                        "-c:a", "pcm_s16le", out], check=True)
+    alst.append(f"file '{os.path.abspath(out)}'")
+open(f"{OUT}/aud/list.txt", "w").write("\n".join(alst) + "\n")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/aud/list.txt", "-c", "copy", f"{OUT}/speakers.wav"], check=True)
+print("speakers.wav", round(sum(round(s["dur"] * FPS) for s in shots) / FPS, 3), "s")

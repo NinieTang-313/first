@@ -36,24 +36,56 @@ for fam, pkg, w, st in FONTFILES:
 # kind: chapter (small label + script/serif title), quote, lower (name tag), end
 def at(shot, off): return round(SH[shot]["t0"] + off, 3)
 CARDS = [
-  dict(kind="chapter", t0=at("enter", 3.9), t1=at("enter", 6.9), pos="top", label="from scalp to soul", title="a safe space<br>for women"),
-  dict(kind="quote",   t0=at("chairs", 0.5), t1=at("chairs", 4.6), pos="bottom", title="dear tired me,", sub="this one's for you."),
-  dict(kind="chapter", t0=at("host", 0.3),   t1=at("host", 3.2),   pos="top", label="community talk", title="the talk"),
-  dict(kind="quote",   t0=at("host", 3.4),   t1=at("host", 5.9),   pos="top", title="“we take things<br>for granted.”", sub="kita tak really take care of ourselves"),
+  dict(kind="chapter", t0=at("spa", 3.0),    t1=at("spa", 6.5),    pos="bottom", label="SiiKat Natural Head Spa", title="a safe space<br>for women"),
+  dict(kind="quote",   t0=at("neon", 0.3),   t1=at("neon", 3.4),   pos="bottom", title="dear tired me,", sub="this one's for you."),
+  dict(kind="chapter", t0=at("host", 0.3),   t1=at("host", 3.4),   pos="top", label="community talk", title="the talk"),
   dict(kind="chapter", t0=at("lineup", 0.3), t1=at("lineup", 4.4), pos="top", label="glow from within", title="inside, outside<br>&amp; the soul"),
-  dict(kind="lower",   t0=at("dr1", 0.5),    t1=at("dr1", 4.6),    name="Dr. Fatin Nabilah", role="Annahoo Clinic"),
-  dict(kind="lower",   t0=at("prisca", 0.5), t1=at("prisca", 4.7), name="Prisca", role="sound healer · NLP practitioner · author"),
-  dict(kind="quote",   t0=at("prisca2", 0.3),t1=at("prisca2", 3.8), pos="top", title="self-love is<br>a pillar of healing."),
-  dict(kind="chapter", t0=at("nutri", 0.4),  t1=at("nutri", 4.7),  pos="top", label="nutrition · collagen · energy", title="glow starts<br>inside"),
-  dict(kind="chapter", t0=at("drink", 0.4),  t1=at("drink", 5.4),  pos="top", label="a little treat", title="pink pick-me-up"),
-  dict(kind="chapter", t0=at("broch", 0.4),  t1=at("broch", 6.0),  pos="top", label="13 steps · 1.5 hours", title="Signature<br>Ratu Headspa"),
-  dict(kind="chapter", t0=at("broch2", 0.3), t1=at("broch2", 4.2), pos="low", label="scalp scrub · massage · steam", title="slow down"),
+  dict(kind="lower",   t0=at("dr", 0.1),     t1=at("dr", 2.95),    name="Dr. Fatin Nabilah", role="Annahoo Clinic"),
+  dict(kind="lower",   t0=at("prisca", 0.3), t1=at("priscaSB", 2.6), name="Prisca", role="sound healer · NLP practitioner · author"),
+  dict(kind="chapter", t0=at("drink", 0.4),  t1=at("drink", 4.4),  pos="top", label="a little treat", title="pink pick-me-up"),
+  dict(kind="chapter", t0=at("ratu", 0.4),   t1=at("ratu", 5.6),   pos="top", label="13 steps · 1.5 hours", title="Signature<br>Ratu Headspa"),
   dict(kind="chapter", t0=at("scan1", 0.4),  t1=at("scan1", 4.6),  pos="top", label="scalp scan", title="your scalp<br>tells your story"),
   dict(kind="chapter", t0=at("bag", 0.3),    t1=at("bag", 3.4),    pos="top", label="goodie bag", title="a little something<br>to take home"),
   dict(kind="end",     t0=at("endbg", 0.3),  t1=DUR),
 ]
+# subtitles for the speakers' own voices: (shot, start, end in the source clip's time, text); Whisper's
+# word times, text corrected by ear-context (e.g. "kalau tak sikit" -> "kalau dekat SiiKat", "baby head" -> "baby hair")
+CAPS_SRC = [
+  ("host", 0.42, 2.54, "kerana kita take things for granted,"),
+  ("host", 2.90, 6.80, "kita tak really take care of ourselves."),
+  ("host2", 7.04, 8.68, "So, kalau dekat SiiKat,"),
+  ("host2", 9.14, 13.68, "scalp care is the most yang kita highlight sebenarnya."),
+  ("dr", 2.00, 3.16, "I'm Dr. Fatin."),
+  ("dr", 3.30, 4.70, "Dr. Fatin Nabilah."),
+  ("priscaSB", 34.57, 37.55, "So one of my pillars,"),
+  ("priscaSB", 38.61, 41.30, "I would say, of healing, is self-love."),
+  ("nutri", 11.44, 12.62, "When we are aging,"),
+  ("nutri", 13.60, 16.99, "one of the things our body don't have capacity"),
+  ("nutri", 16.99, 19.49, "is producing enough collagen to your body."),
+  ("nutri", 19.85, 21.95, "That's why we can see the wrinkles coming out,"),
+  ("nutri", 22.37, 22.95, "the hair loss."),
+  ("drinkSB", 2.03, 3.95, "So, let's enjoy the drink first."),
+  ("ratu", 7.76, 9.10, "Ni kita punya step."),
+  ("ratu", 9.52, 10.30, "Ya Allah, seriously?"),
+  ("ratu", 10.86, 12.64, "Kita ada 13 step."),
+  ("ratu", 13.08, 15.46, "So, first kita akan buat scalp scan dulu,"),
+  ("ratu", 15.68, 19.20, "untuk tengok you punya scalp condition lah."),
+  ("scanA", 50.16, 54.78, "Banyak baby hair, banyak baby hair."),
+  ("scanA", 54.89, 55.95, "Healthy follicle."),
+  ("scanB", 214.19, 215.93, "Sebab follicle tu ada."),
+  ("scanB", 215.93, 217.50, "Tapi kalau kita tak rawat,"),
+  ("scanB", 217.50, 221.60, "itu yang jadi botak tu."),
+  ("scanC", 225.18, 227.64, "Tapi benda tu sebenarnya masih boleh dirawat."),
+  ("scanC", 227.64, 229.45, "Just do the treatment."),
+]
+CAPS = []
+for sid, s, e, txt in CAPS_SRC:
+    sh = SH[sid]; off = sh["t0"] - sh["audio"]["in"]
+    CAPS.append(dict(t0=round(max(sh["t0"], s + off - 0.05), 3), t1=round(min(sh["t1"], e + off + 0.25), 3), text=txt))
+for i in range(len(CAPS) - 1):   # never overlap the next line
+    CAPS[i]["t1"] = min(CAPS[i]["t1"], CAPS[i + 1]["t0"])
 # soft cream dip on the cuts between chapters
-DIPS = [SH[k]["t0"] for k in ("host", "drink", "broch", "scan1", "neonw", "endbg")]
+DIPS = [SH[k]["t0"] for k in ("host", "drinkSB", "ratu", "scan1", "bag", "endbg")]
 
 def card_html(i, c):
     k = c["kind"]
@@ -87,11 +119,14 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .card.top { top: 230px; } .card.low { top: 1180px; } .card.bottom { top: 1380px; }
 #midveil { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 60% 22% at 50% 50%, rgba(38,24,14,.55), rgba(38,24,14,0)); }
 .card .in { display: flex; flex-direction: column; align-items: center; }
-.card.lower { top: 1330px; left: 80px; width: 820px; justify-content: flex-start; text-align: left; }
+.card.lower { top: 1150px; left: 80px; width: 820px; justify-content: flex-start; text-align: left; }
 .card.lower .in { flex-direction: row; align-items: stretch; gap: 22px; }
 .card.end { top: 0; left: 0; width: 1080px; height: 1920px; align-items: center; }
 .card.end .in { gap: 6px; }
 .card .rule { display: block; width: 180px; height: 2px; margin: 26px 0 22px; background: var(--accent); }
+/* speaker subtitles: inside the TikTok/IG safe zone, under the name tags */
+.cap { position: absolute; left: 100px; width: 880px; top: 1400px; display: flex; justify-content: center; text-align: center; pointer-events: none; }
+.cap span { display: inline-block; text-wrap: balance; }
 #ctitle { position: absolute; left: 0; width: 1080px; text-align: center; pointer-events: none; }
 .card.end .label { white-space: nowrap; }
 #chead, #cfoot { position: absolute; left: 0; width: 1080px; text-align: center; pointer-events: none; }
@@ -105,6 +140,10 @@ THEMES = {
 .card .in::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1;
   background: radial-gradient(closest-side, rgba(38,24,14,.46), rgba(38,24,14,.22) 55%, rgba(38,24,14,0)); }
 .card.end .in::before { inset: -120px -60px; }
+.cap span { position: relative; isolation: isolate; font-weight: 600; font-size: 54px; line-height: 1.12; color: var(--ink);
+  text-shadow: 0 2px 4px rgba(40,24,12,.7), 0 0 22px rgba(40,24,12,.55); }
+.cap span::before { content: ""; position: absolute; inset: -40px -70px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(38,24,14,.42), rgba(38,24,14,0)); }
 .title { font-family: 'Great Vibes', cursive; color: var(--ink); font-size: 120px; line-height: 1.02;
   text-shadow: 0 2px 4px rgba(60,35,15,.45), 0 0 30px rgba(60,35,15,.35); }
 .label { font-weight: 600; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px;
@@ -113,7 +152,7 @@ THEMES = {
 .quote .title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 84px; line-height: 1.05; }
 .lower .bar { width: 3px; background: var(--accent); box-shadow: 0 0 8px rgba(60,35,15,.4); }
 .lower .name { font-family: 'Great Vibes', cursive; font-size: 88px; line-height: 1; color: var(--ink); text-shadow: 0 2px 4px rgba(60,35,15,.5), 0 0 24px rgba(60,35,15,.4); }
-.lower .role { font-weight: 600; font-size: 28px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); margin-top: 8px; text-shadow: 0 1px 3px rgba(60,35,15,.7), 0 0 14px rgba(60,35,15,.5); }
+.lower .role { white-space: nowrap; font-weight: 600; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-top: 8px; text-shadow: 0 1px 3px rgba(60,35,15,.7), 0 0 14px rgba(60,35,15,.5); }
 .end .title { font-size: 136px; } .end .t2 { margin-top: -10px; }
 .end .label { font-size: 26px; letter-spacing: .2em; margin-top: 4px; } .end .label.small { font-size: 24px; opacity: .9; }
 #ctitle .title { font-size: 150px; } #ctitle .sub { font-size: 50px; letter-spacing: .02em; }
@@ -180,6 +219,9 @@ else:
 zoom_js = json.dumps([dict(t0=s["t0"], t1=s["t1"], z=s["zoom"], oy=s.get("oy", 50)) for s in shots if s["id"] != "door"])
 cards_js = json.dumps([dict(id=f"k{i}", t0=c["t0"], t1=c["t1"], kind=c["kind"]) for i, c in enumerate(CARDS)])
 cards = "\n".join("      " + card_html(i, c) for i, c in enumerate(CARDS))
+cards += "\n" + "\n".join(f'      <div class="cap clip" id="c{i}" data-start="{c["t0"]}" data-duration="{round(c["t1"]-c["t0"],3)}"><span>{html.escape(c["text"])}</span></div>'
+                          for i, c in enumerate(CAPS))
+caps_js = json.dumps([dict(id=f"c{i}", t0=c["t0"], t1=c["t1"]) for i, c in enumerate(CAPS)])
 
 doc = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
@@ -259,6 +301,11 @@ doc = f"""<!doctype html>
           tl.from("#" + c.id + " .in > *", {{ opacity: 0, y: 14, filter: "blur(4px)", duration: 0.7, ease: "power2.out", stagger: 0.16 }}, c.t0 + 0.05);
         }}
         if (c.t1 < {DUR} - 0.05) tl.to(el, {{ opacity: 0, y: -12, filter: "blur(4px)", duration: 0.4, ease: "power2.in" }}, c.t1 - 0.4);
+      }}
+      // ---- speaker subtitles -------------------------------------------------------------
+      for (const c of {caps_js}) {{
+        tl.fromTo("#" + c.id + " span", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, c.t0);
+        tl.to("#" + c.id + " span", {{ opacity: 0, duration: 0.12 }}, c.t1 - 0.12);
       }}
       // ---- theme decoration -------------------------------------------------------------
       if (document.querySelector("#frame")) {{
