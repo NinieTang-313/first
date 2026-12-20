@@ -1,9 +1,9 @@
 # The Hood Racquet Club · Sabtu malam — video pendek 9:16
 
-Status: **preview v3 "aesthetic" (film grade, crossfades, slow-mo, no text, no "Careful eh"), waiting for Ninie's approval** before the final render.
+Status: **preview v4 (aesthetic, no text, sound only from the court ball hits), waiting for Ninie's approval** before the final render.
 
 - Source: Google Drive folder (8 videos + 11 photos, 19 Dec 2026). Raw files are not in git.
-- Preview: `preview/thehood_preview_v3_aesthetic.mp4` (33.8 s). v1 (captions) and v2 (no text) kept for reference.
+- Preview: `preview/thehood_preview_v4_bunyicourt.mp4` (33.8 s). v1 (captions), v2 (no text), v3 (aesthetic, all ambience) kept for reference.
 - HyperFrames project: `hyperframes/` (index.html + `compositions/`: serve, group). No text on screen since v2..
 - Notes: `hyperframes/REVIEW.md`.
 
