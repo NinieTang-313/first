@@ -16,7 +16,7 @@ for raw, name in NAMES.items():
                     "-crf", "17", "-g", "15", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{HF}/assets/video/{name}.mp4"], check=True)
     print("video", name, flush=True)
-PH = {"IMG-20261219-WA0043": "group"} | {f"IMG_20261219_2018{19+i}": f"serve{i+1}" for i in range(7)}
+PH = {"IMG-20261219-WA0043": "group", "IMG_20261219_195015": "banner"} | {f"IMG_20261219_2018{19+i}": f"serve{i+1}" for i in range(7)}
 for raw, name in PH.items():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{RAW}/{raw}.jpg", "-vf", "scale=1440:-2:flags=lanczos," + WB,
                     "-q:v", "3", f"{HF}/assets/img/{name}.jpg"], check=True)

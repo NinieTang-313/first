@@ -1,7 +1,11 @@
-# REVIEW — The Hood · Sabtu malam (preview v4 "aesthetic", court sound only)
+# REVIEW — The Hood · Sabtu malam (preview v5, 44.86 s)
 
-9:16, 1080×1920, 30 fps, 33.76 s. Preview: `../preview/thehood_preview_v4_bunyicourt.mp4` (draft video, audio normalised).
+9:16, 1080×1920, 30 fps, 44.86 s. Preview: `../preview/thehood_preview_v5_panjang.mp4` (draft video, audio normalised).
 Built by `../scripts/gen_index_v3.py` (index.html) + `compositions/serve.html`, `compositions/group.html`.
+
+## v5 change (Ninie: "panjangkan sikit lagi")
+- 33.8 s → 44.9 s with 4 unused shots, same look and rules: walk past the café (walkin 4.0–7.2 s), the THE HOOD banner photo (IMG_20261219_195015) with a slow zoom, a wide rally (play 0.5–3.9 s, with its court sound), adik close-up (adik 2.5–5.9 s, muted).
+- Sound only in the court section: 20.88–32.99 s (measured); −15.2 LUFS, true peak −1.2 dBTP, no clipping (measured, not heard).
 
 ## v4 change (Ninie: "Sound semua mute ja kecuali yang ada dalam court pukul bola")
 - Every shot muted except the two rally shots (play.mp4) and the court audio under the 7-photo serve burst; all SFX removed. Sound runs 15.78–24.88 s only; silent before and after (measured).

@@ -11,12 +11,16 @@ SHOTS = [
  ("s2", "v", "sign.mp4",        0.7, 2.8, (1.08, 1.0), "50% 40%", None),
  ("s3", "v", "arrive_slow.mp4", 0.0, 2.86, (1.0, 1.07), "50% 45%", None),
  ("s4", "v", "mirror.mp4",      1.3, 2.7, (1.1, 1.0), "50% 30%", None),
- ("s5", "v", "walkin.mp4",      0.9, 2.9, (1.0, 1.07), "50% 50%", None),
+ ("s5", "v", "walkin.mp4",      0.9, 2.6, (1.0, 1.07), "50% 50%", None),
+ ("s5b", "v", "walkin.mp4",     4.0, 2.8, (1.07, 1.0), "50% 60%", None),
+ ("banner", "i", "banner.jpg",  0.0, 2.6, (1.0, 1.08), "50% 40%", None),
  ("s6", "v", "court.mp4",       0.1, 2.6, (1.07, 1.0), "50% 50%", None),
- ("s7", "v", "play.mp4",       11.0, 3.0, (1.0, 1.08), "42% 68%", 0.8),
+ ("s7a", "v", "play.mp4",       0.5, 3.0, (1.0, 1.08), "40% 60%", 0.8),
+ ("s7", "v", "play.mp4",       11.0, 3.0, (1.08, 1.0), "42% 68%", 0.8),
  ("serve", "c", "serve.html",   0.0, 2.94, None, None, None),
  ("s9", "v", "play.mp4",        7.4, 2.8, (1.0, 1.08), "30% 62%", 0.8),
  ("s10", "v", "adik_slow.mp4",  0.0, 2.86, (1.0, 1.12), "55% 33%", None),
+ ("s10b", "v", "adik.mp4",      2.5, 3.0, (1.06, 1.0), "48% 25%", None),
  ("group", "c", "group.html",   0.0, 3.0, None, None, None),
  ("s12", "v", "dance.mp4",      2.0, 3.4, (1.0, 1.06), "45% 35%", None),
 ]
@@ -33,6 +37,12 @@ for i, (sid, kind, src, ms, L, zoom, origin, vol) in enumerate(SHOTS):
         audio = f'data-has-audio="true" data-volume="{vol}" data-fade-in="{XF if i else 0.05}" data-fade-out="{0.3 if last else XF}"' if vol else 'muted'
         rows.append(f'''      <div class="shot" id="w-{sid}" style="z-index: {z}; transform-origin: {origin}">
         <video id="{sid}" class="clip" src="assets/video/{src}" data-start="{t:.2f}" data-duration="{dur:.2f}" data-media-start="{ms}" data-track-index="{i % 2}" {audio} data-color-grading={GQ}{GRADE}{GQ} playsinline></video>
+      </div>''')
+        js.append(f'      tl.fromTo("#w-{sid}", {{ scale: {zoom[0]} }}, {{ scale: {zoom[1]}, duration: {dur:.2f}, ease: "sine.inOut" }}, {t:.2f});')
+        target = f"#w-{sid}"
+    elif kind == "i":  # still photo with the same slow zoom and grade
+        rows.append(f'''      <div class="shot" id="w-{sid}" style="z-index: {z}; transform-origin: {origin}">
+        <img id="{sid}" class="clip" src="assets/img/{src}" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="{i % 2}" data-color-grading={GQ}{GRADE}{GQ} alt="" />
       </div>''')
         js.append(f'      tl.fromTo("#w-{sid}", {{ scale: {zoom[0]} }}, {{ scale: {zoom[1]}, duration: {dur:.2f}, ease: "sine.inOut" }}, {t:.2f});')
         target = f"#w-{sid}"
@@ -69,7 +79,7 @@ html = f'''<!doctype html>
       html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #efe8dc; }}
       #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
       .shot {{ position: absolute; inset: 0; will-change: transform, opacity; }}
-      .shot video {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }}
+      .shot video, .shot img {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }}
       #serve, #group {{ position: absolute; inset: 0; }}
       #flash {{ position: absolute; inset: 0; z-index: 50; background: #fff8ee; opacity: 0; pointer-events: none; }}
     </style>
