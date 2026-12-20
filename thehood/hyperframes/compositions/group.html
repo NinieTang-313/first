@@ -1,38 +1,35 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    #group-bg { position: absolute; inset: 0; background: #0e3b2d; }
+    #group-bg { position: absolute; inset: 0; background: #efe8dc; }
     #group-lines { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     #group-card {
-      position: absolute; left: 132px; top: 700px; width: 744px; padding: 14px 14px 56px; background: #fff; border-radius: 6px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      position: absolute; left: 132px; top: 700px; width: 744px; padding: 16px 16px 60px; background: #fffdf8; border-radius: 4px;
+      box-shadow: 0 24px 50px rgba(90, 70, 50, 0.22), 0 4px 10px rgba(90, 70, 50, 0.12);
     }
-    #group-photo { display: block; width: 716px; height: 403px; object-fit: cover; object-position: 50% 55%; }
+    #group-photo { display: block; width: 712px; height: 401px; object-fit: cover; object-position: 50% 55%; }
   </style>
-  <div id="root" data-composition-id="group" data-width="1080" data-height="1920">
-    <div id="group-scene" class="clip" data-start="0" data-duration="3.2">
-      <div id="group-bg"></div>
-      <!-- top-down pickleball court in thin lines -->
-      <svg id="group-lines" viewBox="0 0 1080 1920" aria-hidden="true">
-        <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6">
-          <rect x="150" y="120" width="780" height="1680" />
-          <line x1="540" y1="120" x2="540" y2="720" /><line x1="540" y1="1200" x2="540" y2="1800" />
-          <line x1="150" y1="720" x2="930" y2="720" /><line x1="150" y1="1200" x2="930" y2="1200" />
+  <div data-hf-id="hf-1ra6" id="root" data-composition-id="group" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-g9jj" id="group-scene" class="clip" data-start="0" data-duration="3.4">
+      <div data-hf-id="hf-7cla" id="group-bg"></div>
+      <!-- faint top-down court lines on cream paper -->
+      <svg data-hf-id="hf-xngi" id="group-lines" viewBox="0 0 1080 1920" aria-hidden="true">
+        <g data-hf-id="hf-zzsx" fill="none" stroke="rgba(140,115,90,0.16)" stroke-width="4">
+          <rect data-hf-id="hf-h0jb" x="150" y="120" width="780" height="1680" />
+          <line data-hf-id="hf-ozfm" x1="540" y1="120" x2="540" y2="720" /><line data-hf-id="hf-3cgc" x1="540" y1="1200" x2="540" y2="1800" />
+          <line data-hf-id="hf-l6so" x1="150" y1="720" x2="930" y2="720" /><line data-hf-id="hf-m5om" x1="150" y1="1200" x2="930" y2="1200" />
         </g>
-        <line x1="110" y1="960" x2="970" y2="960" stroke="rgba(216,242,62,0.5)" stroke-width="8" stroke-dasharray="4 14" />
       </svg>
-      <div id="group-card">
-        <img id="group-photo" src="assets/img/group.jpg" alt="" />
+      <div data-hf-id="hf-wkjt" id="group-card">
+        <img data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.72,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:-0.12,&quot;highlights&quot;:-0.1,&quot;shadows&quot;:0.16,&quot;whites&quot;:-0.04,&quot;blacks&quot;:0.08,&quot;temperature&quot;:0.13,&quot;tint&quot;:0,&quot;vibrance&quot;:-0.08,&quot;saturation&quot;:-0.08},&quot;details&quot;:{&quot;vignette&quot;:0.14,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.14,&quot;grainSize&quot;:0.2,&quot;grainRoughness&quot;:0.6},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-2lso" id="group-photo" src="assets/img/group.jpg" alt="">
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // The photo card whips in from the right and lands tilted.
-    tl.fromTo("#group-card", { x: 980, rotation: 8, filter: "blur(14px)" }, { x: 0, rotation: -2.5, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
-    // Zoom through the card into the next shot.
-    tl.to("#group-card", { scale: 1.5, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.88);
-    tl.to("#group-lines", { opacity: 0, duration: 0.26, ease: "power2.in" }, 2.92);
+    // The print settles onto the paper, then drifts very slightly while it is looked at.
+    tl.fromTo("#group-card", { y: 70, rotation: -6, opacity: 0 }, { y: 0, rotation: -2.5, opacity: 1, duration: 0.9, ease: "power2.out" }, 0.1);
+    tl.fromTo("#group-card", { scale: 1 }, { scale: 1.04, duration: 2.4, ease: "sine.inOut" }, 1.0);
     window.__timelines["group"] = tl;
   </script>
 </template>
