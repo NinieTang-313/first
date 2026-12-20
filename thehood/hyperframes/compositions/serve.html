@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; background: #0a2a20; }
+    .serve-frame { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 50%; }
+    #serve-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 3; }
+    #serve-title {
+      position: absolute; left: 120px; width: 660px; bottom: 690px; text-align: center; z-index: 4;
+      font-family: "League Gothic", sans-serif; font-size: 250px; line-height: 0.85; text-transform: uppercase; color: #d8f23e;
+      transform: skewX(-7deg); text-shadow: 0 6px 0 #0a2a20, 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    #serve-title .l { display: inline-block; }
+    .serve-count {
+      position: absolute; left: 120px; top: 318px; z-index: 4; padding: 6px 16px 4px; border-radius: 10px;
+      background: rgba(10, 42, 32, 0.88); color: #fff; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; letter-spacing: 0.08em;
+    }
+    .serve-count b { color: #d8f23e; }
+  </style>
+  <div id="root" data-composition-id="serve" data-width="1080" data-height="1920">
+    <img id="serve-f1" class="clip serve-frame" src="assets/img/serve1.jpg" data-start="0" data-duration="0.38" alt="" />
+    <img id="serve-f2" class="clip serve-frame" src="assets/img/serve2.jpg" data-start="0.38" data-duration="0.38" alt="" />
+    <img id="serve-f3" class="clip serve-frame" src="assets/img/serve3.jpg" data-start="0.76" data-duration="0.38" alt="" />
+    <img id="serve-f4" class="clip serve-frame" src="assets/img/serve4.jpg" data-start="1.14" data-duration="0.38" alt="" />
+    <img id="serve-f5" class="clip serve-frame" src="assets/img/serve5.jpg" data-start="1.52" data-duration="0.38" alt="" />
+    <img id="serve-f6" class="clip serve-frame" src="assets/img/serve6.jpg" data-start="1.9" data-duration="0.38" alt="" />
+    <img id="serve-f7" class="clip serve-frame" src="assets/img/serve7.jpg" data-start="2.28" data-duration="0.38" alt="" />
+    <div id="serve-flash"></div>
+    <div id="serve-count" class="clip serve-count" data-start="0" data-duration="2.66">FRAME <b>BY</b> FRAME</div>
+    <div id="serve-title" class="clip" data-layout-allow-overlap data-start="0" data-duration="2.66">
+      <span class="l">S</span><span class="l">e</span><span class="l">r</span><span class="l">v</span><span class="l">e</span><span class="l">!</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Shutter flash on the cut, then the word stamps in letter by letter while the burst plays.
+    tl.fromTo("#serve-flash", { opacity: 0.75 }, { opacity: 0, duration: 0.12, ease: "power2.out" }, 0);
+    tl.fromTo("#serve-title .l", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.16, stagger: 0.05, ease: "power3.out" }, 0.3);
+    tl.to("#serve-title", { opacity: 0, duration: 0.14, ease: "power2.in" }, 2.5);
+    window.__timelines["serve"] = tl;
+  </script>
+</template>

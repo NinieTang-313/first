@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--
+      The Hood · Sabtu malam (9:16, 37.66 s). Design "Courtside Night":
+      League Gothic (titles) + Outfit 800 (captions in dark-green pills) + Space Mono (scoreboard chips),
+      court green #0E3B2D, pickleball lime #D8F23E, white. Ambient sound from the clips + subtle SFX, no music.
+    -->
+    <style>
+      :root {
+        --court: #0e3b2d;
+        --court-deep: #0a2a20;
+        --ball: #d8f23e;
+        --ink: #ffffff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--court-deep); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .shot { position: absolute; inset: 0; z-index: 1; will-change: transform; }
+      .shot video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }
+      #hook, #chip, #court, #serve, #group { position: absolute; inset: 0; z-index: 5; }
+      #captions { position: absolute; inset: 0; z-index: 10; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.66" data-width="1080" data-height="1920">
+      <!-- ───── Footage (lane 0). Wrappers carry the punch-ins; the videos carry the timing. ───── -->
+      <div class="shot" id="w1" style="transform-origin: 45% 22%">
+        <video id="v1" class="clip" src="assets/video/adik.mp4" data-start="0" data-duration="3.1" data-media-start="2.3" data-track-index="0" data-has-audio="true" data-volume="0.5" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w2" style="transform-origin: 50% 40%">
+        <video id="v2" class="clip" src="assets/video/sign.mp4" data-start="3.1" data-duration="2.6" data-media-start="1.0" data-track-index="0" data-has-audio="true" data-volume="0.5" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w3" style="transform-origin: 50% 45%">
+        <video id="v3" class="clip" src="assets/video/arrive.mp4" data-start="5.7" data-duration="3.0" data-media-start="6.1" data-track-index="0" data-has-audio="true" data-volume="0.5" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w4" style="transform-origin: 50% 30%">
+        <video id="v4" class="clip" src="assets/video/mirror.mp4" data-start="8.7" data-duration="2.8" data-media-start="1.5" data-track-index="0" data-has-audio="true" data-volume="0.55" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w5" style="transform-origin: 50% 50%">
+        <video id="v5" class="clip" src="assets/video/walkin.mp4" data-start="11.5" data-duration="2.9" data-media-start="0.9" data-track-index="0" data-has-audio="true" data-volume="0.5" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w6" style="transform-origin: 50% 50%">
+        <video id="v6" class="clip" src="assets/video/court.mp4" data-start="14.4" data-duration="2.6" data-media-start="0.3" data-track-index="0" data-has-audio="true" data-volume="0.5" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w7" style="transform-origin: 42% 68%">
+        <video id="v7" class="clip" src="assets/video/play.mp4" data-start="17.0" data-duration="3.2" data-media-start="11.0" data-track-index="0" data-has-audio="true" data-volume="0.75" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w9" style="transform-origin: 30% 62%">
+        <video id="v9" class="clip" src="assets/video/play.mp4" data-start="22.86" data-duration="3.0" data-media-start="7.4" data-track-index="0" data-has-audio="true" data-volume="0.75" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w10" style="transform-origin: 55% 33%">
+        <video id="v10" class="clip" src="assets/video/adik.mp4" data-start="25.86" data-duration="2.8" data-media-start="0.1" data-track-index="0" data-has-audio="true" data-volume="0.5" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w12" style="transform-origin: 45% 35%">
+        <video id="v12" class="clip" src="assets/video/dance.mp4" data-start="31.86" data-duration="3.4" data-media-start="2.0" data-track-index="0" data-has-audio="true" data-volume="0.55" data-fade-in="0.06" data-fade-out="0.06" playsinline></video>
+      </div>
+      <div class="shot" id="w13" style="transform-origin: 50% 30%">
+        <video id="v13" class="clip" src="assets/video/dance.mp4" data-start="35.26" data-duration="2.4" data-media-start="5.4" data-track-index="0" data-has-audio="true" data-volume="0.55" data-fade-in="0.06" data-fade-out="0.4" playsinline></video>
+      </div>
+
+      <!-- ───── Motion graphics (lane 1) ───── -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="chip" data-composition-id="chip" data-composition-src="compositions/chip.html" data-start="3.1" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="court" data-composition-id="court" data-composition-src="compositions/court.html" data-start="14.4" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="serve" data-composition-id="serve" data-composition-src="compositions/serve.html" data-start="20.2" data-duration="2.66" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="group" data-composition-id="group" data-composition-src="compositions/group.html" data-start="28.66" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- ───── Captions (lane 2): 1–4 words per group ───── -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="37.66" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- ───── Sound effects (lane 3), subtle. Start = hit − first transient + 1 frame. ───── -->
+      <audio id="sfx-pop-hook" src="assets/sfx/pop.mp3" data-start="0.98" data-duration="0.72" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-pop-chip" src="assets/sfx/pop.mp3" data-start="3.22" data-duration="0.72" data-track-index="3" data-volume="0.26"></audio>
+      <audio id="sfx-whoosh-court" src="assets/sfx/whoosh.mp3" data-start="14.33" data-duration="0.575" data-track-index="3" data-volume="0.22"></audio>
+      <audio id="sfx-click-1" src="assets/sfx/click-soft.mp3" data-start="20.19" data-duration="0.366" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-click-2" src="assets/sfx/click-soft.mp3" data-start="20.57" data-duration="0.366" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="sfx-click-3" src="assets/sfx/click-soft.mp3" data-start="20.95" data-duration="0.366" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="sfx-click-4" src="assets/sfx/click-soft.mp3" data-start="21.33" data-duration="0.366" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="sfx-click-5" src="assets/sfx/click-soft.mp3" data-start="21.71" data-duration="0.366" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="sfx-click-6" src="assets/sfx/click-soft.mp3" data-start="22.09" data-duration="0.366" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="sfx-click-7" src="assets/sfx/click-soft.mp3" data-start="22.47" data-duration="0.366" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="sfx-whoosh-group" src="assets/sfx/whoosh-low.wav" data-start="28.62" data-duration="0.68" data-track-index="3" data-volume="0.26"></audio>
+      <audio id="sfx-whoosh-out" src="assets/sfx/whoosh.mp3" data-start="31.66" data-duration="0.575" data-track-index="3" data-volume="0.18"></audio>
+      <audio id="sfx-pop-cta" src="assets/sfx/pop.mp3" data-start="36.45" data-duration="0.72" data-track-index="3" data-volume="0.24"></audio>
+
+      <!-- ───── Court ambience under the photo scenes (lane 4) ───── -->
+      <audio id="amb-serve" src="assets/audio/amb_court.wav" data-start="20.2" data-duration="2.66" data-media-start="0.2" data-track-index="4" data-volume="0.6" data-fade-in="0.08" data-fade-out="0.08"></audio>
+      <audio id="amb-group" src="assets/audio/amb_court.wav" data-start="28.66" data-duration="3.2" data-media-start="3.4" data-track-index="4" data-volume="0.45" data-fade-in="0.08" data-fade-out="0.15"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ws = ["#w1", "#w3", "#w4", "#w5", "#w7", "#w9", "#w10", "#w12", "#w13"];
+      tl.set(ws, { scale: 1 }, 0);
+      tl.set("#w4", { scale: 1.12 }, 0);
+      // Punch-ins land on the caption beats; they snap in (camera move, not a slow creep).
+      tl.to("#w1", { scale: 1.14, duration: 0.35, ease: "power3.out" }, 1.55);   // her reaction
+      tl.to("#w3", { scale: 1.12, duration: 0.3, ease: "power3.out" }, 7.2);     // "jom masuk!"
+      tl.to("#w4", { scale: 1.0, duration: 0.4, ease: "power3.out" }, 10.15);    // pull back on the selfie
+      tl.to("#w5", { scale: 1.12, duration: 0.3, ease: "power3.out" }, 12.95);   // "tempat ni"
+      tl.to("#w7", { scale: 1.15, duration: 0.3, ease: "power3.out" }, 18.55);   // rally
+      tl.to("#w9", { scale: 1.15, duration: 0.3, ease: "power3.out" }, 24.4);    // rally 2
+      tl.to("#w10", { scale: 1.2, duration: 0.35, ease: "power3.out" }, 27.3);   // "jadi juri"
+      tl.to("#w12", { scale: 1.12, duration: 0.3, ease: "power3.out" }, 33.5);   // "dia paling happy"
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
