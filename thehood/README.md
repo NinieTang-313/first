@@ -1,6 +1,9 @@
 # The Hood Racquet Club · Sabtu malam — video pendek 9:16
 
-Status: **preview v5 (44.9 s; aesthetic, no text, sound only from the court ball hits), waiting for Ninie's approval** before the final render.
+Status: **final rendered** (v5 approved: 44.9 s, aesthetic, no text, sound only from the court ball hits).
+
+- Final (upload copy, in git): `final/TheHood_SabtuMalam_9x16_final_upload.mp4`: 1080×1920, 30 fps, H.264 CRF 18, AAC, -14.4 LUFS, true peak -1.4 dBTP, 67 MB.
+- Master (116 MB, too big for git, delivered in chat): `final/TheHood_SabtuMalam_9x16_final.mp4`, same audio.
 
 - Source: Google Drive folder (8 videos + 11 photos, 19 Dec 2026). Raw files are not in git.
 - Preview: `preview/thehood_preview_v5_panjang.mp4` (44.9 s). Earlier previews v1–v4 kept for reference.

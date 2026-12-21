@@ -1,4 +1,6 @@
-# REVIEW — The Hood · Sabtu malam (preview v5, 44.86 s)
+# REVIEW — The Hood · Sabtu malam (FINAL, v5, 44.86 s)
+
+Final render 2026-12-21: `render -q delivery --sdr --video-frame-format png`, then loudnorm -14. Measured: -14.4 LUFS, TP -1.4 dBTP, no clipping; silence 0–20.875 s and 32.995–44.885 s (sound only in the court section). Frames spot-checked at 1/10/22/27/35/43 s.
 
 9:16, 1080×1920, 30 fps, 44.86 s. Preview: `../preview/thehood_preview_v5_panjang.mp4` (draft video, audio normalised).
 Built by `../scripts/gen_index_v3.py` (index.html) + `compositions/serve.html`, `compositions/group.html`.
