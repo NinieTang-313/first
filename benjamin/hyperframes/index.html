@@ -1,83 +1,131 @@
 <!doctype html>
-<html lang="ms" data-resolution="portrait">
+<html lang="en" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-@font-face { font-family: "Hand"; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Round"; src: url("assets/fonts/nunito-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+@font-face { font-family: "Story"; src: url("assets/fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Hand", cursive; font-weight: 700; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
 #vwrap, #punch { position: absolute; inset: 0; will-change: transform; }
 #vwrap video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
 #vig { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 90% 75% at 50% 48%, rgba(0,0,0,0) 62%, rgba(20,10,0,.30) 100%); }
-#dip { position: absolute; inset: 0; background: #fff4e2; opacity: 0; pointer-events: none; }
+  background: radial-gradient(ellipse 95% 80% at 50% 45%, rgba(0,0,0,0) 60%, rgba(10,14,30,.32) 100%); }
 #endimg { position: absolute; inset: 0; will-change: transform; }
 #endimg img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
-/* captions: plain white handwriting with a soft shadow, inside the TikTok/IG/Shorts safe area */
-.cap { position: absolute; left: 130px; width: 650px; top: 1080px; height: 150px; display: flex; justify-content: center; align-items: flex-start; text-align: center; }
-.cap span { display: inline-block; font-size: 104px; line-height: 1; color: #fff; white-space: nowrap;
-  -webkit-text-stroke: 7px rgba(40,22,10,.85); paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
-#c3, #c4 { justify-content: flex-start; } #c8, #c9 { top: 870px; }
-#name { position: absolute; left: 130px; width: 650px; top: 1110px; display: flex; justify-content: flex-start; }
-#name span { font-size: 84px; line-height: 1; color: #fff; -webkit-text-stroke: 7px rgba(40,22,10,.85); paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
-#name b { font-weight: 700; color: #ff9c86; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#wipe { position: absolute; left: -40px; top: 0; width: 1160px; height: 1920px; background: #f6efe1;
+  pointer-events: none; box-shadow: 18px 0 40px rgba(0,0,0,.25); }
+/* captions: rounded heavy sans, white with a navy outline; inside the TikTok/IG/Shorts safe area */
+.cap { position: absolute; left: 135px; width: 635px; top: 1075px; height: 170px; display: flex; justify-content: center; align-items: flex-start; text-align: center; }
+.cap span { display: inline-block; font-family: "Round"; font-weight: 900; font-size: 70px; line-height: 1.05; color: #fff; white-space: normal; text-wrap: balance; max-width: 635px;
+  -webkit-text-stroke: 10px #14213d; paint-order: stroke fill; text-shadow: 0 5px 0 rgba(20,33,61,.55); letter-spacing: -0.5px; }
+.cap.hook { top: 1030px; }
+.cap.hook span { font-size: 80px; color: #ffd84d; }
+/* name tag: a little storybook label */
+#tag { position: absolute; left: 150px; top: 890px; }
+#tag .card { display: inline-block; background: #f6efe1; padding: 22px 38px 26px; border-radius: 6px; transform: rotate(-2deg);
+  box-shadow: 0 10px 28px rgba(0,0,0,.35); border-left: 10px solid #c8312b; }
+#tag .card span { font-family: "Story"; font-style: italic; font-weight: 600; font-size: 76px; line-height: 1; color: #14213d; white-space: nowrap; }
+#endname { position: absolute; left: 130px; width: 650px; top: 1090px; display: flex; justify-content: center; }
+#endname span { font-family: "Story"; font-style: italic; font-weight: 600; font-size: 104px; line-height: 1; color: #fff;
+  text-shadow: 0 4px 22px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5); }
+#endname b { font-weight: 600; color: #ff8a7a; }
 </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="40.4" data-width="1080" data-height="1920" data-fps="30">
-      <div id="vwrap"><div id="punch"><video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="40.4" muted playsinline></video></div></div>
-      <div id="endimg" class="clip" data-start="35.4" data-duration="5.0"><img src="assets/freeze.png"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="56.6" data-width="1080" data-height="1920" data-fps="30">
+      <div id="vwrap"><div id="punch"><video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="56.6" muted playsinline></video></div></div>
+      <div id="endimg" class="clip" data-start="54.6" data-duration="2.0"><img src="assets/freeze.png"></div>
       <div id="vig"></div>
-      <div id="dip" class="clip" data-start="0" data-duration="40.4"></div>
-      <div class="cap clip" id="c0" data-start="0.19" data-duration="1.06"><span>Hi mommy!</span></div>
-      <div class="cap clip" id="c1" data-start="1.25" data-duration="1.383"><span>Hi daddy!</span></div>
-      <div class="cap clip" id="c2" data-start="3.817" data-duration="0.65"><span>Okay, bye!</span></div>
-      <div class="cap clip" id="c3" data-start="5.317" data-duration="0.9"><span>Dia nak buat</span></div>
-      <div class="cap clip" id="c4" data-start="6.217" data-duration="0.75"><span>K-walk lagi!</span></div>
-      <div class="cap clip" id="c5" data-start="6.967" data-duration="1.78"><span>Okay, kita akan</span></div>
-      <div class="cap clip" id="c6" data-start="8.747" data-duration="1.5"><span>ke sesi</span></div>
-      <div class="cap clip" id="c7" data-start="10.247" data-duration="1.186"><span>yang berikutnya.</span></div>
-      <div class="cap clip" id="c8" data-start="13.933" data-duration="1.08"><span>Okay, kita</span></div>
-      <div class="cap clip" id="c9" data-start="15.013" data-duration="0.854"><span>teruskan sesi.</span></div>
-      <div id="name" class="clip" data-start="36.3" data-duration="4.1"><span>Benjamin &amp; Ayden <b>&#9825;</b></span></div>
-      <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="40.4" data-volume="1"></audio>
-      <audio id="sfx0" src="assets/sfx/n_pop.wav" data-start="0.19" data-duration="0.11" data-volume="0.14"></audio>
-      <audio id="sfx1" src="assets/sfx/n_pop.wav" data-start="1.25" data-duration="0.11" data-volume="0.14"></audio>
-      <audio id="sfx2" src="assets/sfx/n_pop.wav" data-start="3.817" data-duration="0.11" data-volume="0.14"></audio>
-      <audio id="sfx3" src="assets/sfx/shutter.wav" data-start="19.067" data-duration="0.22" data-volume="0.28"></audio>
-      <audio id="sfx4" src="assets/sfx/shutter.wav" data-start="25.767" data-duration="0.22" data-volume="0.28"></audio>
-      <audio id="sfx5" src="assets/sfx/shutter.wav" data-start="29.167" data-duration="0.22" data-volume="0.28"></audio>
-      <audio id="sfx6" src="assets/sfx/shutter.wav" data-start="34.6" data-duration="0.22" data-volume="0.28"></audio>
-      <audio id="sfx7" src="assets/sfx/n_whoosh.wav" data-start="18.367" data-duration="0.45" data-volume="0.14"></audio>
-      <audio id="sfx8" src="assets/sfx/shutter.wav" data-start="35.4" data-duration="0.22" data-volume="0.32"></audio>
-      <audio id="sfx9" src="assets/sfx/n_shimmer.wav" data-start="36.25" data-duration="0.96" data-volume="0.12"></audio>
+      <div id="flash" class="clip" data-start="0" data-duration="56.6"></div>
+      <div id="wipe" class="clip" data-start="0" data-duration="56.6"></div>
+      <div class="cap hook clip" id="c0" data-start="0.38" data-duration="1.54"><span>Hi mommy, daddy!</span></div>
+      <div class="cap hook clip" id="c1" data-start="1.92" data-duration="1.38"><span>Hi mommy, daddy!</span></div>
+      <div class="cap clip" id="c2" data-start="3.56" data-duration="1.24"><span>Assalamualaikum</span></div>
+      <div class="cap clip" id="c3" data-start="4.8" data-duration="1.1"><span>to our parents</span></div>
+      <div class="cap clip" id="c4" data-start="5.9" data-duration="0.667"><span>and friends.</span></div>
+      <div class="cap clip" id="c5" data-start="6.697" data-duration="2.96"><span>My name is</span></div>
+      <div class="cap clip" id="c6" data-start="9.657" data-duration="1.376"><span>I'm six years old.</span></div>
+      <div class="cap clip" id="c7" data-start="11.203" data-duration="1.54"><span>Today I'm going to</span></div>
+      <div class="cap clip" id="c8" data-start="12.743" data-duration="0.98"><span>tell you the story</span></div>
+      <div class="cap clip" id="c9" data-start="13.723" data-duration="0.96"><span>of the girl who</span></div>
+      <div class="cap clip" id="c10" data-start="14.683" data-duration="0.95"><span>changed history.</span></div>
+      <div class="cap clip" id="c11" data-start="15.863" data-duration="1.04"><span>Based on</span></div>
+      <div class="cap clip" id="c12" data-start="16.903" data-duration="1.02"><span>the true story</span></div>
+      <div class="cap clip" id="c13" data-start="17.923" data-duration="1.31"><span>of Ruby Bridges, USA.</span></div>
+      <div class="cap clip" id="c14" data-start="19.343" data-duration="2.26"><span>In 1960, there was</span></div>
+      <div class="cap clip" id="c15" data-start="21.603" data-duration="1.28"><span>a little six-year-old</span></div>
+      <div class="cap clip" id="c16" data-start="22.883" data-duration="0.84"><span>black girl named</span></div>
+      <div class="cap clip" id="c17" data-start="23.723" data-duration="1.444"><span>Ruby Bridges.</span></div>
+      <div class="cap clip" id="c18" data-start="25.237" data-duration="1.48"><span>Despite all the hatred</span></div>
+      <div class="cap clip" id="c19" data-start="26.717" data-duration="1.02"><span>around her,</span></div>
+      <div class="cap clip" id="c20" data-start="27.737" data-duration="1.28"><span>Ruby never gave up</span></div>
+      <div class="cap clip" id="c21" data-start="29.017" data-duration="0.95"><span>going to school.</span></div>
+      <div class="cap clip" id="c22" data-start="30.067" data-duration="0.94"><span>She continued</span></div>
+      <div class="cap clip" id="c23" data-start="31.007" data-duration="0.92"><span>and eventually</span></div>
+      <div class="cap clip" id="c24" data-start="31.927" data-duration="1.22"><span>became a symbol</span></div>
+      <div class="cap clip" id="c25" data-start="33.147" data-duration="1.04"><span>of courage,</span></div>
+      <div class="cap clip" id="c26" data-start="34.187" data-duration="1.413"><span>equality and hope.</span></div>
+      <div class="cap clip" id="c27" data-start="35.68" data-duration="1.52"><span>A powerful lesson,</span></div>
+      <div class="cap clip" id="c28" data-start="37.2" data-duration="0.7"><span>sometimes</span></div>
+      <div class="cap clip" id="c29" data-start="37.9" data-duration="1.5"><span>even a little child</span></div>
+      <div class="cap clip" id="c30" data-start="39.4" data-duration="0.5"><span>can make</span></div>
+      <div class="cap clip" id="c31" data-start="39.9" data-duration="1.22"><span>a big difference</span></div>
+      <div class="cap clip" id="c32" data-start="41.12" data-duration="1.48"><span>in changing the world.</span></div>
+      <div class="cap clip" id="c33" data-start="42.78" data-duration="1.16"><span>Thank you all,</span></div>
+      <div class="cap clip" id="c34" data-start="43.94" data-duration="0.96"><span>bye-bye!</span></div>
+      <div id="tag" class="clip" data-start="7.637" data-duration="2.02"><div class="card"><span>Benjamin Malik</span></div></div>
+      <div id="endname" class="clip" data-start="54.8" data-duration="1.8"><span>Benjamin <b>&#9825;</b></span></div>
+      <div id="fade" class="clip" data-start="0" data-duration="56.6"></div>
+      <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="56.6" data-volume="1"></audio>
+      <audio id="sfx0" src="assets/sfx/n_pop.wav" data-start="0.38" data-duration="0.11" data-volume="0.16"></audio>
+      <audio id="sfx1" src="assets/sfx/n_pop.wav" data-start="1.92" data-duration="0.11" data-volume="0.16"></audio>
+      <audio id="sfx2" src="assets/sfx/paper.wav" data-start="7.637" data-duration="0.35" data-volume="0.22"></audio>
+      <audio id="sfx3" src="assets/sfx/n_whoosh.wav" data-start="25.017" data-duration="0.45" data-volume="0.13"></audio>
+      <audio id="sfx4" src="assets/sfx/n_whoosh.wav" data-start="35.45" data-duration="0.45" data-volume="0.13"></audio>
+      <audio id="sfx5" src="assets/sfx/n_whoosh.wav" data-start="44.75" data-duration="0.45" data-volume="0.13"></audio>
+      <audio id="sfx6" src="assets/sfx/shutter.wav" data-start="54.6" data-duration="0.22" data-volume="0.3"></audio>
+      <audio id="sfx7" src="assets/sfx/n_shimmer.wav" data-start="54.8" data-duration="0.96" data-volume="0.12"></audio>
     </div>
     <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-tl.set("#dip", { opacity: 0 }, 0);
-for (const s of [{"t0": 0, "t1": 1.5333, "z": [1.0, 1.05], "p": null}, {"t0": 1.5333, "t1": 3.1667, "z": [1.0, 1.05], "p": null}, {"t0": 3.1667, "t1": 4.4667, "z": [1.0, 1.05], "p": null}, {"t0": 4.4667, "t1": 6.9667, "z": [1.0, 1.05], "p": null}, {"t0": 6.9667, "t1": 9.2667, "z": [1.0, 1.05], "p": null}, {"t0": 9.2667, "t1": 11.4333, "z": [1.0, 1.05], "p": null}, {"t0": 11.4333, "t1": 13.9333, "z": [1.0, 1.05], "p": null}, {"t0": 13.9333, "t1": 15.8667, "z": [1.0, 1.05], "p": null}, {"t0": 15.8667, "t1": 18.5667, "z": [1.0, 1.05], "p": null}, {"t0": 18.5667, "t1": 20.8667, "z": [1.0, 1.05], "p": null}, {"t0": 20.8667, "t1": 24.6667, "z": [1.0, 1.05], "p": 22.867}, {"t0": 24.6667, "t1": 28.0667, "z": [1.0, 1.05], "p": null}, {"t0": 28.0667, "t1": 30.8667, "z": [1.0, 1.05], "p": null}, {"t0": 30.8667, "t1": 33.4, "z": [1.0, 1.05], "p": null}, {"t0": 33.4, "t1": 35.4, "z": [1.0, 1.05], "p": null}]) {
-  tl.set("#vwrap", { scale: s.z[0], transformOrigin: "50% 45%" }, s.t0);
-  tl.to("#vwrap", { scale: s.z[1], ease: "none", duration: s.t1 - s.t0 }, s.t0);
-  if (s.p) { tl.set("#punch", { scale: 1.15, transformOrigin: "50% 45%" }, s.p); tl.set("#punch", { scale: 1 }, s.t1); }
+tl.set("#flash", { opacity: 0 }, 0);
+tl.set("#wipe", { x: -1200 }, 0);
+// slow drift on every shot, and a punch-in roughly half way through the longer ones
+for (const s of [{"t0": 0, "t1": 3.3, "p": null}, {"t0": 3.3, "t1": 6.5667, "p": null}, {"t0": 6.5667, "t1": 11.0333, "p": 9.657}, {"t0": 11.0333, "t1": 15.6333, "p": 13.163}, {"t0": 15.6333, "t1": 19.2333, "p": 17.663}, {"t0": 19.2333, "t1": 25.1667, "p": 22.883}, {"t0": 25.1667, "t1": 29.9667, "p": 27.737}, {"t0": 29.9667, "t1": 35.6, "p": 32.547}, {"t0": 35.6, "t1": 42.6, "p": 38.48}, {"t0": 42.6, "t1": 44.9, "p": null}, {"t0": 44.9, "t1": 48.3, "p": null}, {"t0": 48.3, "t1": 51.7, "p": null}, {"t0": 51.7, "t1": 54.6, "p": null}]) {
+  tl.set("#vwrap", { scale: 1.0, transformOrigin: "50% 40%" }, s.t0);
+  tl.to("#vwrap", { scale: 1.05, ease: "none", duration: s.t1 - s.t0 }, s.t0);
+  if (s.p) { tl.set("#punch", { scale: 1.14, transformOrigin: "50% 38%" }, s.p); tl.set("#punch", { scale: 1 }, s.t1); }
 }
 for (const el of document.querySelectorAll(".cap")) {
-  const t = parseFloat(el.dataset.start);
-  tl.fromTo(el.querySelector("span"), { y: 18, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.15, ease: "back.out(2)" }, t);
+  const t = parseFloat(el.dataset.start), hook = el.classList.contains("hook");
+  tl.fromTo(el.querySelector("span"), { y: hook ? 30 : 14, opacity: 0, scale: hook ? 0.7 : 0.94 },
+    { y: 0, opacity: 1, scale: 1, duration: hook ? 0.22 : 0.14, ease: hook ? "back.out(2.6)" : "power2.out", immediateRender: false }, t);
+  tl.set(el.querySelector("span"), { opacity: 0 }, 0);
 }
-for (const c of [18.5667]) {
-  tl.fromTo("#dip", { opacity: 0 }, { opacity: 0.85, duration: 0.18, ease: "power1.in", immediateRender: false }, c - 0.18);
-  tl.to("#dip", { opacity: 0, duration: 0.35, ease: "power1.out" }, c);
+// name tag slides in like a label being placed
+tl.fromTo("#tag .card", { x: -90, opacity: 0, rotation: -7 }, { x: 0, opacity: 1, rotation: -2, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 7.637);
+tl.set("#tag .card", { opacity: 0 }, 0);
+// cream page-turn across each time jump: covers the cut, then leaves to the right
+for (const w of [25.1667, 35.6, 44.9]) {
+  tl.fromTo("#wipe", { x: -1200 }, { x: 0, duration: 0.22, ease: "power2.in", immediateRender: false }, w - 0.22);
+  tl.fromTo("#wipe", { x: 0 }, { x: 1200, duration: 0.3, ease: "power2.out", immediateRender: false }, w);
+  tl.set("#wipe", { x: -1200 }, w + 0.31);
 }
-// closing freeze frame: camera flash, slow push, name fades in, gentle fade at the very end
-const E = 35.4;
-tl.fromTo("#dip", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, E);
-tl.fromTo("#endimg", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.08, duration: 5.0, ease: "none" }, E);
-tl.fromTo("#name span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, E + 0.9);
-tl.to("#dip", { opacity: 0.9, duration: 0.9, ease: "power1.in" }, 40.4 - 0.9);
+// closing freeze: camera flash, slow push, name fades in, gentle fade to the end
+const E = 54.6;
+tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, E);
+tl.fromTo("#endimg", { scale: 1.0, transformOrigin: "50% 35%" }, { scale: 1.07, duration: 2.0, ease: "none", immediateRender: false }, E);
+tl.fromTo("#endname span", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, E + 0.2);
+tl.set("#endname span", { opacity: 0 }, 0);
+tl.set("#fade", { opacity: 0 }, 0);
+tl.to("#fade", { opacity: 1, duration: 0.6, ease: "power1.in" }, 56.6 - 0.6);
 window.__timelines["main"] = tl;
 tl.seek(0);
 </script>

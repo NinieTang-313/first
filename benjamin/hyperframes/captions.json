@@ -1,107 +1,226 @@
 {
  "captions": [
   [
-   "Hi mommy!",
-   0.19,
-   1.25
+   "Hi mommy, daddy!",
+   0.38,
+   1.92
   ],
   [
-   "Hi daddy!",
-   1.25,
-   2.633
+   "Hi mommy, daddy!",
+   1.92,
+   3.3
   ],
   [
-   "Okay, bye!",
-   3.817,
-   4.467
+   "Assalamualaikum",
+   3.56,
+   4.8
   ],
   [
-   "Dia nak buat",
-   5.317,
-   6.217
+   "to our parents",
+   4.8,
+   5.9
   ],
   [
-   "K-walk lagi!",
-   6.217,
-   6.9667
+   "and friends.",
+   5.9,
+   6.567
   ],
   [
-   "Okay, kita akan",
-   6.967,
-   8.747
+   "My name is",
+   6.697,
+   9.657
   ],
   [
-   "ke sesi",
-   8.747,
-   10.247
+   "I'm six years old.",
+   9.657,
+   11.033
   ],
   [
-   "yang berikutnya.",
-   10.247,
-   11.4333
+   "Today I'm going to",
+   11.203,
+   12.743
   ],
   [
-   "Okay, kita",
-   13.933,
-   15.013
+   "tell you the story",
+   12.743,
+   13.723
   ],
   [
-   "teruskan sesi.",
-   15.013,
-   15.8667
+   "of the girl who",
+   13.723,
+   14.683
+  ],
+  [
+   "changed history.",
+   14.683,
+   15.633
+  ],
+  [
+   "Based on",
+   15.863,
+   16.903
+  ],
+  [
+   "the true story",
+   16.903,
+   17.923
+  ],
+  [
+   "of Ruby Bridges, USA.",
+   17.923,
+   19.233
+  ],
+  [
+   "In 1960, there was",
+   19.343,
+   21.603
+  ],
+  [
+   "a little six-year-old",
+   21.603,
+   22.883
+  ],
+  [
+   "black girl named",
+   22.883,
+   23.723
+  ],
+  [
+   "Ruby Bridges.",
+   23.723,
+   25.167
+  ],
+  [
+   "Despite all the hatred",
+   25.237,
+   26.717
+  ],
+  [
+   "around her,",
+   26.717,
+   27.737
+  ],
+  [
+   "Ruby never gave up",
+   27.737,
+   29.017
+  ],
+  [
+   "going to school.",
+   29.017,
+   29.967
+  ],
+  [
+   "She continued",
+   30.067,
+   31.007
+  ],
+  [
+   "and eventually",
+   31.007,
+   31.927
+  ],
+  [
+   "became a symbol",
+   31.927,
+   33.147
+  ],
+  [
+   "of courage,",
+   33.147,
+   34.187
+  ],
+  [
+   "equality and hope.",
+   34.187,
+   35.6
+  ],
+  [
+   "A powerful lesson,",
+   35.68,
+   37.2
+  ],
+  [
+   "sometimes",
+   37.2,
+   37.9
+  ],
+  [
+   "even a little child",
+   37.9,
+   39.4
+  ],
+  [
+   "can make",
+   39.4,
+   39.9
+  ],
+  [
+   "a big difference",
+   39.9,
+   41.12
+  ],
+  [
+   "in changing the world.",
+   41.12,
+   42.6
+  ],
+  [
+   "Thank you all,",
+   42.78,
+   43.94
+  ],
+  [
+   "bye-bye!",
+   43.94,
+   44.9
   ]
+ ],
+ "name_tag": [
+  7.637,
+  9.657
  ],
  "sfx": [
   [
    "n_pop",
-   0.19,
-   0.14
+   0.38,
+   0.16
   ],
   [
    "n_pop",
-   1.25,
-   0.14
+   1.92,
+   0.16
   ],
   [
-   "n_pop",
-   3.817,
-   0.14
-  ],
-  [
-   "shutter",
-   19.067,
-   0.28
-  ],
-  [
-   "shutter",
-   25.767,
-   0.28
-  ],
-  [
-   "shutter",
-   29.167,
-   0.28
-  ],
-  [
-   "shutter",
-   34.6,
-   0.28
+   "paper",
+   7.637,
+   0.22
   ],
   [
    "n_whoosh",
-   18.3667,
-   0.14
+   25.0167,
+   0.13
+  ],
+  [
+   "n_whoosh",
+   35.45,
+   0.13
+  ],
+  [
+   "n_whoosh",
+   44.75,
+   0.13
   ],
   [
    "shutter",
-   35.4,
-   0.32
+   54.6,
+   0.3
   ],
   [
    "n_shimmer",
-   36.25,
+   54.800000000000004,
    0.12
   ]
  ],
- "duration": 40.4
+ "duration": 56.6
 }
