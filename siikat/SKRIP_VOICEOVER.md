@@ -1,8 +1,8 @@
 # Skrip voiceover: SiiKat × Annahoo Clinic, "Glow From Within, Beyond Tiredness"
 
-Video: 9:16, 1:59, tema Warm Gold. Tiada muzik.
-Suara speaker asal dah ada dalam video (bersubtitle). Kau cuma rakam bahagian **🎙️ VO KAU**.
-Masa ikut video. Kadar bacaan santai, lebih kurang 2 hingga 2.5 perkataan sesaat. Tanda `/` ialah jeda pendek.
+**Gaya:** Melayu campur English, educated dan elegan. Tenang, hangat, tak tergesa-gesa. Bayangkan nada podcast wellness, bukan iklan jualan.
+Video 9:16, 1:59, tema Warm Gold, tiada muzik. Suara speaker asal dah ada dalam video (bersubtitle). Kau cuma rakam bahagian **🎙️ VO KAU**.
+Kadar bacaan lebih kurang 2 hingga 2.5 perkataan sesaat. Tanda `/` ialah jeda pendek. Ayat dalam *(kurungan)* boleh dibuang kalau terlebih masa.
 
 | Masa | Siapa | Babak |
 |---|---|---|
@@ -21,21 +21,23 @@ Masa ikut video. Kadar bacaan santai, lebih kurang 2 hingga 2.5 perkataan sesaat
 ---
 
 ### 🎙️ 0:00–0:13 · VO KAU (13 saat)
-Okay, real talk. / Bila last time korang betul-betul rehat?
-Hari ni I datang community talk dekat SiiKat Natural Head Spa, collab dengan Annahoo Clinic. / Topik dia: *glow from within, beyond tiredness.*
+*(Be honest,)* bila kali terakhir you truly rested? /
+Today I spent my morning at SiiKat Natural Head Spa, for an intimate community talk with Annahoo Clinic. /
+*Glow from within, beyond tiredness.*
 
 ### 🗣️ 0:13–0:27 · Hos (jangan cakap)
 > kerana kita take things for granted, kita tak really take care of ourselves.
 > So, kalau dekat SiiKat, scalp care is the most yang kita highlight sebenarnya.
 
 ### 🎙️ 0:27–0:31 · VO KAU (4.5 saat)
-Tiga speaker, tiga sudut: / inside, outside, and the soul.
+Three women, three perspectives: / inside, outside, and the soul.
 
 ### 🗣️ 0:31–0:34 · Dr. Fatin (jangan cakap)
 > I'm Dr. Fatin. Dr. Fatin Nabilah.
 
 ### 🎙️ 0:34–0:43 · VO KAU (8 saat)
-Dr. Fatin jaga bahagian fizikal, dari dalam badan. / Then ada Prisca, sound healer and author.
+Dr. Fatin handles the physical, dari dalam badan. /
+Prisca pula, a sound healer and author, focuses on emotional healing.
 
 ### 🗣️ 0:43–1:03 · Prisca, speaker nutrisi, minuman (jangan cakap)
 > So one of my pillars, I would say, of healing, is self-love.
@@ -43,13 +45,14 @@ Dr. Fatin jaga bahagian fizikal, dari dalam badan. / Then ada Prisca, sound heal
 > So, let's enjoy the drink first.
 
 ### 🎙️ 1:03–1:08 · VO KAU (4.5 saat)
-Little pink pick-me-up untuk semua. / Cute gila.
+A little pink pick-me-up, / sebelum sesi seterusnya. *(So sweet.)*
 
 ### 🗣️ 1:08–1:20 · Terapis SiiKat (jangan cakap)
 > Ni kita punya step. Ya Allah, seriously? Kita ada 13 step. So, first kita akan buat scalp scan dulu, untuk tengok you punya scalp condition lah.
 
 ### 🎙️ 1:20–1:29 · VO KAU (9 saat)
-Satu jam setengah: / scalp scrub, massage, steam, double shampoo. / Lepas tu, kita tengok scalp scan secara live.
+Ninety minutes of pure stillness: / scalp scrub, lymphatic massage, steam. /
+Tapi yang paling eye-opening? / The scalp scan.
 
 ### 🗣️ 1:29–1:47 · Terapis SiiKat (jangan cakap)
 > Banyak baby hair. Healthy follicle.
@@ -57,12 +60,15 @@ Satu jam setengah: / scalp scrub, massage, steam, double shampoo. / Lepas tu, ki
 > Tapi benda tu sebenarnya masih boleh dirawat. Just do the treatment.
 
 ### 🎙️ 1:47–1:59 · VO KAU (12 saat)
-Balik rumah, dapat goodie bag sekali. / But more than that, I balik dengan satu reminder: / glow from within, beyond tiredness. / Korang, jangan lupa jaga diri sendiri, okay?
+I left with a little goodie bag, / and a much bigger reminder. /
+Rehat tu bukan luxury, it's maintenance. /
+Glow from within, beyond tiredness. *(Take care of yourselves, okay?)*
 
 ---
 
-**Tips rakaman**
-- Rakam setiap bahagian VO berasingan, dalam bilik senyap. Pegang phone sekitar sejengkal dari mulut.
-- Kalau satu bahagian terlebih masa, potong ayat italic dulu.
-- Masa letak VO dalam CapCut, perlahankan sedikit audio video (sekitar -3 dB) kalau VO bertindih dengan hujung suara speaker.
-- Atau hantar fail VO mentah. Aku boleh bersihkan, susun ikut masa, dan render final dengan suara kau sekali.
+**Tips penyampaian**
+- Senyum sikit masa bercakap. Nada jadi lebih hangat tanpa nampak dibuat-buat.
+- Sebut perkataan English dengan jelas dan perlahan. Jangan laju macam nak habiskan ayat.
+- Beri jeda sekejap sebelum ayat kunci: "*The scalp scan.*" dan "*it's maintenance.*"
+- Rakam setiap slot berasingan dalam bilik senyap. Pegang phone sekitar sejengkal dari mulut.
+- Atau hantar fail VO mentah. Aku boleh bersihkan, susun ikut slot, dan render final dengan suara kau sekali.
