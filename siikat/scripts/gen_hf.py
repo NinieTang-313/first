@@ -41,6 +41,7 @@ CARDS = [
   dict(kind="chapter", t0=at("host", 0.3),   t1=at("host", 3.4),   pos="top", label="community talk", title="the talk"),
   dict(kind="chapter", t0=at("lineup", 0.3), t1=at("lineup", 4.4), pos="top", label="glow from within", title="inside, outside<br>&amp; the soul"),
   dict(kind="lower",   t0=at("dr", 0.1),     t1=at("dr", 2.95),    name="Dr. Fatin Nabilah", role="Annahoo Clinic"),
+  dict(kind="lower",   t0=at("brown", 0.3),  t1=at("brown", 4.3),   name="The Founder", role="SiiKat Natural Head Spa"),
   dict(kind="lower",   t0=at("prisca", 0.3), t1=at("priscaSB", 2.6), name="Prisca", role="sound healer · NLP practitioner · author"),
   dict(kind="chapter", t0=at("drink", 0.4),  t1=at("drink", 4.4),  pos="top", label="a little treat", title="pink pick-me-up"),
   dict(kind="chapter", t0=at("ratu", 0.4),   t1=at("ratu", 5.6),   pos="top", label="13 steps · 1.5 hours", title="Signature<br>Ratu Headspa"),
