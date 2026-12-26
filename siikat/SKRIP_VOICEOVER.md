@@ -10,7 +10,7 @@ Kadar bacaan lebih kurang 2 hingga 2.5 perkataan sesaat. Tanda `/` ialah jeda pe
 | 0:13–0:27 | 🗣️ Hos | "kita take things for granted…" |
 | 0:27–0:31 | 🎙️ VO KAU | Barisan speaker |
 | 0:31–0:34 | 🗣️ Dr. Fatin | "I'm Dr. Fatin. Dr. Fatin Nabilah." |
-| 0:34–0:43 | 🎙️ VO KAU | Speaker baju coklat, Prisca dengan menu book |
+| 0:34–0:43 | 🎙️ VO KAU | Founder SiiKat (baju coklat), Prisca dengan menu book |
 | 0:43–1:03 | 🗣️ Prisca, nutrisi, minuman | self-love, collagen, "let's enjoy the drink first" |
 | 1:03–1:08 | 🎙️ VO KAU | Minuman pink |
 | 1:08–1:20 | 🗣️ Terapis SiiKat | "Kita ada 13 step…" |
@@ -36,8 +36,8 @@ Three women, three perspectives: / inside, outside, and the soul.
 > I'm Dr. Fatin. Dr. Fatin Nabilah.
 
 ### 🎙️ 0:34–0:43 · VO KAU (8 saat)
-Dr. Fatin handles the physical, dari dalam badan. /
-Prisca pula, a sound healer and author, focuses on emotional healing.
+The founder of SiiKat herself, jaga bahagian outside. /
+And Prisca, a sound healer and author, for the soul.
 
 ### 🗣️ 0:43–1:03 · Prisca, speaker nutrisi, minuman (jangan cakap)
 > So one of my pillars, I would say, of healing, is self-love.
