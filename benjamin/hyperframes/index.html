@@ -31,19 +31,26 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 #tag .card { display: inline-block; background: #f6efe1; padding: 22px 38px 26px; border-radius: 6px; transform: rotate(-2deg);
   box-shadow: 0 10px 28px rgba(0,0,0,.35); border-left: 10px solid #c8312b; }
 #tag .card span { font-family: "Story"; font-style: italic; font-weight: 600; font-size: 76px; line-height: 1; color: #14213d; white-space: nowrap; }
-#endname { position: absolute; left: 130px; width: 650px; top: 1090px; display: flex; justify-content: center; }
-#endname span { font-family: "Story"; font-style: italic; font-weight: 600; font-size: 104px; line-height: 1; color: #fff;
-  text-shadow: 0 4px 22px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5); }
-#endname b { font-weight: 600; color: #ff8a7a; }
+/* closing card: a storybook page with two photos */
+#page { position: absolute; inset: 0; background: #f6efe1; }
+.photo { position: absolute; width: 390px; height: 590px; background: #fff; padding: 16px 16px 16px; box-shadow: 0 14px 34px rgba(20,33,61,.28); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#pb { left: 128px; top: 360px; } #pb img { object-position: 50% 30%; }
+#pa { left: 500px; top: 420px; } #pa img { object-position: 50% 45%; }
+#endname { position: absolute; left: 135px; width: 635px; top: 1052px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#endname span { font-family: "Story"; font-style: italic; font-weight: 600; font-size: 84px; line-height: 1.04; color: #14213d; white-space: nowrap; }
+#endname b { font-weight: 600; color: #c8312b; }
 </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="56.6" data-width="1080" data-height="1920" data-fps="30">
-      <div id="vwrap"><div id="punch"><video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="56.6" muted playsinline></video></div></div>
-      <div id="endimg" class="clip" data-start="54.6" data-duration="2.0"><img src="assets/freeze.png"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.167" data-width="1080" data-height="1920" data-fps="30">
+      <div id="vwrap"><div id="punch"><video id="broll" class="clip" src="assets/broll.mp4" data-start="0" data-duration="61.167" muted playsinline></video></div></div>
+      <div id="page" class="clip" data-start="58.1667" data-duration="3.0"></div>
+      <div id="pb" class="photo clip" data-start="58.1667" data-duration="3.0"><img src="assets/still_ben.png"></div>
+      <div id="pa" class="photo clip" data-start="58.1667" data-duration="3.0"><img src="assets/still_ayden.png"></div>
       <div id="vig"></div>
-      <div id="flash" class="clip" data-start="0" data-duration="56.6"></div>
-      <div id="wipe" class="clip" data-start="0" data-duration="56.6"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="61.167"></div>
+      <div id="wipe" class="clip" data-start="0" data-duration="61.167"></div>
       <div class="cap hook clip" id="c0" data-start="0.38" data-duration="1.54"><span>Hi mommy, daddy!</span></div>
       <div class="cap hook clip" id="c1" data-start="1.92" data-duration="1.38"><span>Hi mommy, daddy!</span></div>
       <div class="cap clip" id="c2" data-start="3.56" data-duration="1.24"><span>Assalamualaikum</span></div>
@@ -80,17 +87,19 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       <div class="cap clip" id="c33" data-start="42.78" data-duration="1.16"><span>Thank you all,</span></div>
       <div class="cap clip" id="c34" data-start="43.94" data-duration="0.96"><span>bye-bye!</span></div>
       <div id="tag" class="clip" data-start="7.637" data-duration="2.02"><div class="card"><span>Benjamin Malik</span></div></div>
-      <div id="endname" class="clip" data-start="54.8" data-duration="1.8"><span>Benjamin <b>&#9825;</b></span></div>
-      <div id="fade" class="clip" data-start="0" data-duration="56.6"></div>
-      <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="56.6" data-volume="1"></audio>
+      <div id="endname" class="clip" data-start="58.917" data-duration="2.25"><span>Benjamin</span><span>&amp; Ayden <b>&#9825;</b></span></div>
+      <div id="fade" class="clip" data-start="0" data-duration="61.167"></div>
+      <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="61.167" data-volume="1"></audio>
       <audio id="sfx0" src="assets/sfx/n_pop.wav" data-start="0.38" data-duration="0.11" data-volume="0.16"></audio>
       <audio id="sfx1" src="assets/sfx/n_pop.wav" data-start="1.92" data-duration="0.11" data-volume="0.16"></audio>
       <audio id="sfx2" src="assets/sfx/paper.wav" data-start="7.637" data-duration="0.35" data-volume="0.22"></audio>
       <audio id="sfx3" src="assets/sfx/n_whoosh.wav" data-start="25.017" data-duration="0.45" data-volume="0.13"></audio>
       <audio id="sfx4" src="assets/sfx/n_whoosh.wav" data-start="35.45" data-duration="0.45" data-volume="0.13"></audio>
       <audio id="sfx5" src="assets/sfx/n_whoosh.wav" data-start="44.75" data-duration="0.45" data-volume="0.13"></audio>
-      <audio id="sfx6" src="assets/sfx/shutter.wav" data-start="54.6" data-duration="0.22" data-volume="0.3"></audio>
-      <audio id="sfx7" src="assets/sfx/n_shimmer.wav" data-start="54.8" data-duration="0.96" data-volume="0.12"></audio>
+      <audio id="sfx6" src="assets/sfx/n_whoosh.wav" data-start="54.45" data-duration="0.45" data-volume="0.13"></audio>
+      <audio id="sfx7" src="assets/sfx/shutter.wav" data-start="58.217" data-duration="0.22" data-volume="0.28"></audio>
+      <audio id="sfx8" src="assets/sfx/shutter.wav" data-start="58.567" data-duration="0.22" data-volume="0.24"></audio>
+      <audio id="sfx9" src="assets/sfx/n_shimmer.wav" data-start="58.917" data-duration="0.96" data-volume="0.12"></audio>
     </div>
     <script>
 window.__timelines = window.__timelines || {};
@@ -98,7 +107,7 @@ const tl = gsap.timeline({ paused: true });
 tl.set("#flash", { opacity: 0 }, 0);
 tl.set("#wipe", { x: -1200 }, 0);
 // slow drift on every shot, and a punch-in roughly half way through the longer ones
-for (const s of [{"t0": 0, "t1": 3.3, "p": null}, {"t0": 3.3, "t1": 6.5667, "p": null}, {"t0": 6.5667, "t1": 11.0333, "p": 9.657}, {"t0": 11.0333, "t1": 15.6333, "p": 13.163}, {"t0": 15.6333, "t1": 19.2333, "p": 17.663}, {"t0": 19.2333, "t1": 25.1667, "p": 22.883}, {"t0": 25.1667, "t1": 29.9667, "p": 27.737}, {"t0": 29.9667, "t1": 35.6, "p": 32.547}, {"t0": 35.6, "t1": 42.6, "p": 38.48}, {"t0": 42.6, "t1": 44.9, "p": null}, {"t0": 44.9, "t1": 48.3, "p": null}, {"t0": 48.3, "t1": 51.7, "p": null}, {"t0": 51.7, "t1": 54.6, "p": null}]) {
+for (const s of [{"t0": 0, "t1": 3.3, "p": null}, {"t0": 3.3, "t1": 6.5667, "p": null}, {"t0": 6.5667, "t1": 11.0333, "p": 9.657}, {"t0": 11.0333, "t1": 15.6333, "p": 13.163}, {"t0": 15.6333, "t1": 19.2333, "p": 17.663}, {"t0": 19.2333, "t1": 25.1667, "p": 22.883}, {"t0": 25.1667, "t1": 29.9667, "p": 27.737}, {"t0": 29.9667, "t1": 35.6, "p": 32.547}, {"t0": 35.6, "t1": 42.6, "p": 38.48}, {"t0": 42.6, "t1": 44.9, "p": null}, {"t0": 44.9, "t1": 48.3, "p": null}, {"t0": 48.3, "t1": 51.7, "p": null}, {"t0": 51.7, "t1": 54.6, "p": null}, {"t0": 54.6, "t1": 58.1667, "p": null}]) {
   tl.set("#vwrap", { scale: 1.0, transformOrigin: "50% 40%" }, s.t0);
   tl.to("#vwrap", { scale: 1.05, ease: "none", duration: s.t1 - s.t0 }, s.t0);
   if (s.p) { tl.set("#punch", { scale: 1.14, transformOrigin: "50% 38%" }, s.p); tl.set("#punch", { scale: 1 }, s.t1); }
@@ -113,19 +122,22 @@ for (const el of document.querySelectorAll(".cap")) {
 tl.fromTo("#tag .card", { x: -90, opacity: 0, rotation: -7 }, { x: 0, opacity: 1, rotation: -2, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 7.637);
 tl.set("#tag .card", { opacity: 0 }, 0);
 // cream page-turn across each time jump: covers the cut, then leaves to the right
-for (const w of [25.1667, 35.6, 44.9]) {
+for (const w of [25.1667, 35.6, 44.9, 54.6]) {
   tl.fromTo("#wipe", { x: -1200 }, { x: 0, duration: 0.22, ease: "power2.in", immediateRender: false }, w - 0.22);
   tl.fromTo("#wipe", { x: 0 }, { x: 1200, duration: 0.3, ease: "power2.out", immediateRender: false }, w);
   tl.set("#wipe", { x: -1200 }, w + 0.31);
 }
 // closing freeze: camera flash, slow push, name fades in, gentle fade to the end
-const E = 54.6;
-tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, E);
-tl.fromTo("#endimg", { scale: 1.0, transformOrigin: "50% 35%" }, { scale: 1.07, duration: 2.0, ease: "none", immediateRender: false }, E);
-tl.fromTo("#endname span", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, E + 0.2);
+const E = 58.1667;
+// closing card: the two photos are dropped onto the page one after the other, then the names
+tl.fromTo("#pb", { y: -80, opacity: 0, rotation: -12, scale: 1.08 }, { y: 0, opacity: 1, rotation: -5, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, E + 0.05);
+tl.fromTo("#pa", { y: -80, opacity: 0, rotation: 12, scale: 1.08 }, { y: 0, opacity: 1, rotation: 4, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, E + 0.4);
+tl.set(["#pb", "#pa"], { opacity: 0 }, 0);
+tl.fromTo(["#pb", "#pa"], { scale: 1 }, { scale: 1.03, duration: 2.2, ease: "none", immediateRender: false }, E + 0.8);
+tl.fromTo("#endname span", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.15, ease: "power2.out", immediateRender: false }, E + 0.75);
 tl.set("#endname span", { opacity: 0 }, 0);
 tl.set("#fade", { opacity: 0 }, 0);
-tl.to("#fade", { opacity: 1, duration: 0.6, ease: "power1.in" }, 56.6 - 0.6);
+tl.to("#fade", { opacity: 1, duration: 0.6, ease: "power1.in" }, 61.167 - 0.6);
 window.__timelines["main"] = tl;
 tl.seek(0);
 </script>

@@ -1,0 +1,197 @@
+[
+ {
+  "id": "hi",
+  "clip": "c07",
+  "in": 72.3,
+  "out": 75.6,
+  "z": 1.8,
+  "cx": 0.6,
+  "cy": 0.5,
+  "gain": 1.4,
+  "note": "HOOK: Hi mommy! Hi daddy!"
+ },
+ {
+  "id": "i1",
+  "clip": "c07",
+  "in": 20.2,
+  "out": 23.45,
+  "z": 1.6,
+  "cx": 0.42,
+  "cy": 0.55,
+  "gain": 1.4,
+  "note": "Assalamualaikum to our parents and friends"
+ },
+ {
+  "id": "i2",
+  "clip": "c07",
+  "in": 23.45,
+  "out": 27.95,
+  "z": 1.75,
+  "cx": 0.48,
+  "cy": 0.55,
+  "gain": 1.4,
+  "punch": 26.54,
+  "note": "My name is Benjamin Malik ... I'm six years old"
+ },
+ {
+  "id": "i3",
+  "clip": "c07",
+  "in": 27.95,
+  "out": 32.55,
+  "z": 1.6,
+  "cx": 0.55,
+  "cy": 0.55,
+  "gain": 1.4,
+  "punch": 30.08,
+  "note": "Today I'm going to tell you the story of the girl who changed history"
+ },
+ {
+  "id": "i4",
+  "clip": "c07",
+  "in": 32.55,
+  "out": 36.15,
+  "z": 1.55,
+  "cx": 0.42,
+  "cy": 0.55,
+  "gain": 1.4,
+  "punch": 34.58,
+  "note": "Based on the true story of Ruby Bridges, USA (repeated 'in 1960' removed)"
+ },
+ {
+  "id": "st",
+  "clip": "c07",
+  "in": 37.45,
+  "out": 43.4,
+  "z": 1.6,
+  "cx": 0.5,
+  "cy": 0.56,
+  "gain": 1.4,
+  "punch": 41.1,
+  "note": "In 1960 there was a little six-year-old black girl named Ruby Bridges"
+ },
+ {
+  "id": "d1",
+  "clip": "c07",
+  "in": 186.45,
+  "out": 191.25,
+  "z": 1.55,
+  "cx": 0.48,
+  "cy": 0.52,
+  "gain": 1.4,
+  "punch": 189.02,
+  "note": "Despite all the hatred around her, Ruby never gave up going to school"
+ },
+ {
+  "id": "d2",
+  "clip": "c07",
+  "in": 191.7,
+  "out": 197.35,
+  "z": 1.55,
+  "cx": 0.56,
+  "cy": 0.48,
+  "gain": 1.4,
+  "punch": 194.28,
+  "note": "She continued and eventually became a symbol of courage, equality and hope"
+ },
+ {
+  "id": "mo",
+  "clip": "c07",
+  "in": 296.3,
+  "out": 303.3,
+  "z": 1.55,
+  "cx": 0.48,
+  "cy": 0.6,
+  "gain": 1.4,
+  "punch": 299.18,
+  "note": "A powerful lesson: even a little child can make a big difference"
+ },
+ {
+  "id": "bye",
+  "clip": "c07",
+  "in": 304.4,
+  "out": 306.7,
+  "z": 1.4,
+  "cx": 0.46,
+  "cy": 0.58,
+  "gain": 1.4,
+  "note": "Thank you all, bye bye!"
+ },
+ {
+  "id": "bow1",
+  "clip": "c07",
+  "in": 324.6,
+  "out": 328.0,
+  "z": 1.55,
+  "cx": 0.55,
+  "cy": 0.5,
+  "gain": 1.0,
+  "note": "with friends on stage"
+ },
+ {
+  "id": "bow2",
+  "clip": "c07",
+  "in": 328.0,
+  "out": 331.4,
+  "z": 1.45,
+  "cx": 0.5,
+  "cy": 0.44,
+  "gain": 1.0,
+  "note": "arms up"
+ },
+ {
+  "id": "bow3",
+  "clip": "c07",
+  "in": 331.4,
+  "out": 334.3,
+  "z": 1.55,
+  "cx": 0.46,
+  "cy": 0.48,
+  "gain": 1.0,
+  "note": "the bow"
+ },
+ {
+  "id": "ayden",
+  "clip": "c06",
+  "in": 0.3,
+  "out": 3.85,
+  "z": 1.9,
+  "cx": 0.46,
+  "cy": 0.58,
+  "gain": 1.0,
+  "note": "Ayden (adik, baju merah) di pentas; suara di belakang: 'okay dik, dik dah habis...' tamat 3.68"
+ },
+ {
+  "id": "end",
+  "clip": "c07",
+  "in": 316.0,
+  "out": 319.0,
+  "gain": 0.9,
+  "freeze": {
+   "clip": "c07",
+   "t": 331.0,
+   "z": 1.45,
+   "cx": 0.52,
+   "cy": 0.44,
+   "blur": true
+  },
+  "stills": [
+   {
+    "name": "still_ben",
+    "clip": "c07",
+    "t": 331.0,
+    "z": 1.55,
+    "cx": 0.58,
+    "cy": 0.4
+   },
+   {
+    "name": "still_ayden",
+    "clip": "c06",
+    "t": 1.0,
+    "z": 2.2,
+    "cx": 0.46,
+    "cy": 0.56
+   }
+  ],
+  "note": "closing card: two photos (Benjamin arms up, Ayden) on a cream page + 'Benjamin & Ayden'; sound = hall applause after Benjamin's story"
+ }
+]

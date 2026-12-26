@@ -176,21 +176,52 @@
   "t1": 54.6
  },
  {
+  "id": "ayden",
+  "clip": "c06",
+  "in": 0.3,
+  "out": 3.85,
+  "z": 1.9,
+  "cx": 0.46,
+  "cy": 0.58,
+  "gain": 1.0,
+  "note": "Ayden (adik, baju merah) di pentas; suara di belakang: 'okay dik, dik dah habis...' tamat 3.68",
+  "t0": 54.6,
+  "t1": 58.1667
+ },
+ {
   "id": "end",
   "clip": "c07",
-  "in": 334.3,
-  "out": 336.3,
+  "in": 316.0,
+  "out": 319.0,
+  "gain": 0.9,
   "freeze": {
    "clip": "c07",
    "t": 331.0,
    "z": 1.45,
    "cx": 0.52,
    "cy": 0.44,
-   "blur": false
+   "blur": true
   },
-  "gain": 1.0,
-  "note": "freeze: Benjamin arms up, name",
-  "t0": 54.6,
-  "t1": 56.6
+  "stills": [
+   {
+    "name": "still_ben",
+    "clip": "c07",
+    "t": 331.0,
+    "z": 1.55,
+    "cx": 0.58,
+    "cy": 0.4
+   },
+   {
+    "name": "still_ayden",
+    "clip": "c06",
+    "t": 1.0,
+    "z": 2.2,
+    "cx": 0.46,
+    "cy": 0.56
+   }
+  ],
+  "note": "closing card: two photos (Benjamin arms up, Ayden) on a cream page + 'Benjamin & Ayden'; sound = hall applause after Benjamin's story",
+  "t0": 58.1667,
+  "t1": 61.1667
  }
 ]

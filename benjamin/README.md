@@ -1,6 +1,6 @@
 # Video keluarga Benjamin: 9:16
 
-Status: **preview v4, menunggu kelulusan** (`preview/benjamin_preview_v4.mp4`, 56.6 s). Render final hanya selepas diluluskan.
+Status: **preview v5, menunggu kelulusan** (`preview/benjamin_preview_v5.mp4`, 61.2 s). v5 = v4 + Ayden di hujung (pilihan pemilik). Render final hanya selepas diluluskan.
 
 **Siapa siapa (pembetulan v4, disahkan dengan screenshot daripada pemilik):** Benjamin = budak berambut panjang, berblazer hitam dan berbaju biru muda. Dia bercerita tentang Ruby Bridges di pentas, dengan latar torii dan Gunung Fuji (klip c07). Budak berbaju Korea dan budak graduasi = Ayden, adiknya. MC berbaju kuning **bukan** Benjamin; v3 tersilap tentang ini.
 
@@ -10,14 +10,14 @@ Gaya: video kenangan keluarga, seolah-olah keluarga sendiri yang edit. Tiada tem
 | fail | masa rakam | isi |
 |---|---|---|
 | **c07** | 16:23 | **Benjamin bercerita tentang Ruby Bridges (6 minit). Digunakan untuk v4.** "Hi mommy, daddy!" 72.7s, perkenalan 20.5s, cerita 37–58s dan 108–197s, pengajaran 286–303s, "Thank you all, bye-bye" 304.6s, tunduk hormat di depan torii 324–334s |
-| c06 | 16:44 | Ayden (baju Korea) di pentas |
+| c06 | 16:44 | Ayden (baju merah/Korea, disahkan oleh pemilik) di pentas. 0.3–3.85s digunakan dalam v5 |
 | c05 | 17:51 | Sesi penyampaian hadiah |
 | c04 | 17:52 | MC baju kuning, Mommy peluk Ayden |
 | c03 | 18:08 | Mommy bermain dengan budak kecil |
 | c02 | 18:34 | Graduasi Ayden |
 | c01 | 18:36 | Daddy dukung Ayden dengan sijil |
 
-c01–c06 tidak digunakan dalam v4. Semua shot dalam v4 menunjukkan Benjamin.
+v5 menggunakan c07 (Benjamin) dan c06 0.3–3.85s (Ayden). c01–c05 tidak digunakan.
 
 ## Susunan v4 (`edit/shots.json`)
 1. Hook: "Hi mommy, daddy!" dua kali (c07 72.3s), Benjamin tersenyum di mikrofon.
@@ -25,7 +25,9 @@ c01–c06 tidak digunakan dalam v4. Semua shot dalam v4 menunjukkan Benjamin.
 3. "In 1960, there was a little six-year-old black girl named Ruby Bridges."
 4. Page-turn → "Despite all the hatred around her, Ruby never gave up going to school. She continued and eventually became a symbol of courage, equality and hope."
 5. Page-turn → "A powerful lesson, sometimes even a little child can make a big difference in changing the world." → "Thank you all, bye-bye!"
-6. Page-turn → Benjamin dan kawan-kawan di depan torii, tangan diangkat dan tunduk hormat → freeze frame (tangan diangkat) + "Benjamin ♡".
+6. Page-turn → Benjamin dan kawan-kawan di depan torii, tangan diangkat dan tunduk hormat.
+7. (v5) Page-turn → Ayden di pentas dengan baju merah (c06).
+8. (v5) Kad penutup: halaman krim dengan dua gambar (Benjamin angkat tangan, Ayden) dan "Benjamin & Ayden ♡"; bunyi tepukan dewan (c07 316–319s). Generator: `scripts/gen_hf_v5.py`.
 
 ## Design v4 (berbeza daripada v1–v3 dan Elenour)
 - Gaya "storybook": caption Nunito 900 putih dengan garis navy. Hook berwarna kuning dan lebih besar.
@@ -40,7 +42,8 @@ c01–c06 tidak digunakan dalam v4. Semua shot dalam v4 menunjukkan Benjamin.
 python3 scripts/build.py <scratch>          # raw/cNN.mp4 -> edit/broll.mp4, bed_raw.wav, timeline.json, freeze.png
 ffmpeg -i <scratch>/edit/bed_raw.wav -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 <scratch>/hf/assets/bed.wav
 cp <scratch>/edit/broll.mp4 <scratch>/edit/freeze.png <scratch>/hf/assets/
-python3 scripts/gen_hf_v4.py <scratch>      # -> <scratch>/hf/index.html (v1: gen_hf.py, v2: gen_hf_v2.py, v3: gen_hf_v3.py)
+cp <scratch>/edit/still_*.png <scratch>/hf/assets/
+python3 scripts/gen_hf_v5.py <scratch>      # -> <scratch>/hf/index.html (v1–v4: gen_hf.py … gen_hf_v4.py)
 cd <scratch>/hf && npx hyperframes@0.10.15 render -q delivery --video-frame-format png -o final.mp4
 ```
 Aset dalam `<scratch>/hf/assets`: broll.mp4, bed.wav, freeze.png, fonts/ (Nunito 900, Fraunces 600 italic dari @fontsource), sfx/.

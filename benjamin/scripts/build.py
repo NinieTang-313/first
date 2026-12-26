@@ -44,6 +44,11 @@ for i, sh in enumerate(shots):
                         "-vf", ",".join(vf_for(src, sh["z"], sh["cx"], sh["cy"])), "-frames:v", str(n),
                         "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-r", "30", "-g", "30",
                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
+    # "stills": extra still frames for the closing card, written as <scratch>/edit/<name>.png
+    for st in sh.get("stills", []):
+        ssrc = f"{S}/raw/{st['clip']}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st["t"]), "-i", ssrc, "-frames:v", "1",
+                        "-vf", ",".join(vf_for(ssrc, st.get("z", 1.0), st.get("cx", .5), st.get("cy", .5))[:-1] + ["format=rgb24"]), f"{E}/{st['name']}.png"], check=True)
     lst.append(f"file '{out}'")
     # audio: the clip's own sound, 25 ms fades at each cut so nothing clicks
     # "ain": take the sound from another moment of the same clip (e.g. the MC's line over his podium shot)
