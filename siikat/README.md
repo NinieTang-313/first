@@ -1,6 +1,6 @@
 # SiiKat × Annahoo Clinic: "Glow From Within, Beyond Tiredness" (community talk, 18.12.2026)
 
-Video 9:16, 1:59 (119.17 s), tanpa muzik. Ada petikan suara speaker asal (bersubtitle); slot selebihnya untuk VO Ninie (rujuk `SKRIP_VOICEOVER.md`).
+Video 9:16, 2:16 (136.17 s), termasuk babak room tour bilik treatment (fail Drive berasingan 1xWgoAoR…, disimpan sebagai `src/VID_room.mp4`), tanpa muzik. Ada petikan suara speaker asal (bersubtitle); slot selebihnya untuk VO Ninie (rujuk `SKRIP_VOICEOVER.md`).
 
 ## Status
 Tema dipilih: **A. Warm Gold** (Great Vibes + Cormorant Garamond, bingkai emas nipis, glow gelap lembut di belakang teks).

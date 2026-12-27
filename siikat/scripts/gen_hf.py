@@ -36,16 +36,17 @@ for fam, pkg, w, st in FONTFILES:
 # kind: chapter (small label + script/serif title), quote, lower (name tag), end
 def at(shot, off): return round(SH[shot]["t0"] + off, 3)
 CARDS = [
-  dict(kind="chapter", t0=at("spa", 3.0),    t1=at("spa", 6.5),    pos="bottom", label="SiiKat Natural Head Spa", title="a safe space<br>for women"),
+  dict(kind="chapter", t0=at("spa", 2.8),    t1=at("spa", 5.9),    pos="bottom", label="SiiKat Natural Head Spa", title="a safe space<br>for women"),
   dict(kind="quote",   t0=at("neon", 0.3),   t1=at("neon", 3.4),   pos="bottom", title="dear tired me,", sub="this one's for you."),
   dict(kind="chapter", t0=at("host", 0.3),   t1=at("host", 3.4),   pos="top", label="community talk", title="the talk"),
   dict(kind="chapter", t0=at("lineup", 0.3), t1=at("lineup", 4.4), pos="top", label="glow from within", title="inside, outside<br>&amp; the soul"),
   dict(kind="lower",   t0=at("dr", 0.1),     t1=at("dr", 2.95),    name="Dr. Fatin Nabilah", role="Annahoo Clinic"),
   dict(kind="lower",   t0=at("brown", 0.3),  t1=at("brown", 4.3),   name="The Founder", role="SiiKat Natural Head Spa"),
   dict(kind="lower",   t0=at("prisca", 0.3), t1=at("priscaSB", 2.6), name="Prisca", role="sound healer · NLP practitioner · author"),
-  dict(kind="chapter", t0=at("drink", 0.4),  t1=at("drink", 4.4),  pos="top", label="a little treat", title="pink pick-me-up"),
+  dict(kind="chapter", t0=at("drink", 0.3),  t1=at("drink", 3.6),  pos="top", label="a little treat", title="pink pick-me-up"),
   dict(kind="chapter", t0=at("ratu", 0.4),   t1=at("ratu", 5.6),   pos="top", label="13 steps · 1.5 hours", title="Signature<br>Ratu Headspa"),
-  dict(kind="chapter", t0=at("scan1", 0.4),  t1=at("scan1", 4.6),  pos="top", label="scalp scan", title="your scalp<br>tells your story"),
+  dict(kind="chapter", t0=at("scan1", 0.3),  t1=at("scan1", 4.0),  pos="top", label="scalp scan", title="your scalp<br>tells your story"),
+  dict(kind="chapter", t0=at("tour1", 0.3),  t1=at("tour2", 2.7),  pos="top", label="behind the doors", title="the treatment<br>rooms"),
   dict(kind="chapter", t0=at("bag", 0.3),    t1=at("bag", 3.4),    pos="top", label="goodie bag", title="a little something<br>to take home"),
   dict(kind="end",     t0=at("endbg", 0.3),  t1=DUR),
 ]
@@ -78,6 +79,13 @@ CAPS_SRC = [
   ("scanB", 217.50, 221.60, "itu yang jadi botak tu."),
   ("scanC", 225.18, 227.64, "Tapi benda tu sebenarnya masih boleh dirawat."),
   ("scanC", 227.64, 229.45, "Just do the treatment."),
+  ("tourSB1", 25.71, 26.50, "So, pakai lampu."),
+  ("tourSB1", 26.81, 28.30, "Lampu yang malap je."),
+  ("tourSB1", 28.55, 29.30, "Menenangkan tu."),
+  ("tourSB2", 72.12, 73.30, "Tak cukup tidur, kan?"),
+  ("tourSB2", 73.40, 75.85, "So memang akan lena lah."),
+  ("tourSB3", 230.04, 232.30, "Badan ada macam sauna tadi,"),
+  ("tourSB3", 232.42, 235.90, "lepas tu ada massage, body scrub, body mask."),
 ]
 CAPS = []
 for sid, s, e, txt in CAPS_SRC:
@@ -86,7 +94,7 @@ for sid, s, e, txt in CAPS_SRC:
 for i in range(len(CAPS) - 1):   # never overlap the next line
     CAPS[i]["t1"] = min(CAPS[i]["t1"], CAPS[i + 1]["t0"])
 # soft cream dip on the cuts between chapters
-DIPS = [SH[k]["t0"] for k in ("host", "drinkSB", "ratu", "scan1", "bag", "endbg")]
+DIPS = [SH[k]["t0"] for k in ("host", "drinkSB", "ratu", "scan1", "tour1", "bag", "endbg")]
 
 def card_html(i, c):
     k = c["kind"]
@@ -144,7 +152,7 @@ THEMES = {
 .cap span { position: relative; isolation: isolate; font-weight: 600; font-size: 54px; line-height: 1.12; color: var(--ink);
   text-shadow: 0 2px 4px rgba(40,24,12,.7), 0 0 22px rgba(40,24,12,.55); }
 .cap span::before { content: ""; position: absolute; inset: -40px -70px; z-index: -1;
-  background: radial-gradient(closest-side, rgba(38,24,14,.42), rgba(38,24,14,0)); }
+  background: radial-gradient(closest-side, rgba(38,24,14,.55), rgba(38,24,14,.2) 60%, rgba(38,24,14,0)); }
 .title { font-family: 'Great Vibes', cursive; color: var(--ink); font-size: 120px; line-height: 1.02;
   text-shadow: 0 2px 4px rgba(60,35,15,.45), 0 0 30px rgba(60,35,15,.35); }
 .label { font-weight: 600; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px;

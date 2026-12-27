@@ -16,7 +16,7 @@
   "id": "spa",
   "clip": "VID_20261218_111124",
   "in": 0.8,
-  "dur": 6.9,
+  "dur": 6.2,
   "sec": "arrive",
   "zoom": [
    1.0,
@@ -167,7 +167,7 @@
   "id": "drink",
   "clip": "VID_20261218_124940",
   "in": 9.8,
-  "dur": 4.6,
+  "dur": 3.8,
   "zoom": [
    1.0,
    1.06
@@ -192,7 +192,7 @@
  {
   "id": "poster",
   "img": "retouch_2026121816510846.jpg",
-  "dur": 4.2,
+  "dur": 3.6,
   "sec": "ratu",
   "zoom": [
    1.0,
@@ -204,7 +204,7 @@
   "id": "scan1",
   "clip": "VID_20261218_132829",
   "in": 29.0,
-  "dur": 4.8,
+  "dur": 4.2,
   "sec": "scan",
   "zoom": [
    1.0,
@@ -262,6 +262,73 @@
   "fix": [
    "colorchannelmixer=rr=0.86:gg=0.95:bb=1.22",
    "eq=saturation=0.78"
+  ]
+ },
+ {
+  "id": "tour1",
+  "clip": "VID_room",
+  "in": 9.3,
+  "dur": 3.2,
+  "sec": "tour",
+  "zoom": [
+   1.06,
+   1.14
+  ]
+ },
+ {
+  "id": "tour2",
+  "clip": "VID_room",
+  "in": 30.7,
+  "dur": 3.0,
+  "sec": "tour",
+  "zoom": [
+   1.14,
+   1.06
+  ]
+ },
+ {
+  "id": "tourSB1",
+  "clip": "VID_room",
+  "in": 54.6,
+  "dur": 3.65,
+  "audio": {
+   "clip": "VID_room",
+   "in": 25.65
+  },
+  "sec": "tour",
+  "zoom": [
+   1.04,
+   1.12
+  ]
+ },
+ {
+  "id": "tourSB2",
+  "clip": "VID_room",
+  "in": 114.2,
+  "dur": 3.9,
+  "audio": {
+   "clip": "VID_room",
+   "in": 72.0
+  },
+  "sec": "tour",
+  "zoom": [
+   1.12,
+   1.04
+  ]
+ },
+ {
+  "id": "tourSB3",
+  "clip": "VID_room",
+  "in": 184.0,
+  "dur": 5.95,
+  "audio": {
+   "clip": "VID_room",
+   "in": 229.95
+  },
+  "sec": "tour",
+  "zoom": [
+   1.04,
+   1.1
   ]
  },
  {
