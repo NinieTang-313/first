@@ -214,7 +214,7 @@ TH = THEMES[THEME]
 # on a cream card in the centre for the other themes
 if THEME == "gold":
     CTITLE = '<div id="ctitle" style="top:840px"><div class="in"><div class="title">Glow from within,</div><div class="sub">beyond tiredness</div></div></div>'
-    DECO = ('<div id="frame"></div>' + "".join(
+    DECO = ("".join(
         f'<svg class="spark" id="sp{i}" style="left:{x}px;top:{y}px" viewBox="0 0 40 40"><path d="M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0Z"/></svg>'
         for i, (x, y) in enumerate([(170, 850), (880, 880), (800, 1090)])))
 elif THEME == "sage":
@@ -317,8 +317,7 @@ doc = f"""<!doctype html>
         tl.to("#" + c.id + " span", {{ opacity: 0, duration: 0.12 }}, c.t1 - 0.12);
       }}
       // ---- theme decoration -------------------------------------------------------------
-      if (document.querySelector("#frame")) {{
-        tl.fromTo("#frame", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8 }}, {COLLAGE_OUT + 0.6});
+      if (document.querySelector(".spark")) {{
         tl.fromTo(".spark", {{ opacity: 0, scale: 0.2, rotation: -40 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)", stagger: 0.25 }}, 2.2);
         tl.to(".spark", {{ opacity: 0, scale: 0.4, duration: 0.4, stagger: 0.1 }}, {COLLAGE_OUT - 0.4});
       }}
