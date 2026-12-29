@@ -25,8 +25,19 @@ Till next time, SiiKat. 🌿
 
 ---
 
-## Versi pendek (TikTok / Reels)
+## TikTok
 
-Grateful beyond words for this opportunity. ✨ Terima kasih kepada founder SiiKat Natural Head Spa, Dr. Fatin Nabilah dari Annahoo Clinic, dan Prisca, for a morning that reminded me: rehat tu bukan luxury, tapi satu keperluan. 🤍
+**Pilihan 1 (grateful, elegan)**
 
-#GlowFromWithin #SiiKatNaturalHeadSpa #AnnahooClinic #FromScalpToSoul #SelfLove
+Bila last time you betul-betul rest? 🤍
+Grateful beyond words for this opportunity. Satu pagi yang tenang di SiiKat Natural Head Spa, bersama Annahoo Clinic, for a community talk on glowing from within.
+Thank you to the founder of SiiKat, Dr. Fatin Nabilah and Prisca. I walked in tired, I walked out reminded: rehat tu bukan luxury, tapi satu keperluan. ✨
+
+#GlowFromWithin #SiiKatNaturalHeadSpa #AnnahooClinic #HeadSpaKL #SelfCareMalaysia #FromScalpToSoul
+
+**Pilihan 2 (pendek)**
+
+POV: you finally rest, and your scalp tells its story. 🌿
+Sangat bersyukur dapat opportunity ni. Thank you SiiKat Natural Head Spa & Annahoo Clinic for the warmest morning. 🤍
+
+#GlowFromWithin #SiiKat #AnnahooClinic #HeadSpa #SelfCare
