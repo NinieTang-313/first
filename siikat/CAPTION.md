@@ -44,26 +44,28 @@ Sangat bersyukur dapat opportunity ni. Thank you SiiKat Natural Head Spa & Annah
 
 ---
 
-## Threads (3 post bersambung)
+## Threads (gaya Threads: berbual, satu idea satu post, akhir dengan soalan)
 
-Threads lebih santai dan berbual. Tiap post bawah 500 aksara. Threads cuma bagi satu topic tag; cadangan: **Self Care** atau **Wellness**.
+Pattern Threads: ayat pertama jadi hook, baris pendek, sangat sedikit emoji, tiada deretan hashtag (Threads cuma bagi satu topic tag; pilih **Self Care** atau **Wellness**), dan akhiri dengan soalan supaya orang reply.
 
-**Post 1 (letak video kat sini)**
+**1/3 (letak video kat sini)**
 
-Bila last time you betul-betul rest? Not the scroll-in-bed kind of rest, tapi rehat yang buat jiwa you rasa tenang. 🤍
+Pernah rasa penat yang tidur pun tak boleh hilangkan?
 
-Hari tu I dapat opportunity untuk join a community talk di SiiKat Natural Head Spa bersama Annahoo Clinic: Glow From Within, Beyond Tiredness. Honestly, I'm still so grateful.
+That was exactly the topic hari tu: Glow From Within, Beyond Tiredness. A community talk di SiiKat Natural Head Spa bersama Annahoo Clinic. Grateful sangat dapat opportunity ni. 🧵
 
-**Post 2**
+**2/3**
 
 Tiga wanita, tiga perspektif:
 
-• Dr. Fatin Nabilah (Annahoo Clinic) on the inside, apa yang badan kita perlukan dari dalam
-• The founder of SiiKat on the outside, from scalp care to the little rituals
-• Prisca on the soul, sebab self-love is where healing begins
+Inside: Dr. Fatin Nabilah, Annahoo Clinic.
+Outside: the founder of SiiKat herself.
+The soul: Prisca, sebab self-love is where healing begins.
 
-**Post 3**
+**3/3**
 
-Satu benda yang I bawa balik: rehat tu bukan luxury, tapi satu keperluan.
+The one thing I'm keeping: rehat tu bukan luxury, tapi satu keperluan.
 
-Thank you SiiKat and Annahoo Clinic for having me. Sangat appreciate the warm hospitality, and the goodie bag pun sangat thoughtful. Till next time. ✨
+Thank you SiiKat and Annahoo Clinic for having me. 🤍
+
+So, bila last time you betul-betul rest?
