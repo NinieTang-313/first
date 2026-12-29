@@ -1,0 +1,32 @@
+# Caption: SiiKat × Annahoo Clinic, "Glow From Within, Beyond Tiredness"
+
+Gaya: Melayu dan English seimbang, elegan, penuh rasa terima kasih.
+Tukar `[@...]` kepada handle sebenar sebelum post.
+
+---
+
+## Versi penuh (Instagram)
+
+Glow from within, beyond tiredness. ✨
+
+Honestly, I'm still taking it all in. Bukan selalu kita dapat peluang untuk duduk, slow down, dan betul-betul dengar apa yang badan dan jiwa kita cuba sampaikan. So when this opportunity came my way, I was beyond excited, dan sangat-sangat bersyukur.
+
+A heartfelt thank you to the founder of SiiKat Natural Head Spa [@siikat] for welcoming us into your beautiful space. Ruang yang tenang, hangat, and so thoughtfully designed, truly from scalp to soul. 🤍
+
+Terima kasih juga kepada Dr. Fatin Nabilah dari Annahoo Clinic [@annahooclinic], for reminding us that real glow starts dari dalam. And to Prisca, for the gentle reminder that self-love is where healing begins.
+
+To the whole SiiKat team, thank you for the warm hospitality, the little pink pick-me-up, and the goodie bag yang sangat thoughtful.
+
+I walked in tired. I walked out with a reminder yang I akan simpan lama: rehat tu bukan luxury, tapi satu keperluan.
+
+Till next time, SiiKat. 🌿
+
+#GlowFromWithin #BeyondTiredness #SiiKatNaturalHeadSpa #AnnahooClinic #FromScalpToSoul #HeadSpaMalaysia #ScalpCare #SelfLove #WellnessJourney #MeTime
+
+---
+
+## Versi pendek (TikTok / Reels)
+
+Grateful beyond words for this opportunity. ✨ Terima kasih kepada founder SiiKat Natural Head Spa, Dr. Fatin Nabilah dari Annahoo Clinic, dan Prisca, for a morning that reminded me: rehat tu bukan luxury, tapi satu keperluan. 🤍
+
+#GlowFromWithin #SiiKatNaturalHeadSpa #AnnahooClinic #FromScalpToSoul #SelfLove
