@@ -33,7 +33,7 @@ Bila last time you betul-betul rest? 🤍
 Grateful beyond words for this opportunity. Satu pagi yang tenang di SiiKat Natural Head Spa, bersama Annahoo Clinic, for a community talk on glowing from within.
 Thank you to the founder of SiiKat, Dr. Fatin Nabilah and Prisca. I walked in tired, I walked out reminded: rehat tu bukan luxury, tapi satu keperluan. ✨
 
-#GlowFromWithin #SiiKatNaturalHeadSpa #AnnahooClinic #HeadSpaKL #SelfCareMalaysia #FromScalpToSoul
+#GlowFromWithin #SiiKatNaturalHeadSpa #AnnahooClinic #HeadSpaMalaysia #SelfCareMalaysia #FromScalpToSoul
 
 **Pilihan 2 (pendek)**
 
