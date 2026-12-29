@@ -41,3 +41,29 @@ POV: you finally rest, and your scalp tells its story. 🌿
 Sangat bersyukur dapat opportunity ni. Thank you SiiKat Natural Head Spa & Annahoo Clinic for the warmest morning. 🤍
 
 #GlowFromWithin #SiiKat #AnnahooClinic #HeadSpa #SelfCare
+
+---
+
+## Threads (3 post bersambung)
+
+Threads lebih santai dan berbual. Tiap post bawah 500 aksara. Threads cuma bagi satu topic tag; cadangan: **Self Care** atau **Wellness**.
+
+**Post 1 (letak video kat sini)**
+
+Bila last time you betul-betul rest? Not the scroll-in-bed kind of rest, tapi rehat yang buat jiwa you rasa tenang. 🤍
+
+Hari tu I dapat opportunity untuk join a community talk di SiiKat Natural Head Spa bersama Annahoo Clinic: Glow From Within, Beyond Tiredness. Honestly, I'm still so grateful.
+
+**Post 2**
+
+Tiga wanita, tiga perspektif:
+
+• Dr. Fatin Nabilah (Annahoo Clinic) on the inside, apa yang badan kita perlukan dari dalam
+• The founder of SiiKat on the outside, from scalp care to the little rituals
+• Prisca on the soul, sebab self-love is where healing begins
+
+**Post 3**
+
+Satu benda yang I bawa balik: rehat tu bukan luxury, tapi satu keperluan.
+
+Thank you SiiKat and Annahoo Clinic for having me. Sangat appreciate the warm hospitality, and the goodie bag pun sangat thoughtful. Till next time. ✨
