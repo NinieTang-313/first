@@ -69,3 +69,31 @@ The one thing I'm keeping: rehat tu bukan luxury, tapi satu keperluan.
 Thank you SiiKat and Annahoo Clinic for having me. 🤍
 
 So, bila last time you betul-betul rest?
+
+---
+
+## TikTok, video 2 (Sage, akaun kedua)
+
+**Pilihan 1 (cerita, grateful)**
+
+Penat yang tidur pun tak hilang? Same here. 🌿
+Hari tu I spent my morning di SiiKat Natural Head Spa untuk community talk bersama Annahoo Clinic. Three speakers, three different lenses: the body, the scalp and the soul.
+Truly grateful for this opportunity. Thank you to the founder of SiiKat, Dr. Fatin Nabilah, Prisca and the whole SiiKat team, sebab buat I rasa cared for from start to finish. 🤍
+I balik dengan hati yang lebih ringan. Rehat bukan luxury, it's a necessity.
+
+#GlowFromWithin #SiiKatNaturalHeadSpa #AnnahooClinic #HeadSpaMalaysia #ScalpCare #SelfCareMalaysia #FromScalpToSoul
+
+**Pilihan 2 (pendek, hook kuat)**
+
+13 steps, 1.5 hours, and my scalp finally got the attention it deserves. ✨
+Inside the Signature Ratu Headspa at SiiKat Natural Head Spa, plus a community talk bersama Annahoo Clinic. So thankful to be part of this. 🤍
+
+#SignatureRatuHeadspa #SiiKatNaturalHeadSpa #AnnahooClinic #HeadSpa #ScalpCare #GlowFromWithin
+
+**Pilihan 3 (soft, soalan untuk komen)**
+
+Bila kali terakhir you rehat betul-betul, bukan sekadar tidur? 🌿
+Satu pagi yang tenang di SiiKat Natural Head Spa × Annahoo Clinic mengingatkan I: glow tu bermula dari dalam. Thank you sangat to the founder, Dr. Fatin Nabilah, Prisca and the team for having me. Grateful, inspired, and very much rested. 🤍
+Comment below, what does rest look like for you?
+
+#GlowFromWithin #RestIsNotALuxury #SiiKatNaturalHeadSpa #AnnahooClinic #HeadSpaMalaysia #SelfCare
