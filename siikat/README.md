@@ -21,3 +21,8 @@ Klip HDR (HLG bt2020) ditonemap ke SDR, kemudian gred "cream" varian B (`scripts
 1. `python3 scripts/build_broll.py <scratch> <build>`: potong + gred `edit/shots.json` dan panel collage `edit/panels.json`.
 2. `python3 scripts/gen_hf.py <build> <projek> <gold|sage|mocha>`: komposisi HyperFrames.
 3. Render dalam 4 bahagian (boleh disambung jika terhenti): `npx hyperframes@0.10.15 render <projek> --start A --end B -q delivery --video-frame-format png`, gabung dengan concat, mux `speakers.wav`, encode CRF 18.
+
+## Video kedua (tema Sage, account TikTok lain)
+- Senarai babak: `edit_v2/shots.json` (1:53). Pembukaan hook ayat, tiada collage; ayat speaker dan babak berbeza dari video pertama.
+- Bina: `SHOTS=edit_v2/shots.json LOOK=sage python3 scripts/build_broll.py <scratch> <build_v2>`, kemudian `python3 scripts/gen_hf_v2.py <build_v2> <hf>/v2`, render dengan HyperFrames.
+- Skrip VO: `SKRIP_VOICEOVER_V2.md`.
