@@ -85,10 +85,32 @@ CAPS_SRC = [
   ("tG2", 40.54, 44.40, "Waterfall tu actually one of the healing instruments."),
   ("tG2", 44.47, 47.50, "Bila nampak colour tu kan, colour tu adalah colour therapy."),
 ]
+# Ninie's own voiceover (recorded over this cut): (start, end on the timeline, text, raised?) from Whisper on her export;
+# "raised" lifts the line above the event-title card on the pouch shot
+VO_CAPS = [
+  (2.79, 3.61, "Same here.", True),
+  (3.97, 7.27, "Hari tu, I spend my day dekat SiiKat Natural Head Spa", True),
+  (7.27, 10.13, "untuk community talk bersama dengan Annahoo Clinic.", False),
+  (24.45, 26.87, "Tiga speakers, three different lenses.", False),
+  (27.17, 28.65, "Untuk satu topik yang sama.", False),
+  (54.81, 56.27, "Then, the star of the day:", False),
+  (56.57, 57.95, "Signature Ratu Headspa.", False),
+  (83.27, 84.99, "Before anything,", False),
+  (84.99, 87.17, "scalp you di-scan dulu.", False),
+  (101.71, 103.15, "And a little peek,", False),
+  (103.15, 105.17, "masuk ke bilik-bilik rawatannya.", False),
+  (116.07, 118.73, "I balik dengan hati yang lebih ringan,", False),
+  (118.73, 120.13, "and one gentle reminder:", False),
+  (120.13, 122.69, "rehat bukan luxury, it's a necessity.", False),
+  (122.69, 123.83, "Jaga diri, okay?", False),
+]
 CAPS = []
 for sid, s, e, txt in CAPS_SRC:
     sh = SH[sid]; off = sh["t0"] - sh["audio"]["in"]
-    CAPS.append(dict(t0=round(max(sh["t0"], s + off - 0.05), 3), t1=round(min(sh["t1"], e + off + 0.25), 3), text=txt))
+    CAPS.append(dict(t0=round(max(sh["t0"], s + off - 0.05), 3), t1=round(min(sh["t1"], e + off + 0.25), 3), text=txt, cls=""))
+for s0, e0, txt, hi in VO_CAPS:
+    CAPS.append(dict(t0=round(s0 - 0.05, 3), t1=round(min(DUR, e0 + 0.25), 3), text=txt, cls="vo hi" if hi else "vo"))
+CAPS.sort(key=lambda c: c["t0"])
 for i in range(len(CAPS) - 1):   # never overlap the next line
     CAPS[i]["t1"] = min(CAPS[i]["t1"], CAPS[i + 1]["t0"])
 # soft sage-paper wipes on the cuts between chapters
@@ -155,6 +177,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .cap { position: absolute; left: 90px; width: 900px; top: 1420px; display: flex; justify-content: center; text-align: center; pointer-events: none; }
 .cap span { display: inline-block; text-wrap: balance; font-weight: 500; font-size: 44px; line-height: 1.2; color: var(--ink);
   background: var(--cream); border-radius: 22px; padding: 12px 28px 14px; box-shadow: 0 6px 22px rgba(35,45,30,.18); }
+/* Ninie's voiceover lines: same pill, in the italic serif, so narration reads apart from the speakers */
+.cap.vo span { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: 44px; }
+.cap.hi { top: 1290px; }
 .leaf { position: absolute; width: 110px; height: 60px; } .leaf path { fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linecap: round; }
 """
 LEAF = '<svg class="leaf" id="{id}" style="{st}" viewBox="0 0 90 50"><path d="M4 46 C20 20 50 6 86 4"/><path d="M30 26 C30 14 38 8 46 6 C46 16 40 24 30 26Z"/><path d="M52 14 C54 4 62 2 70 2 C68 10 60 14 52 14Z"/></svg>'
@@ -163,7 +188,7 @@ DECO = LEAF.format(id="lf1", st="left:120px;top:1395px") + LEAF.format(id="lf2",
 zoom_js = json.dumps([dict(t0=s["t0"], t1=s["t1"], z=s["zoom"], oy=s.get("oy", 50)) for s in shots])
 cards_js = json.dumps([dict(id=f"k{i}", t0=c["t0"], t1=c["t1"], kind=c["kind"]) for i, c in enumerate(CARDS)])
 cards = "\n".join("      " + card_html(i, c) for i, c in enumerate(CARDS))
-cards += "\n" + "\n".join(f'      <div class="cap clip" id="c{i}" data-start="{c["t0"]}" data-duration="{round(c["t1"]-c["t0"],3)}"><span>{html.escape(c["text"])}</span></div>'
+cards += "\n" + "\n".join(f'      <div class="cap {c["cls"]} clip" id="c{i}" data-start="{c["t0"]}" data-duration="{round(c["t1"]-c["t0"],3)}"><span>{html.escape(c["text"])}</span></div>'
                           for i, c in enumerate(CAPS))
 caps_js = json.dumps([dict(id=f"c{i}", t0=c["t0"], t1=c["t1"]) for i, c in enumerate(CAPS)])
 HOOK_END = SH["hook"]["t1"]; TITLE_T0 = SH["pouch"]["t0"]; TITLE_T1 = SH["pouch"]["t1"]

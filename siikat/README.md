@@ -26,3 +26,9 @@ Klip HDR (HLG bt2020) ditonemap ke SDR, kemudian gred "cream" varian B (`scripts
 - Senarai babak: `edit_v2/shots.json` (2:06). Pembukaan hook ayat, tiada collage; ayat speaker dan babak berbeza dari video pertama.
 - Bina: `SHOTS=edit_v2/shots.json LOOK=sage python3 scripts/build_broll.py <scratch> <build_v2>`, kemudian `python3 scripts/gen_hf_v2.py <build_v2> <hf>/v2`, render dengan HyperFrames.
 - Skrip VO: `SKRIP_VOICEOVER_V2.md`.
+
+### v2 FINAL dengan VO Ninie
+- Audio diambil daripada export VO Ninie (vicut), selari dengan render v2 (lag 0.00 s). Hanya highpass 70 Hz + loudnorm -16 LUFS.
+- Sari kata VO (italic serif) ditambah dalam `VO_CAPS` di `scripts/gen_hf_v2.py`.
+- Shot tourA ditukar (room 9.6 s) supaya tiada orang lalu depan kamera.
+- Output: `final/SiiKat_GlowFromWithin_9x16_sage_FINAL_VO.mp4` + `_LITE.mp4` (2:06).
