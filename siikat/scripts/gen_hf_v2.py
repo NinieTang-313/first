@@ -52,36 +52,38 @@ CARDS = [
 CAPS_SRC = [
   ("drF", 6.45, 8.40, "But I need to know my audience first,"),
   ("drF", 8.93, 9.70, "before we start."),
-  ("drF", 10.59, 14.55, "So that at least I know how to deliver my topic."),
+  ("drF", 10.59, 14.84, "So that at least I know how to deliver my topic."),
+  ("drF", 15.92, 19.50, "And I can help to assist you guys if you have anything."),
   ("priscaHi", 1.73, 3.30, "Hello, good morning everyone."),
   ("priscaHi", 3.71, 4.40, "My name is Prisca."),
   ("pP1", 41.89, 44.95, "Dr. Fatin works on the physical aspect of it,"),
   ("pP1", 45.21, 46.20, "internal medicine,"),
   ("pP2", 46.27, 50.10, "and SiiKat supports with the external part,"),
   ("pP3", 50.43, 53.40, "and mainly I support with the emotional"),
-  ("pP3", 53.57, 55.00, "and energetic aspect."),
+  ("pP3", 53.57, 55.60, "and energetic aspect."),
   ("nutri2", 0.63, 3.50, "So, you need a cell, you need tissues,"),
   ("nutri2", 3.67, 6.15, "you need to hold the cells, tissues together,"),
-  ("nutri2", 6.29, 8.30, "you need the structure, which is the collagen."),
+  ("nutri2", 6.29, 8.60, "you need the structure, which is the collagen."),
   ("stA", 21.42, 23.50, "Lepas tu kita akan buat scalp oiling,"),
-  ("stA", 23.62, 25.55, "and then kita akan buat deep scalp scrub lah."),
+  ("stA", 23.62, 25.58, "and then kita akan buat deep scalp scrub lah."),
+  ("stA", 25.84, 26.95, "Dia akan pakai tools je."),
   ("stB", 38.18, 39.40, "Untuk bagi you bau dulu,"),
   ("stB", 40.00, 41.45, "bagi you macam relax dulu,"),
   ("stB", 41.58, 43.30, "before start the treatment."),
   ("stC", 43.96, 46.20, "And then barulah kita start dengan lymphatic massage,"),
-  ("stC", 46.28, 47.95, "kita akan fokus dekat neck and shoulder."),
-  ("stD", 110.84, 112.75, "Shampoo pun bukan sekarang, kita buat double shampoo."),
+  ("stC", 46.28, 48.30, "kita akan fokus dekat neck and shoulder."),
+  ("stD", 110.84, 113.10, "Shampoo pun bukan sekarang, kita buat double shampoo."),
   ("stE", 118.26, 120.00, "And then barulah kita letak hair mask."),
-  ("stE", 121.62, 124.10, "Lepas tu, terapis akan buat steam pula."),
+  ("stE", 121.62, 124.45, "Lepas tu, terapis akan buat steam pula."),
   ("scF1", 0.20, 0.95, "5 points lah."),
   ("scF1", 1.08, 4.50, "Dekat tengah-tengah, kanan, kiri dan belakang."),
-  ("scF1", 4.82, 8.85, "Sebab kulit kita, ada orang dia ada mixture of scalp type kan."),
-  ("scF2", 35.90, 37.25, "Kita tak judge pun kat sini."),
+  ("scF1", 4.82, 9.10, "Sebab kulit kita, ada orang dia ada mixture of scalp type kan."),
+  ("scF2", 34.13, 37.25, "Kita tak judge pun kat sini."),
   ("scF2", 37.35, 38.85, "Kita dapat klien macam-macam."),
   ("tG1", 17.49, 19.10, "Ini yang special sikit lah,"),
-  ("tG1", 19.18, 20.30, "dia boleh angkat, boleh baring."),
+  ("tG1", 19.18, 20.70, "dia boleh angkat, boleh baring."),
   ("tG2", 40.54, 44.40, "Waterfall tu actually one of the healing instruments."),
-  ("tG2", 44.47, 47.05, "Bila nampak colour tu kan, colour tu adalah colour therapy."),
+  ("tG2", 44.47, 47.50, "Bila nampak colour tu kan, colour tu adalah colour therapy."),
 ]
 CAPS = []
 for sid, s, e, txt in CAPS_SRC:
@@ -117,37 +119,37 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #hookveil { position: absolute; inset: 0; pointer-events: none; background: rgba(25,32,22,.35); }
 #wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--paper); pointer-events: none; }
 .card { position: absolute; left: 90px; width: 900px; display: flex; justify-content: center; text-align: center; pointer-events: none; }
-.card .in { display: flex; flex-direction: column; align-items: center; background: var(--cream); border-radius: 34px;
-  padding: 32px 54px 36px; box-shadow: 0 10px 40px rgba(35,45,30,.2); }
+.card .in { display: flex; flex-direction: column; align-items: center; background: var(--cream); border-radius: 24px;
+  padding: 18px 34px 20px; box-shadow: 0 6px 24px rgba(35,45,30,.16); }
 .card.top { top: 250px; } .card.low { top: 1180px; }
-.title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--ink); font-size: 76px; line-height: 1.08; }
-.label { font-weight: 500; font-size: 25px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-.sub { font-weight: 400; font-size: 27px; letter-spacing: .06em; color: var(--accent); margin-top: 16px; white-space: nowrap; }
+.title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--ink); font-size: 48px; line-height: 1.1; }
+.label { font-weight: 500; font-size: 18px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.sub { font-weight: 400; font-size: 22px; letter-spacing: .06em; color: var(--accent); margin-top: 16px; white-space: nowrap; }
 /* hook: the first line, big and centred over a darkened shot */
 .card.hook { top: 690px; }
 .card.hook .in { background: none; box-shadow: none; padding: 0; }
 .card.hook .label { color: #e9efdf; }
-.card.hook .title { color: #fbfaf4; font-size: 104px; text-shadow: 0 4px 30px rgba(15,20,12,.55); }
+.card.hook .title { color: #fbfaf4; font-size: 90px; text-shadow: 0 4px 30px rgba(15,20,12,.55); }
 /* event title over the pouch */
 .card.title { top: 1470px; }
-.card.title .title { font-size: 84px; }
+.card.title .title { font-size: 60px; }
 /* chips: a small pill near the top */
 .card.chip { top: 210px; } .card.chip.low { top: 1270px; }
-.card.chip .in { border-radius: 999px; padding: 18px 46px 22px; flex-direction: row; align-items: baseline; gap: 18px; }
-.card.chip .label { margin: 0; font-size: 21px; }
-.card.chip .title { font-size: 50px; white-space: nowrap; }
+.card.chip .in { border-radius: 999px; padding: 12px 30px 14px; flex-direction: row; align-items: baseline; gap: 18px; }
+.card.chip .label { margin: 0; font-size: 16px; }
+.card.chip .title { font-size: 36px; white-space: nowrap; }
 /* name tags */
 .card.lower { top: 1150px; left: 70px; width: 940px; justify-content: flex-start; text-align: left; }
-.card.lower .in { flex-direction: row; align-items: stretch; gap: 20px; padding: 24px 40px 26px 28px; border-radius: 26px; }
+.card.lower .in { flex-direction: row; align-items: stretch; gap: 18px; padding: 18px 32px 20px 22px; border-radius: 22px; }
 .lower .bar { width: 6px; border-radius: 3px; background: var(--accent); }
-.lower .name { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 54px; color: var(--ink); }
-.lower .role { font-weight: 500; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-top: 6px; white-space: nowrap; }
+.lower .name { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 44px; color: var(--ink); }
+.lower .role { font-weight: 500; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-top: 6px; white-space: nowrap; }
 /* end card */
 .card.end { top: 0; left: 0; width: 1080px; height: 1920px; align-items: center; }
-.card.end .in { padding: 64px 72px 60px; border-radius: 44px; }
-.card.end .title { font-size: 80px; }
+.card.end .in { padding: 48px 56px 46px; border-radius: 34px; }
+.card.end .title { font-size: 64px; }
 .card.end .rule { display: block; width: 160px; height: 2px; margin: 30px 0 24px; background: var(--accent); }
-.card.end .small { font-weight: 500; font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.card.end .small { font-weight: 500; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .card.end .small.dim { color: var(--accent); font-size: 22px; margin-top: 10px; }
 /* speaker subtitles: cream pill, sage ink */
 .cap { position: absolute; left: 90px; width: 900px; top: 1420px; display: flex; justify-content: center; text-align: center; pointer-events: none; }

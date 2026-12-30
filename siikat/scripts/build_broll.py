@@ -90,7 +90,7 @@ for j, sh in enumerate(shots):
                         "-af", ",".join(clean + [f"atrim=start={pre}", "asetpts=PTS-STARTPTS"]), "-t", str(sh["dur"] + 0.5 + pre), raw], check=True)
         if not a.get("cont"): gain = -18.0 - loudness(raw)   # a continued piece keeps the gain of the piece before it
         d = n / SR
-        fades = ([] if a.get("cont") else ["afade=t=in:d=0.06"]) + ([] if nxt.get("cont") else [f"afade=t=out:st={d - 0.08:.3f}:d=0.08"])
+        fades = ([] if a.get("cont") else ["afade=t=in:d=0.06"]) + ([] if nxt.get("cont") else [f"afade=t=out:st={d - 0.15:.3f}:d=0.15"])
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
                         ",".join([f"volume={gain:.2f}dB", "alimiter=limit=0.89:level=false", f"atrim=end_sample={n}", f"apad=whole_len={n}"] + fades),
                         "-ac", "2", "-c:a", "pcm_s16le", out], check=True)
