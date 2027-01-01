@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Outfit Memori"; src: url("assets/fonts/outfit-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1c1410; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .w { position: absolute; inset: 0; }
+      .w video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; inset: 0; z-index: 40; background: linear-gradient(180deg, rgba(30,18,10,.30) 0%, rgba(30,18,10,.42) 19%, rgba(30,18,10,0) 36%); }
+      #dusk { position: absolute; inset: 0; z-index: 41; opacity: 0; background: linear-gradient(180deg, rgba(58,34,22,.22) 0%, rgba(58,34,22,.16) 25%, rgba(58,34,22,0) 45%); }
+      .cap { position: absolute; left: 120px; width: 768px; top: 312px; z-index: 50; text-align: center; color: #fff6e6; font-family: "Outfit Memori", sans-serif; font-weight: 500; font-size: 84px; letter-spacing: -.01em; line-height: 1.12; text-wrap: balance;
+        text-shadow: 0 2px 4px rgba(25,12,4,.7), 0 4px 18px rgba(25,12,4,.6), 0 0 48px rgba(25,12,4,.5); }
+      #out { position: absolute; inset: 0; z-index: 60; opacity: 0; background: #1c1410; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.0" data-width="1080" data-height="1920">
+      <div class="w" id="w0"><video id="v0" class="clip" src="assets/clips/cam1.mp4" data-start="0" data-duration="1.7" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w1"><video id="v1" class="clip" src="assets/clips/pasport.mp4" data-start="1.7" data-duration="1.6" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w2"><video id="v2" class="clip" src="assets/clips/kota.mp4" data-start="3.3" data-duration="1.3333" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w3"><video id="v3" class="clip" src="assets/clips/cam2.mp4" data-start="4.6333" data-duration="2.4" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w4"><video id="v4" class="clip" src="assets/clips/roti.mp4" data-start="7.0333" data-duration="1.0" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w5"><video id="v5" class="clip" src="assets/clips/simit1.mp4" data-start="8.0333" data-duration="1.4" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w6"><video id="v6" class="clip" src="assets/clips/simit2.mp4" data-start="9.4333" data-duration="1.9" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w7"><video id="v7" class="clip" src="assets/clips/simit3.mp4" data-start="11.3333" data-duration="4.4667" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w8"><video id="v8" class="clip" src="assets/clips/cam3.mp4" data-start="15.8" data-duration="1.8333" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w9"><video id="v9" class="clip" src="assets/clips/topeng.mp4" data-start="17.6333" data-duration="1.7" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w10"><video id="v10" class="clip" src="assets/clips/peti.mp4" data-start="19.3333" data-duration="1.8" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w11"><video id="v11" class="clip" src="assets/clips/kucing1.mp4" data-start="21.1333" data-duration="1.6" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w12"><video id="v12" class="clip" src="assets/clips/kucing2.mp4" data-start="22.7333" data-duration="3.2667" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w13"><video id="v13" class="clip" src="assets/clips/tingkap.mp4" data-start="26.0" data-duration="0.6333" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w14"><video id="v14" class="clip" src="assets/clips/taksim.mp4" data-start="26.6333" data-duration="0.6333" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w15"><video id="v15" class="clip" src="assets/clips/metro.mp4" data-start="27.2667" data-duration="0.6333" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w16"><video id="v16" class="clip" src="assets/clips/camar.mp4" data-start="27.9" data-duration="1.7" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w17"><video id="v17" class="clip" src="assets/clips/laut.mp4" data-start="29.6" data-duration="1.5" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w18"><video id="v18" class="clip" src="assets/clips/masjid.mp4" data-start="31.1" data-duration="1.5" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w19"><video id="v19" class="clip" src="assets/clips/senyum.mp4" data-start="32.6" data-duration="1.5" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w20"><video id="v20" class="clip" src="assets/clips/cam4.mp4" data-start="34.1" data-duration="3.9" data-track-index="0" muted playsinline></video></div>
+      <div class="w" id="w21"><video id="v21" class="clip" src="assets/clips/akhir.mp4" data-start="38.0" data-duration="5.0" data-track-index="0" muted playsinline></video></div>
+      <div id="shade"></div><div id="dusk"></div>
+      <div id="t1" class="clip cap" data-start="0" data-duration="1.68" data-track-index="1"><p id="p1">I noticed something.</p></div>
+      <div id="t2" class="clip cap" data-start="1.7" data-duration="1.58" data-track-index="1"><p id="p2">whether it's Malaysia</p></div>
+      <div id="t3" class="clip cap" data-start="3.3" data-duration="1.33" data-track-index="1"><p id="p3">or Istanbul,</p></div>
+      <div id="t4" class="clip cap" data-start="4.633" data-duration="2.38" data-track-index="1"><p id="p4">people are the same.</p></div>
+      <div id="t5" class="clip cap" data-start="7.033" data-duration="2.33" data-track-index="1"><p id="p5">there are kind ones.</p></div>
+      <div id="t6" class="clip cap" data-start="9.433" data-duration="1.88" data-track-index="1"><p id="p6">thank you so much!</p></div>
+      <div id="t7" class="clip cap" data-start="11.333" data-duration="2.58" data-track-index="1"><p id="p7">I swear, such a kind man.</p></div>
+      <div id="t8" class="clip cap" data-start="13.933" data-duration="1.83" data-track-index="1"><p id="p8">he gave us one for free.</p></div>
+      <div id="t9" class="clip cap" data-start="15.8" data-duration="1.82" data-track-index="1"><p id="p9">there are weird ones.</p></div>
+      <div id="t10" class="clip cap" data-start="17.933" data-duration="1.38" data-track-index="1"><p id="p10">(me)</p></div>
+      <div id="t11" class="clip cap" data-start="19.633" data-duration="1.48" data-track-index="1"><p id="p11">(also me)</p></div>
+      <div id="t12" class="clip cap" data-start="21.133" data-duration="1.58" data-track-index="1"><p id="p12">omg, so cute</p></div>
+      <div id="t13" class="clip cap" data-start="22.733" data-duration="1.18" data-track-index="1"><p id="p13">bye bye</p></div>
+      <div id="t14" class="clip cap" data-start="26.0" data-duration="1.88" data-track-index="1"><p id="p14">the location changes,</p></div>
+      <div id="t15" class="clip cap" data-start="34.1" data-duration="1.98" data-track-index="1"><p id="p15">but human behavior</p></div>
+      <div id="t16" class="clip cap" data-start="36.1" data-duration="1.88" data-track-index="1"><p id="p16">doesn't really change.</p></div>
+      <div id="t17" class="clip cap" data-start="39.5" data-duration="3.48" data-track-index="1"><p id="p17">same people,<br>different sky.</p></div>
+      <div id="out"></div>
+      <audio id="bunyi" src="assets/audio.m4a" data-start="0" data-duration="43.0" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p1",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},0);
+      tl.fromTo("#p2",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},1.7);
+      tl.fromTo("#p3",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},3.3);
+      tl.fromTo("#p4",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},4.633);
+      tl.fromTo("#p5",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},7.033);
+      tl.fromTo("#p6",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},9.433);
+      tl.fromTo("#p7",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},11.333);
+      tl.fromTo("#p8",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},13.933);
+      tl.fromTo("#p9",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},15.8);
+      tl.fromTo("#p10",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},17.933);
+      tl.fromTo("#p11",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},19.633);
+      tl.fromTo("#p12",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},21.133);
+      tl.fromTo("#p13",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},22.733);
+      tl.fromTo("#p14",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},26.0);
+      tl.fromTo("#p15",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},34.1);
+      tl.fromTo("#p16",{opacity:0},{opacity:1,duration:0.12,ease:"sine.out"},36.1);
+      tl.fromTo("#p17",{opacity:0},{opacity:1,duration:0.6,ease:"sine.out"},39.5);
+      tl.fromTo("#w21",{scale:1},{scale:1.05,duration:5,ease:"none"},38.0);
+      tl.fromTo("#dusk",{opacity:0},{opacity:1,duration:1,ease:"sine.inOut"},38.9);
+      tl.set("#shade",{opacity:1},0);tl.set("#shade",{opacity:0},27.9);tl.set("#shade",{opacity:1},34.1);tl.set("#shade",{opacity:0},38.0);tl.to("#shade",{opacity:.6,duration:1},38.9);
+      tl.fromTo("#out",{opacity:0},{opacity:1,duration:.8,ease:"sine.in"},42.18);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
