@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Garamond Memori"; src: url("assets/fonts/eb-garamond-latin-500-italic.woff2") format("woff2"); font-style: italic; font-weight: 500; }
+      @font-face { font-family: "Outfit Memori"; src: url("assets/fonts/outfit-latin-500-normal.woff2") format("woff2"); font-style: normal; font-weight: 500; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1c1410; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
@@ -14,15 +14,15 @@
       #vig { position: absolute; inset: 0; z-index: 40; background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(40,22,10,0) 55%, rgba(40,22,10,.38) 100%); }
       #dusk { position: absolute; inset: 0; z-index: 41; opacity: 0; background: linear-gradient(180deg, rgba(58,34,22,.42) 0%, rgba(58,34,22,.3) 25%, rgba(58,34,22,0) 45%); }
       .cap { position: absolute; left: 120px; width: 768px; z-index: 50; text-align: center; color: #fff6e6;
-        font-family: "Garamond Memori", serif; font-style: italic; font-weight: 500; font-size: 88px; line-height: 1.08;
+        font-family: "Outfit Memori", sans-serif; font-weight: 500; font-size: 66px; letter-spacing: -.01em; line-height: 1.15;
         text-shadow: 0 2px 6px rgba(30,15,5,.55), 0 0 34px rgba(30,15,5,.6); }
       .cap span { display: block; }
       .low { top: 1040px; }
       .cap .in { position: relative; }
       .low .in::before { content: ""; position: absolute; z-index: -1; inset: -110px -60px; background: radial-gradient(closest-side, rgba(38,20,8,.38), rgba(38,20,8,0)); }
       .top { top: 330px; }
-      .big span:first-child { font-size: 168px; line-height: 1; }
-      .big span:last-child { font-size: 72px; }
+      .big span:first-child { font-size: 140px; line-height: 1; }
+      .big span:last-child { font-size: 54px; }
       #out { position: absolute; inset: 0; z-index: 60; opacity: 0; background: #1c1410; }
     </style>
   </head>
@@ -44,11 +44,10 @@
       <div id="vig"></div>
       <div id="dusk"></div>
       <div id="t1" class="clip cap top big" data-start="0.0" data-duration="2.85" data-track-index="3"><div class="in"><span>Istanbul</span><span>2026</span></div></div>
-      <div id="t2" class="clip cap top" data-start="3.25" data-duration="2.75" data-track-index="3"><div class="in"><span>ada tempat,</span><span>kita datang sekali</span></div></div>
-      <div id="t3" class="clip cap low" data-start="6.45" data-duration="2.75" data-track-index="3"><div class="in"><span>tapi hati</span><span>tinggal lama</span></div></div>
-      <div id="t4" class="clip cap low" data-start="15.95" data-duration="1.55" data-track-index="3"><div class="in"><span>terima kasih, 2026</span></div></div>
-      <div id="t6" class="clip cap top" data-start="17.6" data-duration="1.45" data-track-index="3"><div class="in"><span>untuk setiap langkah</span></div></div>
-      <div id="t5" class="clip cap top" data-start="19.45" data-duration="2.5" data-track-index="3"><div class="in"><span>jumpa lagi,</span><span>Istanbul</span></div></div>
+      <div id="t2" class="clip cap top" data-start="3.25" data-duration="2.75" data-track-index="3"><div class="in"><span>some places</span></div></div>
+      <div id="t3" class="clip cap low" data-start="6.45" data-duration="2.75" data-track-index="3"><div class="in"><span>stay with you</span></div></div>
+      <div id="t4" class="clip cap low" data-start="15.95" data-duration="1.55" data-track-index="3"><div class="in"><span>thank you, 2026</span></div></div>
+      <div id="t5" class="clip cap top" data-start="19.45" data-duration="2.5" data-track-index="3"><div class="in"><span>see you again,</span><span>Istanbul</span></div></div>
       <div id="out"></div>
       <audio id="lagu" src="assets/lagu.m4a" data-start="0" data-duration="21.9" data-track-index="5" data-volume="0.72"></audio>
     </div>
@@ -86,8 +85,6 @@
       tl.fromTo("#t3 .in",{opacity:1},{opacity:0,duration:.45,ease:"sine.in",immediateRender:false},8.7);
       tl.fromTo("#t4 span",{opacity:0,y:18},{opacity:1,y:0,duration:.7,stagger:.22,ease:"power2.out"},15.95);
       tl.fromTo("#t4 .in",{opacity:1},{opacity:0,duration:.45,ease:"sine.in",immediateRender:false},17.0);
-      tl.fromTo("#t6 span",{opacity:0,y:18},{opacity:1,y:0,duration:.7,stagger:.22,ease:"power2.out"},17.6);
-      tl.fromTo("#t6 .in",{opacity:1},{opacity:0,duration:.45,ease:"sine.in",immediateRender:false},18.55);
       tl.fromTo("#t5 span",{opacity:0,y:18},{opacity:1,y:0,duration:.7,stagger:.22,ease:"power2.out"},19.45);
       tl.fromTo("#dusk",{opacity:0},{opacity:1,duration:.5,ease:"sine.inOut"},18.9);
       tl.fromTo("#out",{opacity:0},{opacity:1,duration:.7,ease:"sine.in"},21.25);
