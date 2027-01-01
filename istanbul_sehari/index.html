@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Outfit Memori"; src: url("assets/fonts/outfit-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #bg { position: absolute; inset: 0; background-color: #f3ead9; }
+      #win { position: absolute; left: 108px; top: 440px; width: 864px; height: 1180px; border-radius: 28px; overflow: hidden; }
+      #win video { position: absolute; left: 0; top: 0; width: 864px; height: 1180px; object-fit: cover; }
+      #penuh, #shade, #out { position: absolute; inset: 0; }
+      #penuh video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { opacity: 0; background: linear-gradient(180deg, rgba(25,28,48,.5) 0%, rgba(25,28,48,.5) 20%, rgba(25,28,48,0) 40%); }
+      #out { opacity: 0; background: #1b2036; z-index: 9; }
+      .cap { position: absolute; left: 108px; width: 864px; top: 244px; text-align: center; font-family: "Outfit Memori", sans-serif; font-weight: 500; color: #33231a; }
+      .jam { font-size: 92px; line-height: 1; letter-spacing: -.03em; }
+      .kata { font-size: 54px; line-height: 1.15; margin-top: 8px; }
+      #t16, #t17 { color: #fff3dc; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.9" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="win">
+      <video id="v0" class="clip" src="assets/clips/pagi.mp4" data-start="0" data-duration="2.4" data-track-index="0" muted playsinline></video>
+      <video id="v1" class="clip" src="assets/clips/jeti.mp4" data-start="2.4" data-duration="2.0" data-track-index="0" muted playsinline></video>
+      <video id="v2" class="clip" src="assets/clips/feri.mp4" data-start="4.4" data-duration="2.0" data-track-index="0" muted playsinline></video>
+      <video id="v3" class="clip" src="assets/clips/biru.mp4" data-start="6.4" data-duration="2.0" data-track-index="0" muted playsinline></video>
+      <video id="v4" class="clip" src="assets/clips/camar.mp4" data-start="8.4" data-duration="1.8" data-track-index="0" muted playsinline></video>
+      <video id="v5" class="clip" src="assets/clips/pantul.mp4" data-start="10.2" data-duration="1.7" data-track-index="0" muted playsinline></video>
+      <video id="v6" class="clip" src="assets/clips/hati.mp4" data-start="11.9" data-duration="2.0" data-track-index="0" muted playsinline></video>
+      <video id="v7" class="clip" src="assets/clips/matahari.mp4" data-start="13.9" data-duration="1.9" data-track-index="0" muted playsinline></video>
+      <video id="v8" class="clip" src="assets/clips/kumpir.mp4" data-start="15.8" data-duration="1.9" data-track-index="0" muted playsinline></video>
+      <video id="v9" class="clip" src="assets/clips/bukit.mp4" data-start="17.7" data-duration="1.7" data-track-index="0" muted playsinline></video>
+      <video id="v10" class="clip" src="assets/clips/tram.mp4" data-start="19.4" data-duration="1.8" data-track-index="0" muted playsinline></video>
+      <video id="v11" class="clip" src="assets/clips/tren.mp4" data-start="21.2" data-duration="1.8" data-track-index="0" muted playsinline></video>
+      <video id="v12" class="clip" src="assets/clips/kucing.mp4" data-start="23.0" data-duration="2.0" data-track-index="0" muted playsinline></video>
+      <video id="v13" class="clip" src="assets/clips/cermin.mp4" data-start="25.0" data-duration="2.0" data-track-index="0" muted playsinline></video>
+      <video id="v14" class="clip" src="assets/clips/cahaya.mp4" data-start="27.0" data-duration="1.9" data-track-index="0" muted playsinline></video>
+      <video id="v15" class="clip" src="assets/clips/teksi.mp4" data-start="28.9" data-duration="2.2" data-track-index="0" muted playsinline></video>
+      <video id="v16" class="clip" src="assets/clips/kek.mp4" data-start="31.1" data-duration="2.2" data-track-index="0" muted playsinline></video>
+      </div>
+      <div id="penuh"><video id="v17" class="clip" src="assets/clips/malam.mp4" data-start="33.3" data-duration="4.6" data-track-index="0" muted playsinline></video></div>
+      <div id="shade"></div>
+      <div id="t0" class="clip cap" data-start="0" data-duration="2.4" data-track-index="1"><p class="jam">8:52 am</p><p class="kata">a day in Istanbul</p></div>
+      <div id="t1" class="clip cap" data-start="2.4" data-duration="2.0" data-track-index="1"><p class="jam">11:54 am</p><p class="kata">waiting for the ferry</p></div>
+      <div id="t2" class="clip cap" data-start="4.4" data-duration="2.0" data-track-index="1"><p class="jam">12:03 pm</p><p class="kata">best seat on board</p></div>
+      <div id="t3" class="clip cap" data-start="6.4" data-duration="2.0" data-track-index="1"><p class="jam">12:12 pm</p><p class="kata">hello, Blue Mosque</p></div>
+      <div id="t4" class="clip cap" data-start="8.4" data-duration="1.8" data-track-index="1"><p class="jam">1:27 pm</p><p class="kata">lunch for the seagulls</p></div>
+      <div id="t5" class="clip cap" data-start="10.2" data-duration="1.7" data-track-index="1"><p class="jam">1:54 pm</p><p class="kata">found my reflection</p></div>
+      <div id="t6" class="clip cap" data-start="11.9" data-duration="2.0" data-track-index="1"><p class="jam">2:20 pm</p><p class="kata">a little paper heart</p></div>
+      <div id="t7" class="clip cap" data-start="13.9" data-duration="1.9" data-track-index="1"><p class="jam">2:35 pm</p><p class="kata">sun on my face</p></div>
+      <div id="t8" class="clip cap" data-start="15.8" data-duration="1.9" data-track-index="1"><p class="jam">3:48 pm</p><p class="kata">kumpir, fully loaded</p></div>
+      <div id="t9" class="clip cap" data-start="17.7" data-duration="1.7" data-track-index="1"><p class="jam">3:53 pm</p><p class="kata">uphill, again</p></div>
+      <div id="t10" class="clip cap" data-start="19.4" data-duration="1.8" data-track-index="1"><p class="jam">5:09 pm</p><p class="kata">following the tram tracks</p></div>
+      <div id="t11" class="clip cap" data-start="21.2" data-duration="1.8" data-track-index="1"><p class="jam">6:29 pm</p><p class="kata">golden hour by train</p></div>
+      <div id="t12" class="clip cap" data-start="23.0" data-duration="2.0" data-track-index="1"><p class="jam">7:05 pm</p><p class="kata">made a friend</p></div>
+      <div id="t13" class="clip cap" data-start="25.0" data-duration="2.0" data-track-index="1"><p class="jam">7:10 pm</p><p class="kata">outfit check</p></div>
+      <div id="t14" class="clip cap" data-start="27.0" data-duration="1.9" data-track-index="1"><p class="jam">7:47 pm</p><p class="kata">last light</p></div>
+      <div id="t15" class="clip cap" data-start="28.9" data-duration="2.2" data-track-index="1"><p class="jam">8:16 pm</p><p class="kata">one more street</p></div>
+      <div id="t16" class="clip cap" data-start="31.1" data-duration="2.2" data-track-index="1"><p class="jam">8:38 pm</p><p class="kata">dessert, obviously</p></div>
+      <div id="t17" class="clip cap" data-start="33.3" data-duration="4.6" data-track-index="1"><p class="jam">8:40 pm</p><p class="kata">goodnight, Istanbul</p></div>
+      <div id="out"></div>
+      <audio id="bunyi" src="assets/audio.m4a" data-start="0" data-duration="37.9" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#bg",{backgroundColor:"#f1ecdf",duration:.5,ease:"sine.inOut"},2.3);
+      tl.to("#bg",{backgroundColor:"#e9eeea",duration:.5,ease:"sine.inOut"},4.3);
+      tl.to("#bg",{backgroundColor:"#e6ecec",duration:.5,ease:"sine.inOut"},6.3);
+      tl.to("#bg",{backgroundColor:"#e6ecec",duration:.5,ease:"sine.inOut"},8.3);
+      tl.to("#bg",{backgroundColor:"#efe8da",duration:.5,ease:"sine.inOut"},10.1);
+      tl.to("#bg",{backgroundColor:"#f3e2da",duration:.5,ease:"sine.inOut"},11.8);
+      tl.to("#bg",{backgroundColor:"#f4e5cf",duration:.5,ease:"sine.inOut"},13.8);
+      tl.to("#bg",{backgroundColor:"#f4dfc0",duration:.5,ease:"sine.inOut"},15.7);
+      tl.to("#bg",{backgroundColor:"#f4dab2",duration:.5,ease:"sine.inOut"},17.6);
+      tl.to("#bg",{backgroundColor:"#f2d0a0",duration:.5,ease:"sine.inOut"},19.3);
+      tl.to("#bg",{backgroundColor:"#efc48e",duration:.5,ease:"sine.inOut"},21.1);
+      tl.to("#bg",{backgroundColor:"#ebb684",duration:.5,ease:"sine.inOut"},22.9);
+      tl.to("#bg",{backgroundColor:"#e6aa80",duration:.5,ease:"sine.inOut"},24.9);
+      tl.to("#bg",{backgroundColor:"#dd9c7c",duration:.5,ease:"sine.inOut"},26.9);
+      tl.to("#bg",{backgroundColor:"#c48f88",duration:.5,ease:"sine.inOut"},28.8);
+      tl.to("#bg",{backgroundColor:"#4a4f6c",duration:.5,ease:"sine.inOut"},31.0);
+      tl.to("#bg",{backgroundColor:"#2b3350",duration:.5,ease:"sine.inOut"},33.2);
+      tl.fromTo("#penuh",{clipPath:"inset(440px 108px 300px 108px round 28px)"},{clipPath:"inset(0px 0px 0px 0px round 0px)",duration:1.3,ease:"power2.inOut"},33.65);
+      tl.fromTo("#shade",{opacity:0},{opacity:1,duration:1,ease:"sine.inOut"},33.8);
+      tl.fromTo("#out",{opacity:0},{opacity:1,duration:.8,ease:"sine.in"},37.08);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
