@@ -6,15 +6,16 @@
     <script src="assets/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Outfit Memori"; src: url("assets/fonts/outfit-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Outfit Memori"; src: url("assets/fonts/outfit-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1c1410; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
       .w { position: absolute; inset: 0; }
       .w video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #shade { position: absolute; inset: 0; z-index: 40; background: linear-gradient(180deg, rgba(30,18,10,.30) 0%, rgba(30,18,10,.42) 19%, rgba(30,18,10,0) 36%); }
+      #shade { position: absolute; inset: 0; z-index: 40; background: linear-gradient(180deg, rgba(30,18,10,.30) 0%, rgba(30,18,10,.42) 17%, rgba(30,18,10,0) 34%); }
       #dusk { position: absolute; inset: 0; z-index: 41; opacity: 0; background: linear-gradient(180deg, rgba(58,34,22,.22) 0%, rgba(58,34,22,.16) 25%, rgba(58,34,22,0) 45%); }
-      .cap { position: absolute; left: 120px; width: 768px; top: 312px; z-index: 50; text-align: center; color: #fff6e6; font-family: "Outfit Memori", sans-serif; font-weight: 500; font-size: 84px; letter-spacing: -.01em; line-height: 1.12; text-wrap: balance;
-        text-shadow: 0 2px 4px rgba(25,12,4,.7), 0 4px 18px rgba(25,12,4,.6), 0 0 48px rgba(25,12,4,.5); }
+      .cap { position: absolute; left: 120px; width: 768px; z-index: 50; text-align: center; font-family: "Outfit Memori", sans-serif; line-height: 1.14; top: 270px; font-size: 86px; font-weight: 700; letter-spacing: -.02em; color: #fff6e6; text-shadow: 0 3px 6px rgba(25,12,4,.6), 0 0 30px rgba(25,12,4,.5); text-wrap: balance; }
+      .cap b { font-weight: 700; color: #ffd34d; }
       #out { position: absolute; inset: 0; z-index: 60; opacity: 0; background: #1c1410; }
     </style>
   </head>
@@ -43,23 +44,23 @@
       <div class="w" id="w20"><video id="v20" class="clip" src="assets/clips/cam4.mp4" data-start="34.1" data-duration="3.9" data-track-index="0" muted playsinline></video></div>
       <div class="w" id="w21"><video id="v21" class="clip" src="assets/clips/akhir.mp4" data-start="38.0" data-duration="5.0" data-track-index="0" muted playsinline></video></div>
       <div id="shade"></div><div id="dusk"></div>
-      <div id="t1" class="clip cap" data-start="0" data-duration="1.68" data-track-index="1"><p id="p1">I noticed something.</p></div>
-      <div id="t2" class="clip cap" data-start="1.7" data-duration="1.58" data-track-index="1"><p id="p2">whether it's Malaysia</p></div>
-      <div id="t3" class="clip cap" data-start="3.3" data-duration="1.33" data-track-index="1"><p id="p3">or Istanbul,</p></div>
-      <div id="t4" class="clip cap" data-start="4.633" data-duration="2.38" data-track-index="1"><p id="p4">people are the same.</p></div>
-      <div id="t5" class="clip cap" data-start="7.033" data-duration="2.33" data-track-index="1"><p id="p5">there are kind ones.</p></div>
-      <div id="t6" class="clip cap" data-start="9.433" data-duration="1.88" data-track-index="1"><p id="p6">thank you so much!</p></div>
-      <div id="t7" class="clip cap" data-start="11.333" data-duration="2.58" data-track-index="1"><p id="p7">I swear, such a kind man.</p></div>
-      <div id="t8" class="clip cap" data-start="13.933" data-duration="1.83" data-track-index="1"><p id="p8">he gave us one for free.</p></div>
-      <div id="t9" class="clip cap" data-start="15.8" data-duration="1.82" data-track-index="1"><p id="p9">there are weird ones.</p></div>
+      <div id="t1" class="clip cap" data-start="0" data-duration="1.68" data-track-index="1"><p id="p1">I <b>noticed</b> something.</p></div>
+      <div id="t2" class="clip cap" data-start="1.7" data-duration="1.58" data-track-index="1"><p id="p2">whether it's <b>Malaysia</b></p></div>
+      <div id="t3" class="clip cap" data-start="3.3" data-duration="1.33" data-track-index="1"><p id="p3">or <b>Istanbul,</b></p></div>
+      <div id="t4" class="clip cap" data-start="4.633" data-duration="2.38" data-track-index="1"><p id="p4">people are <b>the same.</b></p></div>
+      <div id="t5" class="clip cap" data-start="7.033" data-duration="2.33" data-track-index="1"><p id="p5">there are <b>kind</b> ones.</p></div>
+      <div id="t6" class="clip cap" data-start="9.433" data-duration="1.88" data-track-index="1"><p id="p6"><b>thank you</b> so much!</p></div>
+      <div id="t7" class="clip cap" data-start="11.333" data-duration="2.58" data-track-index="1"><p id="p7">I swear, such a <b>kind man</b>.</p></div>
+      <div id="t8" class="clip cap" data-start="13.933" data-duration="1.83" data-track-index="1"><p id="p8">he gave us one <b>for free.</b></p></div>
+      <div id="t9" class="clip cap" data-start="15.8" data-duration="1.82" data-track-index="1"><p id="p9">there are <b>weird</b> ones.</p></div>
       <div id="t10" class="clip cap" data-start="17.933" data-duration="1.38" data-track-index="1"><p id="p10">(me)</p></div>
       <div id="t11" class="clip cap" data-start="19.633" data-duration="1.48" data-track-index="1"><p id="p11">(also me)</p></div>
-      <div id="t12" class="clip cap" data-start="21.133" data-duration="1.58" data-track-index="1"><p id="p12">omg, so cute</p></div>
+      <div id="t12" class="clip cap" data-start="21.133" data-duration="1.58" data-track-index="1"><p id="p12">omg, <b>so cute</b></p></div>
       <div id="t13" class="clip cap" data-start="22.733" data-duration="1.18" data-track-index="1"><p id="p13">bye bye</p></div>
-      <div id="t14" class="clip cap" data-start="26.0" data-duration="1.88" data-track-index="1"><p id="p14">the location changes,</p></div>
-      <div id="t15" class="clip cap" data-start="34.1" data-duration="1.98" data-track-index="1"><p id="p15">but human behavior</p></div>
-      <div id="t16" class="clip cap" data-start="36.1" data-duration="1.88" data-track-index="1"><p id="p16">doesn't really change.</p></div>
-      <div id="t17" class="clip cap" data-start="39.5" data-duration="3.48" data-track-index="1"><p id="p17">same people,<br>different sky.</p></div>
+      <div id="t14" class="clip cap" data-start="26.0" data-duration="1.88" data-track-index="1"><p id="p14">the location <b>changes,</b></p></div>
+      <div id="t15" class="clip cap" data-start="34.1" data-duration="1.98" data-track-index="1"><p id="p15">but <b>human behavior</b></p></div>
+      <div id="t16" class="clip cap" data-start="36.1" data-duration="1.88" data-track-index="1"><p id="p16">doesn't <b>really change.</b></p></div>
+      <div id="t17" class="clip cap" data-start="39.5" data-duration="3.48" data-track-index="1"><p id="p17">same people,<br><b>different sky.</b></p></div>
       <div id="out"></div>
       <audio id="bunyi" src="assets/audio.m4a" data-start="0" data-duration="43.0" data-track-index="2" data-volume="1"></audio>
     </div>
